@@ -1,0 +1,4126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Tableur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Police Inter en secours de SF Pro -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           SYSTÈME DE DESIGN APPLE HIG (TOKENS SÉMANTIQUES & MATÉRIAUX)
+           ========================================================================== */
+        :root {
+            --bg-canvas: #f5f5f7;
+            --bg-surface: #ffffff;
+            --bg-elevated: rgba(255, 255, 255, 0.86);
+            --bg-header: #f2f2f7;
+            --bg-header-hover: #e5e5ea;
+            --bg-control: rgba(118, 118, 128, 0.12);
+            --bg-control-hover: rgba(118, 118, 128, 0.18);
+            --border-hairline: rgba(60, 60, 67, 0.16);
+            --border-grid: #e5e5ea;
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #86868b;
+            --accent: #1d8348;
+            --accent-hover: #186a3b;
+            --accent-soft: rgba(29, 131, 72, 0.11);
+            --accent-header-bg: rgba(29, 131, 72, 0.14);
+            --accent-header-text: #145a32;
+            --danger: #ff3b30;
+            --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        html.dark {
+            --bg-canvas: #161618;
+            --bg-surface: #1c1c1e;
+            --bg-elevated: rgba(36, 36, 38, 0.88);
+            --bg-header: #242426;
+            --bg-header-hover: #323236;
+            --bg-control: rgba(118, 118, 128, 0.24);
+            --bg-control-hover: rgba(118, 118, 128, 0.34);
+            --border-hairline: rgba(255, 255, 255, 0.14);
+            --border-grid: #2c2c2e;
+            --text-primary: #f5f5f7;
+            --text-secondary: #98989d;
+            --text-tertiary: #636366;
+            --accent: #30d158;
+            --accent-hover: #28b84c;
+            --accent-soft: rgba(48, 209, 88, 0.16);
+            --accent-header-bg: rgba(48, 209, 88, 0.18);
+            --accent-header-text: #6ee787;
+            --danger: #ff453a;
+            --shadow-popover: 0 14px 38px rgba(0, 0, 0, 0.52), 0 1px 2px rgba(255, 255, 255, 0.06);
+            --shadow-sheet: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            user-select: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        input, textarea, select {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Menus déroulants style macOS */
+        .mac-menubar-item {
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: background-color 0.1s ease;
+        }
+        .mac-menubar-item:hover, .mac-menubar-item.open {
+            background-color: var(--bg-control-hover);
+        }
+
+        .mac-dropdown {
+            position: fixed;
+            z-index: 60;
+            min-width: 230px;
+            background-color: var(--bg-elevated);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: var(--shadow-popover);
+        }
+
+        .mac-submenu {
+            position: absolute;
+            top: -5px;
+            left: calc(100% + 4px);
+            z-index: 70;
+            min-width: 195px;
+            background-color: var(--bg-elevated);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: var(--shadow-popover);
+        }
+
+        .mac-menu-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--text-primary);
+            text-align: left;
+            transition: background-color 0.08s ease, color 0.08s ease;
+            position: relative;
+        }
+        .mac-menu-item:hover:not(:disabled) {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+        .mac-menu-item:hover:not(:disabled) .mac-shortcut {
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .mac-menu-item:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .mac-menu-item.danger {
+            color: var(--danger);
+        }
+        .mac-menu-item.danger:hover {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+        .mac-shortcut {
+            font-size: 11.5px;
+            color: var(--text-tertiary);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+        }
+        .mac-menu-sep {
+            height: 1px;
+            background-color: var(--border-hairline);
+            margin: 4px 6px;
+        }
+
+        /* Contrôles segmentés & boutons HIG */
+        .hig-segment {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--bg-control);
+            padding: 2px;
+            border-radius: 8px;
+            gap: 1px;
+        }
+
+        .hig-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 28px;
+            min-width: 28px;
+            padding: 0 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+        }
+
+        .hig-btn:hover:not(:disabled) {
+            background-color: var(--bg-control-hover);
+        }
+
+        .hig-btn:active:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        .hig-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .hig-btn.active {
+            background-color: var(--bg-surface);
+            color: var(--accent);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Sélecteurs natifs compacts (Police & Taille) */
+        .hig-select {
+            height: 28px;
+            padding: 0 8px;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 500;
+            background-color: var(--bg-control);
+            color: var(--text-primary);
+            border: 1px solid transparent;
+            outline: none;
+            cursor: pointer;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
+        }
+        .hig-select:hover {
+            background-color: var(--bg-control-hover);
+        }
+        .hig-select:focus {
+            border-color: var(--accent);
+        }
+
+        /* Barres de défilement fines */
+        ::-webkit-scrollbar {
+            width: 9px;
+            height: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(128, 128, 134, 0.35);
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(128, 128, 134, 0.55);
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        /* Conteneur de la grille */
+        .spreadsheet-container {
+            position: relative;
+            overflow: auto;
+            flex: 1;
+            background-color: var(--bg-canvas);
+        }
+
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border-right: 1px solid var(--border-grid);
+            border-bottom: 1px solid var(--border-grid);
+        }
+
+        /* En-têtes fixes (Sticky) style Numbers */
+        thead th {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-header);
+            z-index: 20;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 12px;
+            letter-spacing: 0.02em;
+            height: 28px;
+            padding: 0;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        thead th.col-header-cell {
+            cursor: pointer;
+        }
+        thead th.col-header-cell:hover {
+            background-color: var(--bg-header-hover);
+        }
+
+        .col-header-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            padding: 0 22px 0 12px;
+        }
+
+        .col-sort-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            opacity: 0;
+            transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+        }
+
+        thead th:hover .col-sort-btn,
+        thead th.header-active .col-sort-btn,
+        .col-sort-btn.menu-open {
+            opacity: 1;
+        }
+
+        .col-sort-btn:hover,
+        .col-sort-btn.menu-open {
+            background-color: var(--bg-control-hover);
+            color: var(--text-primary);
+        }
+
+        /* Poignée de redimensionnement de colonne (séparateur vertical) */
+        .col-resizer {
+            position: absolute;
+            top: 0;
+            right: -3px;
+            width: 7px;
+            height: 100%;
+            cursor: col-resize;
+            z-index: 35;
+            touch-action: none;
+        }
+        .col-resizer::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 3px;
+            width: 2px;
+            border-radius: 2px;
+            background-color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+        .col-resizer:hover::after,
+        .col-resizer.resizing::after {
+            opacity: 1;
+        }
+
+        tbody th {
+            position: sticky;
+            left: 0;
+            background-color: var(--bg-header);
+            z-index: 15;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            width: 50px;
+            text-align: center;
+            padding: 0;
+            cursor: pointer;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+        tbody th:hover {
+            background-color: var(--bg-header-hover);
+        }
+
+        /* Poignée de redimensionnement de rangée (séparateur horizontal) */
+        .row-resizer {
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            height: 7px;
+            cursor: row-resize;
+            z-index: 35;
+            touch-action: none;
+        }
+        .row-resizer::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            right: 4px;
+            top: 3px;
+            height: 2px;
+            border-radius: 2px;
+            background-color: var(--accent);
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+        .row-resizer:hover::after,
+        .row-resizer.resizing::after {
+            opacity: 1;
+        }
+
+        /* Guide visuel de redimensionnement sur toute la grille */
+        .resize-guide-v {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--accent);
+            z-index: 50;
+            pointer-events: none;
+        }
+        .resize-guide-h {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--accent);
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* Cases à cocher et Menus déroulants intégrés aux cellules (Apple Numbers style) */
+        .cell-checkbox {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+
+        .cell-dropdown-trigger {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            width: 100%;
+            height: 22px;
+            padding: 0 7px;
+            border-radius: 6px;
+            background-color: var(--bg-control);
+            color: inherit;
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+        .cell-dropdown-trigger:hover {
+            background-color: var(--bg-control-hover);
+        }
+
+        thead th:first-child {
+            left: 0;
+            z-index: 30;
+            width: 50px;
+            cursor: pointer;
+        }
+        thead th:first-child:hover {
+            background-color: var(--bg-header-hover);
+        }
+
+        /* Cellules de données : chiffres tabulaires et lisibilité optimale */
+        td.cell {
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            height: 28px;
+            padding: 0 8px;
+            font-size: 13.5px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: cell;
+            position: relative;
+            vertical-align: middle;
+        }
+
+        td.cell.merged-hidden {
+            display: none;
+        }
+
+        td.cell.selected {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+            z-index: 12;
+        }
+
+        td.cell.in-range {
+            background-color: var(--accent-soft) !important;
+        }
+
+        /* Surlignage subtil des en-têtes actifs */
+        th.header-active {
+            background-color: var(--accent-header-bg) !important;
+            color: var(--accent-header-text) !important;
+            font-weight: 600;
+        }
+
+        /* Options d'affichage (Quadrillage, En-têtes, Figer) */
+        table.hide-gridlines td.cell {
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+        }
+        table.hide-headers thead,
+        table.hide-headers tbody th {
+            display: none;
+        }
+        td.frozen-row {
+            position: sticky;
+            z-index: 14;
+            border-bottom: 2px solid var(--border-hairline) !important;
+        }
+        td.frozen-col {
+            position: sticky;
+            z-index: 13;
+            border-right: 2px solid var(--border-hairline) !important;
+        }
+        td.frozen-row.frozen-col {
+            z-index: 16;
+        }
+
+        /* Éditeur de cellule natif */
+        .cell-editor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+            padding: 0 8px;
+            font-size: 13.5px;
+            font-family: inherit;
+            font-variant-numeric: tabular-nums;
+            z-index: 25;
+            background-color: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Poignée de recopie interactive */
+        .fill-handle {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            width: 9px;
+            height: 9px;
+            background-color: var(--accent);
+            border: 1.5px solid var(--bg-surface);
+            border-radius: 50%;
+            cursor: crosshair;
+            z-index: 16;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Séparateur vertical dans le ruban */
+        .toolbar-divider {
+            width: 1px;
+            height: 18px;
+            background-color: var(--border-hairline);
+            margin: 0 4px;
+        }
+
+        /* Modale feuille Apple (Confirmation destructive) */
+        .sheet-backdrop {
+            background-color: rgba(0, 0, 0, 0.42);
+        }
+        .sheet-dialog {
+            background-color: var(--bg-surface);
+            box-shadow: var(--shadow-sheet);
+            border: 1px solid var(--border-hairline);
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- Input caché pour ouvrir des fichiers locaux -->
+    <input type="file" id="fileOpenInput" accept=".json,.csv,.txt" class="hidden" onchange="handleFileOpen(event)">
+
+    <!-- Barre d'outils unifiée Liquid Glass (Style macOS) -->
+    <header class="liquid-glass px-3 sm:px-4 py-2 flex items-center justify-between gap-2 z-30">
+        <!-- Gauche : Logo, Titre puis Barre de menus -->
+        <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 shadow-sm" style="background-color: var(--accent); color: #ffffff;">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+            </div>
+
+            <input type="text" id="docTitle" value="Le Tableur" aria-label="Nom du classeur"
+                size="10"
+                oninput="this.size = Math.max(4, this.value.length)"
+                class="bg-transparent font-semibold text-sm sm:text-[15px] tracking-tight w-auto max-w-[160px] sm:max-w-[220px] px-1.5 py-0.5 rounded-md focus:outline-none transition shrink-0"
+                style="color: var(--text-primary);"
+                onfocus="this.style.backgroundColor='var(--bg-control)'"
+                onblur="this.style.backgroundColor='transparent'"
+                title="Cliquer pour renommer le document">
+
+            <div class="toolbar-divider hidden sm:block mx-0.5"></div>
+
+            <!-- Barre de menus macOS -->
+            <nav class="flex items-center gap-0.5 shrink-0 overflow-x-auto" aria-label="Menu principal">
+                <button type="button" id="menuBtnFile" onclick="toggleTopMenu('file', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Fichier
+                </button>
+                <button type="button" id="menuBtnEdit" onclick="toggleTopMenu('edit', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Édition
+                </button>
+                <button type="button" id="menuBtnView" onclick="toggleTopMenu('view', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Affichage
+                </button>
+                <button type="button" id="menuBtnInsert" onclick="toggleTopMenu('insert', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Insertion
+                </button>
+                <button type="button" id="menuBtnFormat" onclick="toggleTopMenu('format', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Format
+                </button>
+                <button type="button" id="menuBtnData" onclick="toggleTopMenu('data', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Données
+                </button>
+            </nav>
+        </div>
+
+        <!-- Droite : Actions rapides & Export -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button onclick="loadDemoData()" class="hig-btn gap-1.5 px-2.5" style="background-color: var(--bg-control);" title="Charger un tableau d'exemple">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+                <span class="hidden md:inline text-[13px]">Exemple</span>
+            </button>
+
+            <button onclick="exportToCSV()" class="hig-btn gap-1.5 px-3 text-white shadow-sm" style="background-color: var(--accent);" title="Exporter la feuille au format CSV">
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                <span class="text-[13px] font-medium">Exporter</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Menu Déroulant : FICHIER -->
+    <div id="dropdownFile" class="mac-dropdown hidden" role="menu" aria-label="Menu Fichier">
+        <button type="button" class="mac-menu-item" onclick="newWorkbook()">
+            <span class="flex items-center gap-2"><i data-lucide="file-plus" class="w-3.5 h-3.5"></i> Nouveau classeur</span>
+            <span class="mac-shortcut">⌘N</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="triggerOpenFile()">
+            <span class="flex items-center gap-2"><i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Ouvrir…</span>
+            <span class="mac-shortcut">⌘O</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); loadDemoData()">
+            <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Charger un modèle exemple</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="saveWorkbookJSON()">
+            <span class="flex items-center gap-2"><i data-lucide="save" class="w-3.5 h-3.5"></i> Enregistrer (.json)</span>
+            <span class="mac-shortcut">⌘S</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); exportToCSV()">
+            <span class="flex items-center gap-2"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Exporter en CSV…</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <!-- Sous-menu Préférences (Thème de couleur) -->
+        <div class="relative" id="prefMenuWrapper" onmouseenter="openPrefSubmenu()" onmouseleave="scheduleClosePrefSubmenu()">
+            <button type="button" id="prefMenuTrigger" class="mac-menu-item" onclick="togglePrefSubmenu(event)" aria-haspopup="true" aria-expanded="false">
+                <span class="flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Préférences</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
+            </button>
+
+            <!-- Panneau latéral du sous-menu Préférences -->
+            <div id="submenuPreferences" class="mac-submenu hidden" role="menu" aria-label="Thème de couleur">
+                <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
+                    Thème de couleur
+                </div>
+                <button type="button" class="mac-menu-item" onclick="setThemePreference('light')">
+                    <span class="flex items-center gap-2"><i data-lucide="sun" class="w-3.5 h-3.5"></i> Pâle</span>
+                    <i data-lucide="check" id="checkThemeLight" class="w-3.5 h-3.5 hidden"></i>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="setThemePreference('dark')">
+                    <span class="flex items-center gap-2"><i data-lucide="moon" class="w-3.5 h-3.5"></i> Foncé</span>
+                    <i data-lucide="check" id="checkThemeDark" class="w-3.5 h-3.5 hidden"></i>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="setThemePreference('auto')">
+                    <span class="flex items-center gap-2"><i data-lucide="laptop" class="w-3.5 h-3.5"></i> Auto (Système)</span>
+                    <i data-lucide="check" id="checkThemeAuto" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); promptClearSheet()">
+            <span class="flex items-center gap-2"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Effacer la feuille…</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : ÉDITION -->
+    <div id="dropdownEdit" class="mac-dropdown hidden" role="menu" aria-label="Menu Édition">
+        <button type="button" id="menuEditUndo" class="mac-menu-item" onclick="closeTopMenus(); undo()">
+            <span class="flex items-center gap-2"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i> Annuler</span>
+            <span class="mac-shortcut">⌘Z</span>
+        </button>
+        <button type="button" id="menuEditRedo" class="mac-menu-item" onclick="closeTopMenus(); redo()">
+            <span class="flex items-center gap-2"><i data-lucide="redo-2" class="w-3.5 h-3.5"></i> Rétablir</span>
+            <span class="mac-shortcut">⇧⌘Z</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); cutSelection()">
+            <span class="flex items-center gap-2"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Couper</span>
+            <span class="mac-shortcut">⌘X</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); copySelection()">
+            <span class="flex items-center gap-2"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier</span>
+            <span class="mac-shortcut">⌘C</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); pasteSelection()">
+            <span class="flex items-center gap-2"><i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i> Coller</span>
+            <span class="mac-shortcut">⌘V</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); selectAllCells()">
+            <span class="flex items-center gap-2"><i data-lucide="box-select" class="w-3.5 h-3.5"></i> Tout sélectionner</span>
+            <span class="mac-shortcut">⌘A</span>
+        </button>
+        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteSelectedCells()">
+            <span class="flex items-center gap-2"><i data-lucide="delete" class="w-3.5 h-3.5"></i> Supprimer le contenu</span>
+            <span class="mac-shortcut">⌫</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : AFFICHAGE -->
+    <div id="dropdownView" class="mac-dropdown hidden" role="menu" aria-label="Menu Affichage">
+        <!-- Sous-menu : Afficher -->
+        <div class="relative" onmouseenter="openViewSubmenu('submenuViewShow')" onmouseleave="scheduleCloseViewSubmenu('submenuViewShow')">
+            <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewShow', event)" aria-haspopup="true">
+                <span class="flex items-center gap-2"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Afficher</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
+            </button>
+            <div id="submenuViewShow" class="mac-submenu hidden" role="menu">
+                <button type="button" class="mac-menu-item" onclick="toggleViewOption('formulaBar')">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkViewFormulaBar" class="w-3.5 h-3.5"></i>
+                        <span>Barre de formule</span>
+                    </span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="toggleViewOption('gridlines')">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkViewGridlines" class="w-3.5 h-3.5"></i>
+                        <span>Quadrillage</span>
+                    </span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="toggleViewOption('showFormulas')">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkViewFormulas" class="w-3.5 h-3.5 invisible"></i>
+                        <span>Formules</span>
+                    </span>
+                    <span class="mac-shortcut">Ctrl+`</span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="toggleViewOption('headers')">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkViewHeaders" class="w-3.5 h-3.5"></i>
+                        <span>En-têtes (A–Z, 1–50)</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sous-menu : Figer -->
+        <div class="relative" onmouseenter="openViewSubmenu('submenuViewFreeze')" onmouseleave="scheduleCloseViewSubmenu('submenuViewFreeze')">
+            <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewFreeze', event)" aria-haspopup="true">
+                <span class="flex items-center gap-2"><i data-lucide="panel-top-close" class="w-3.5 h-3.5"></i> Figer</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
+            </button>
+            <div id="submenuViewFreeze" class="mac-submenu hidden" role="menu">
+                <button type="button" class="mac-menu-item" onclick="setFreezePanes(0, null)">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkFreezeRow0" class="w-3.5 h-3.5"></i>
+                        <span>Aucune rangée</span>
+                    </span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="setFreezePanes(1, null)">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkFreezeRow1" class="w-3.5 h-3.5 invisible"></i>
+                        <span>1 rangée</span>
+                    </span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="setFreezePanes(selection.start.row + 1, null)">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkFreezeRowCustom" class="w-3.5 h-3.5 invisible"></i>
+                        <span id="labelFreezeRowActive">Jusqu'à la rangée 1</span>
+                    </span>
+                </button>
+
+                <div class="mac-menu-sep"></div>
+
+                <button type="button" class="mac-menu-item" onclick="setFreezePanes(null, 0)">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkFreezeCol0" class="w-3.5 h-3.5"></i>
+                        <span>Aucune colonne</span>
+                    </span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="setFreezePanes(null, 1)">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkFreezeCol1" class="w-3.5 h-3.5 invisible"></i>
+                        <span>1 colonne</span>
+                    </span>
+                </button>
+                <button type="button" class="mac-menu-item" onclick="setFreezePanes(null, selection.start.col + 1)">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="check" id="checkFreezeColCustom" class="w-3.5 h-3.5 invisible"></i>
+                        <span id="labelFreezeColActive">Jusqu'à la colonne A</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mac-menu-sep"></div>
+
+        <!-- Sous-menu : Zoom -->
+        <div class="relative" onmouseenter="openViewSubmenu('submenuViewZoom')" onmouseleave="scheduleCloseViewSubmenu('submenuViewZoom')">
+            <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewZoom', event)" aria-haspopup="true">
+                <span class="flex items-center gap-2"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Zoom</span>
+                <span class="flex items-center gap-1">
+                    <span class="mac-shortcut" id="currentZoomLabel">100 %</span>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
+                </span>
+            </button>
+            <div id="submenuViewZoom" class="mac-submenu hidden" role="menu">
+                <button type="button" class="mac-menu-item" onclick="setGridZoom(0.75)"><span>75 %</span><i data-lucide="check" id="checkZoom75" class="w-3.5 h-3.5 invisible"></i></button>
+                <button type="button" class="mac-menu-item" onclick="setGridZoom(0.9)"><span>90 %</span><i data-lucide="check" id="checkZoom90" class="w-3.5 h-3.5 invisible"></i></button>
+                <button type="button" class="mac-menu-item" onclick="setGridZoom(1)"><span>100 % (Défaut)</span><i data-lucide="check" id="checkZoom100" class="w-3.5 h-3.5"></i></button>
+                <button type="button" class="mac-menu-item" onclick="setGridZoom(1.15)"><span>115 %</span><i data-lucide="check" id="checkZoom115" class="w-3.5 h-3.5 invisible"></i></button>
+                <button type="button" class="mac-menu-item" onclick="setGridZoom(1.25)"><span>125 %</span><i data-lucide="check" id="checkZoom125" class="w-3.5 h-3.5 invisible"></i></button>
+                <button type="button" class="mac-menu-item" onclick="setGridZoom(1.5)"><span>150 %</span><i data-lucide="check" id="checkZoom150" class="w-3.5 h-3.5 invisible"></i></button>
+            </div>
+        </div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleFullScreen()">
+            <span class="flex items-center gap-2"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Plein écran</span>
+            <span class="mac-shortcut">⌃⌘F</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : INSERTION -->
+    <div id="dropdownInsert" class="mac-dropdown hidden" role="menu" aria-label="Menu Insertion">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertRowAtSelection(0)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-up-from-line" class="w-3.5 h-3.5"></i> Rangée au-dessus</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertRowAtSelection(1)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-down-from-line" class="w-3.5 h-3.5"></i> Rangée en dessous</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertColAtSelection(0)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-left-from-line" class="w-3.5 h-3.5"></i> Colonne à gauche</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertColAtSelection(1)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-right-from-line" class="w-3.5 h-3.5"></i> Colonne à droite</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertAutoSum()">
+            <span class="flex items-center gap-2"><span class="font-serif font-bold w-3.5 text-center">∑</span> Somme automatique</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertFormulaTemplate('MOYENNE')">
+            <span class="flex items-center gap-2"><i data-lucide="function-square" class="w-3.5 h-3.5"></i> Fonction Moyenne</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); insertFormulaTemplate('NB')">
+            <span class="flex items-center gap-2"><i data-lucide="hash" class="w-3.5 h-3.5"></i> Fonction Nombre (NB)</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); addNewSheet()">
+            <span class="flex items-center gap-2"><i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> Nouvelle feuille</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleCheckboxCells()">
+            <span class="flex items-center gap-2"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> Case à cocher</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openDropdownModal()">
+            <span class="flex items-center gap-2"><i data-lucide="list-filter" class="w-3.5 h-3.5"></i> Menu déroulant (liste)…</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : FORMAT -->
+    <div id="dropdownFormat" class="mac-dropdown hidden" role="menu" aria-label="Menu Format">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleFormat('bold')">
+            <span class="flex items-center gap-2"><i data-lucide="bold" class="w-3.5 h-3.5"></i> Gras</span>
+            <span class="mac-shortcut">⌘B</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleFormat('italic')">
+            <span class="flex items-center gap-2"><i data-lucide="italic" class="w-3.5 h-3.5"></i> Italique</span>
+            <span class="mac-shortcut">⌘I</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleFormat('underline')">
+            <span class="flex items-center gap-2"><i data-lucide="underline" class="w-3.5 h-3.5"></i> Souligné</span>
+            <span class="mac-shortcut">⌘U</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setFormat('align', 'left')">
+            <span class="flex items-center gap-2"><i data-lucide="align-left" class="w-3.5 h-3.5"></i> Aligner à gauche</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setFormat('align', 'center')">
+            <span class="flex items-center gap-2"><i data-lucide="align-center" class="w-3.5 h-3.5"></i> Centrer</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setFormat('align', 'right')">
+            <span class="flex items-center gap-2"><i data-lucide="align-right" class="w-3.5 h-3.5"></i> Aligner à droite</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setNumberFormat('currency')">
+            <span class="flex items-center gap-2"><i data-lucide="dollar-sign" class="w-3.5 h-3.5"></i> Monétaire ($ CA)</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setNumberFormat('percent')">
+            <span class="flex items-center gap-2"><i data-lucide="percent" class="w-3.5 h-3.5"></i> Pourcentage (%)</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setNumberFormat('number')">
+            <span class="flex items-center gap-2"><i data-lucide="binary" class="w-3.5 h-3.5"></i> Nombre standard</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleMergeCells()">
+            <span class="flex items-center gap-2"><i data-lucide="table-cells-merge" class="w-3.5 h-3.5"></i> Fusionner / Défusionner</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); applyBorderPreset('all')">
+            <span class="flex items-center gap-2"><i data-lucide="grid-2x2" class="w-3.5 h-3.5"></i> Toutes les bordures</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openCondFormatModal()">
+            <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Mise en forme conditionnelle…</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); clearSelectionFormatting()">
+            <span class="flex items-center gap-2"><i data-lucide="eraser" class="w-3.5 h-3.5"></i> Effacer la mise en forme</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : DONNÉES -->
+    <div id="dropdownData" class="mac-dropdown hidden" role="menu" aria-label="Menu Données">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); sortColumn(true)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-down-a-z" class="w-3.5 h-3.5"></i> Trier la colonne (A → Z / 0 → 9)</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); sortColumn(false)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-up-z-a" class="w-3.5 h-3.5"></i> Trier la colonne (Z → A / 9 → 0)</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); removeDuplicateRows()">
+            <span class="flex items-center gap-2"><i data-lucide="copy-minus" class="w-3.5 h-3.5"></i> Supprimer les doublons (colonne)</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openDropdownModal()">
+            <span class="flex items-center gap-2"><i data-lucide="database" class="w-3.5 h-3.5"></i> Validation & Menu déroulant…</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); refreshGridDisplay(); showToast('Formules recalculées')">
+            <span class="flex items-center gap-2"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Recalculer toutes les formules</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteSelectedRow()">
+            <span class="flex items-center gap-2"><i data-lucide="rows-3" class="w-3.5 h-3.5"></i> Supprimer la rangée active</span>
+        </button>
+        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteSelectedCol()">
+            <span class="flex items-center gap-2"><i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Supprimer la colonne active</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : BORDURES -->
+    <div id="dropdownBorders" class="mac-dropdown hidden w-64 max-h-[82vh] overflow-y-auto" role="menu" aria-label="Menu Bordures">
+        <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
+            Bordures
+        </div>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('bottom')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2" y1="13.5" x2="14" y2="13.5" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span>Bordure inférieure</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('top')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2" y1="2.5" x2="14" y2="2.5" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span>Bordure supérieure</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('left')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2.5" y1="2" x2="2.5" y2="14" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span>Bordure gauche</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('right')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="13.5" y1="2" x2="13.5" y2="14" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span>Bordure droite</span>
+            </span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('none')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="1.5 1.5"/>
+                    <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="1.5 1.5"/>
+                </svg>
+                <span>Aucune bordure</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('all')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-width="1.4"/>
+                    <line x1="8" y1="2.5" x2="8" y2="13.5" stroke="currentColor" stroke-width="1.3"/>
+                    <line x1="2.5" y1="8" x2="13.5" y2="8" stroke="currentColor" stroke-width="1.3"/>
+                </svg>
+                <span>Toutes les bordures</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('outside')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="8" y1="3" x2="8" y2="13" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="3" y1="8" x2="13" y2="8" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                </svg>
+                <span>Bordure extérieure</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('outside-thick')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-width="2.3"/>
+                    <line x1="8" y1="3.5" x2="8" y2="12.5" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="3.5" y1="8" x2="12.5" y2="8" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                </svg>
+                <span>Bordure épaisse encadrée</span>
+            </span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('bottom-double')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="9.5" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="2" y1="14.2" x2="14" y2="14.2" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <span>Bordure double (bas)</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('bottom-thick')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2" y1="13.5" x2="14" y2="13.5" stroke="currentColor" stroke-width="2.4"/>
+                </svg>
+                <span>Bordure épaisse (bas)</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('top-bottom')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <line x1="2" y1="2.5" x2="14" y2="2.5" stroke="currentColor" stroke-width="1.5"/>
+                    <line x1="2" y1="13.5" x2="14" y2="13.5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>Bordure haut et bas</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('top-bottom-thick')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <rect x="2.5" y="2.5" width="11" height="11" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="1.5 1.5"/>
+                    <line x1="2" y1="2.5" x2="14" y2="2.5" stroke="currentColor" stroke-width="1.3"/>
+                    <line x1="2" y1="13.5" x2="14" y2="13.5" stroke="currentColor" stroke-width="2.4"/>
+                </svg>
+                <span>Simple en haut et épaisse en bas</span>
+            </span>
+        </button>
+
+        <button type="button" class="mac-menu-item" onclick="applyBorderPreset('top-bottom-double')">
+            <span class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none">
+                    <line x1="2" y1="2.5" x2="14" y2="2.5" stroke="currentColor" stroke-width="1.3"/>
+                    <line x1="2" y1="12" x2="14" y2="12" stroke="currentColor" stroke-width="1.2"/>
+                    <line x1="2" y1="14.2" x2="14" y2="14.2" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+                <span>Simple en haut et double en bas</span>
+            </span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <label class="mac-menu-item cursor-pointer" onclick="event.stopPropagation()">
+            <span class="flex items-center gap-2.5">
+                <i data-lucide="pen-line" class="w-4 h-4" style="color: var(--text-secondary);"></i>
+                <span>Couleur de ligne</span>
+            </span>
+            <input type="color" id="borderColorPicker" value="#1d1d1f" onchange="setBorderColor(this.value)" class="w-5 h-5 border-0 p-0 bg-transparent cursor-pointer rounded">
+        </label>
+    </div>
+
+    <!-- Ruban de formatage compact -->
+    <div class="liquid-glass px-3 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto z-20" role="toolbar" aria-label="Outils de mise en forme">
+        <!-- Historique -->
+        <div class="hig-segment">
+            <button onclick="undo()" id="btnUndo" class="hig-btn" title="Annuler (⌘Z)" aria-label="Annuler">
+                <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="redo()" id="btnRedo" class="hig-btn" title="Rétablir (⇧⌘Z)" aria-label="Rétablir">
+                <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Éditeur de texte : Police & Taille -->
+        <div class="flex items-center gap-1">
+            <select id="fontFamilySelect" onchange="setFormat('fontFamily', this.value)" class="hig-select max-w-[125px]" title="Police de caractères" aria-label="Police de caractères">
+                <option value="">Système (SF Pro)</option>
+                <option value="'Inter', sans-serif">Inter</option>
+                <option value="'Georgia', serif">Georgia (Serif)</option>
+                <option value="ui-monospace, 'SF Mono', Menlo, monospace">Monospace</option>
+                <option value="'Arial', sans-serif">Arial</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+            </select>
+
+            <div class="hig-segment">
+                <button onclick="stepFontSize(-1)" class="hig-btn px-1.5" title="Réduire la taille du texte" aria-label="Réduire la taille">
+                    <i data-lucide="minus" class="w-3 h-3"></i>
+                </button>
+                <select id="fontSizeSelect" onchange="setFormat('fontSize', Number(this.value))" class="bg-transparent text-[12.5px] font-medium px-1 h-[24px] outline-none cursor-pointer" style="color: var(--text-primary);" title="Taille de la police" aria-label="Taille de la police">
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13.5" selected>13.5</option>
+                    <option value="15">15</option>
+                    <option value="18">18</option>
+                    <option value="22">22</option>
+                    <option value="28">28</option>
+                </select>
+                <button onclick="stepFontSize(1)" class="hig-btn px-1.5" title="Augmenter la taille du texte" aria-label="Augmenter la taille">
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Style typographique -->
+        <div class="hig-segment">
+            <button onclick="toggleFormat('bold')" id="btnBold" class="hig-btn" title="Gras (⌘B)" aria-label="Gras">
+                <i data-lucide="bold" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="toggleFormat('italic')" id="btnItalic" class="hig-btn" title="Italique (⌘I)" aria-label="Italique">
+                <i data-lucide="italic" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="toggleFormat('underline')" id="btnUnderline" class="hig-btn" title="Souligné (⌘U)" aria-label="Souligné">
+                <i data-lucide="underline" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Couleurs -->
+        <div class="hig-segment">
+            <label class="hig-btn cursor-pointer gap-1 px-2" title="Couleur du texte">
+                <i data-lucide="baseline" class="w-3.5 h-3.5"></i>
+                <input type="color" id="textColorPicker" onchange="setFormat('color', this.value)" class="w-3.5 h-3.5 border-0 p-0 bg-transparent cursor-pointer rounded">
+            </label>
+            <label class="hig-btn cursor-pointer gap-1 px-2" title="Couleur de remplissage">
+                <i data-lucide="paint-bucket" class="w-3.5 h-3.5"></i>
+                <input type="color" id="bgColorPicker" value="#ffffff" onchange="setFormat('bgColor', this.value)" class="w-3.5 h-3.5 border-0 p-0 bg-transparent cursor-pointer rounded">
+            </label>
+        </div>
+
+        <!-- Bouton Bordures (avec flèche de menu) -->
+        <div class="inline-flex items-center rounded-[7px] overflow-hidden shrink-0" style="background-color: var(--bg-control);">
+            <button type="button" onclick="applyBorderPreset(lastBorderPreset)" class="hig-btn px-2 rounded-none" title="Appliquer la dernière bordure sélectionnée" aria-label="Appliquer la bordure">
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
+                    <rect x="2" y="2" width="12" height="12" rx="1"/>
+                    <line x1="8" y1="2" x2="8" y2="14"/>
+                    <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+            </button>
+            <button type="button" id="btnBordersMenu" onclick="toggleBordersMenu(event)" class="hig-btn px-1 min-w-[20px] rounded-none border-l" style="border-color: var(--border-hairline);" title="Options de bordures" aria-haspopup="true" aria-expanded="false">
+                <i data-lucide="chevron-down" class="w-3 h-3"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Alignement -->
+        <div class="hig-segment">
+            <button onclick="setFormat('align', 'left')" id="btnAlignLeft" class="hig-btn" title="Aligner à gauche" aria-label="Aligner à gauche">
+                <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="setFormat('align', 'center')" id="btnAlignCenter" class="hig-btn" title="Centrer" aria-label="Centrer">
+                <i data-lucide="align-center" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="setFormat('align', 'right')" id="btnAlignRight" class="hig-btn" title="Aligner à droite" aria-label="Aligner à droite">
+                <i data-lucide="align-right" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Fusion de cellules -->
+        <button onclick="toggleMergeCells()" id="btnMerge" class="hig-btn gap-1.5 px-2.5" style="background-color: var(--bg-control);" title="Fusionner ou défusionner les cellules sélectionnées" aria-label="Fusionner les cellules">
+            <i data-lucide="table-cells-merge" class="w-3.5 h-3.5"></i>
+            <span class="text-[12.5px]">Fusionner</span>
+        </button>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Format numérique (CAD par défaut) -->
+        <div class="hig-segment">
+            <button onclick="setNumberFormat('currency')" class="hig-btn text-xs font-semibold" title="Format Monétaire ($ CA)">$</button>
+            <button onclick="setNumberFormat('percent')" class="hig-btn text-xs font-semibold" title="Format Pourcentage (%)">%</button>
+            <button onclick="setNumberFormat('number')" class="hig-btn text-xs font-semibold" title="Format Nombre standard">123</button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Formules rapides & Tri -->
+        <div class="hig-segment">
+            <button onclick="insertAutoSum()" class="hig-btn gap-1 px-2.5" title="Insérer une somme automatique">
+                <span class="font-serif font-bold text-sm" style="color: var(--accent);">∑</span>
+                <span class="hidden lg:inline text-[12.5px]">Somme</span>
+            </button>
+            <button onclick="sortColumn(true)" class="hig-btn" title="Trier par ordre croissant (A → Z)" aria-label="Trier croissant">
+                <i data-lucide="arrow-down-a-z" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="sortColumn(false)" class="hig-btn" title="Trier par ordre décroissant (Z → A)" aria-label="Trier décroissant">
+                <i data-lucide="arrow-up-z-a" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Contrôles intelligents : Case à cocher, Menu déroulant & Mise en forme conditionnelle -->
+        <div class="hig-segment">
+            <button onclick="toggleCheckboxCells()" id="btnCheckbox" class="hig-btn" title="Insérer ou retirer des cases à cocher" aria-label="Case à cocher">
+                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="openDropdownModal()" id="btnDropdownList" class="hig-btn" title="Configurer un menu déroulant (avec base de données)" aria-label="Menu déroulant">
+                <i data-lucide="chevron-down-square" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="openCondFormatModal()" id="btnCondFormat" class="hig-btn" title="Mise en forme conditionnelle" aria-label="Mise en forme conditionnelle">
+                <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Barre de Formule intégrée -->
+    <div id="formulaBarWrapper" class="px-3 sm:px-4 py-1.5 flex items-center gap-2 border-b" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+        <div id="activeCellDisplay" aria-live="polite"
+            class="rounded-md px-2.5 py-1 text-xs font-semibold w-20 text-center tabular-nums tracking-wide"
+            style="background-color: var(--bg-control); color: var(--text-primary);">
+            A1
+        </div>
+
+        <span class="font-serif italic font-semibold text-sm px-1 select-none" style="color: var(--text-tertiary);">fx</span>
+
+        <input type="text" id="formulaInput" aria-label="Barre de formule"
+            placeholder="Saisir une valeur ou une formule (ex. =SOMME(B2:D2))"
+            class="flex-1 rounded-md px-3 py-1 text-[13.5px] focus:outline-none transition"
+            style="background-color: var(--bg-control); color: var(--text-primary);">
+    </div>
+
+    <!-- Grille du Tableur -->
+    <main class="spreadsheet-container" id="gridContainer">
+        <table id="spreadsheetTable" role="grid" aria-label="Feuille de calcul">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </main>
+
+    <!-- Menu contextuel de tri pour les en-têtes de colonne -->
+    <div id="colSortMenu" class="fixed hidden z-50 w-56 rounded-xl p-1.5 shadow-xl border"
+         style="background-color: var(--bg-elevated); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-color: var(--border-hairline);"
+         role="menu" aria-label="Options de tri de colonne">
+        <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);" id="colSortMenuTitle">
+            Colonne A
+        </div>
+        <button type="button" onclick="applyColMenuSort(true)" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-left transition hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-primary);" role="menuitem">
+            <i data-lucide="arrow-down-a-z" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+            <span>Trier de A à Z / 0 à 9</span>
+        </button>
+        <button type="button" onclick="applyColMenuSort(false)" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-left transition hover:bg-black/5 dark:hover:bg-white/10" style="color: var(--text-primary);" role="menuitem">
+            <i data-lucide="arrow-up-z-a" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+            <span>Trier de Z à A / 9 à 0</span>
+        </button>
+    </div>
+
+    <!-- Barre inférieure : Onglets des feuilles & Statistiques en direct -->
+    <footer class="liquid-glass border-t border-b-0 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-1.5 overflow-x-auto" id="sheetTabs" role="tablist" aria-label="Feuilles du classeur"></div>
+
+        <div class="flex items-center gap-4 font-medium tabular-nums shrink-0" style="color: var(--text-secondary);" id="statusBarStats" aria-live="polite">
+            <span>Prêt</span>
+        </div>
+    </footer>
+
+    <!-- Notification HUD discrète -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-12 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-[13px] font-medium shadow-lg pointer-events-none opacity-0 translate-y-3 transition-all duration-200 z-50"
+        style="background-color: var(--text-primary); color: var(--bg-surface);">
+        Message
+    </div>
+
+    <!-- Feuille modale de confirmation destructive (Apple HIG Sheet) -->
+    <div id="confirmModal" class="fixed inset-0 sheet-backdrop hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="sheet-dialog w-full max-w-xs rounded-2xl p-5 text-center space-y-4">
+            <div class="w-11 h-11 rounded-full mx-auto flex items-center justify-center" style="background-color: rgba(255, 59, 48, 0.14); color: var(--danger);">
+                <i data-lucide="trash-2" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1">
+                <h2 id="confirmTitle" class="text-[16px] font-semibold tracking-tight">Effacer la feuille actuelle ?</h2>
+                <p class="text-[13px] leading-relaxed" style="color: var(--text-secondary);">
+                    Toutes les données et formules de cette feuille seront supprimées. Vous pourrez annuler cette action avec ⌘Z.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2 px-3 rounded-xl text-[13px] font-medium transition" style="background-color: var(--bg-control); color: var(--text-primary);">
+                    Annuler
+                </button>
+                <button onclick="confirmClearSheet()" class="flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold text-white transition" style="background-color: var(--danger);">
+                    Effacer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popover de choix pour cellule avec Menu Déroulant -->
+    <div id="cellDropdownPopover" class="mac-dropdown hidden max-h-60 overflow-y-auto" role="listbox" aria-label="Choisir une valeur"></div>
+
+    <!-- Modale : Configuration Menu Déroulant (avec Base de Données) -->
+    <div id="dropdownModal" class="fixed inset-0 sheet-backdrop hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="dropdownModalTitle">
+        <div class="sheet-dialog w-full max-w-md rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background-color: var(--accent-soft); color: var(--accent);">
+                        <i data-lucide="database" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 id="dropdownModalTitle" class="text-[15px] font-semibold tracking-tight">Menu déroulant & Base de données</h2>
+                        <p class="text-[12px]" style="color: var(--text-secondary);">Associer une liste de choix aux cellules sélectionnées</p>
+                    </div>
+                </div>
+                <button onclick="closeDropdownModal()" class="hig-btn rounded-full w-7 h-7 p-0" aria-label="Fermer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-[13px]">
+                <div>
+                    <label class="block text-[12px] font-medium mb-1" style="color: var(--text-secondary);">Source des données</label>
+                    <select id="ddSourceType" onchange="toggleDropdownSourceUI()" class="hig-select w-full">
+                        <option value="range">Plage de cellules (Base de données, ex. F2:F10)</option>
+                        <option value="manual">Liste personnalisée (séparée par des virgules)</option>
+                    </select>
+                </div>
+
+                <div id="ddRangeGroup">
+                    <label class="block text-[12px] font-medium mb-1" style="color: var(--text-secondary);">Plage source (feuille active ou autre feuille)</label>
+                    <input type="text" id="ddRangeInput" placeholder="Ex: F2:F10 ou Feuille 2!A2:A10"
+                        class="w-full rounded-lg px-3 py-1.5 text-[13px] outline-none border"
+                        style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
+                    <p class="text-[11.5px] mt-1" style="color: var(--text-tertiary);">Les valeurs de cette plage alimentent automatiquement le menu.</p>
+                </div>
+
+                <div id="ddManualGroup" class="hidden">
+                    <label class="block text-[12px] font-medium mb-1" style="color: var(--text-secondary);">Éléments de la liste</label>
+                    <input type="text" id="ddManualInput" placeholder="Ex: À faire, En cours, Terminé"
+                        class="w-full rounded-lg px-3 py-1.5 text-[13px] outline-none border"
+                        style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-primary);">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-hairline);">
+                <button onclick="removeDropdownFromSelection()" class="py-1.5 px-3 rounded-xl text-[12.5px] font-medium transition" style="color: var(--danger); background-color: rgba(255, 59, 48, 0.1);">
+                    Retirer le menu
+                </button>
+                <div class="flex items-center gap-2">
+                    <button onclick="closeDropdownModal()" class="py-1.5 px-3 rounded-xl text-[13px] font-medium transition" style="background-color: var(--bg-control); color: var(--text-primary);">
+                        Annuler
+                    </button>
+                    <button onclick="saveDropdownToSelection()" class="py-1.5 px-4 rounded-xl text-[13px] font-semibold text-white transition" style="background-color: var(--accent);">
+                        Appliquer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale : Mise en forme conditionnelle -->
+    <div id="condFormatModal" class="fixed inset-0 sheet-backdrop hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="condModalTitle">
+        <div class="sheet-dialog w-full max-w-lg rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background-color: var(--accent-soft); color: var(--accent);">
+                        <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 id="condModalTitle" class="text-[15px] font-semibold tracking-tight">Mise en forme conditionnelle</h2>
+                        <p class="text-[12px]" style="color: var(--text-secondary);">Appliquer un style automatique selon la valeur des cellules</p>
+                    </div>
+                </div>
+                <button onclick="closeCondFormatModal()" class="hig-btn rounded-full w-7 h-7 p-0" aria-label="Fermer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Formulaire d'ajout de règle -->
+            <div class="p-3.5 rounded-xl space-y-3 border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+                    <div>
+                        <label class="block text-[11.5px] font-medium mb-1" style="color: var(--text-secondary);">Plage cible</label>
+                        <input type="text" id="cfRangeInput" class="w-full rounded-lg px-2.5 py-1.5 text-[13px] outline-none border"
+                            style="background-color: var(--bg-control); border-color: transparent; color: var(--text-primary);">
+                    </div>
+                    <div>
+                        <label class="block text-[11.5px] font-medium mb-1" style="color: var(--text-secondary);">Condition</label>
+                        <select id="cfOperatorSelect" onchange="toggleCfValueField()" class="hig-select w-full">
+                            <option value="gt">Est supérieur à (&gt;)</option>
+                            <option value="lt">Est inférieur à (&lt;)</option>
+                            <option value="eq">Est égal à (=)</option>
+                            <option value="contains">Contient le texte</option>
+                            <option value="checked">Est coché (VRAI)</option>
+                            <option value="unchecked">N'est pas coché (FAUX)</option>
+                            <option value="empty">Est vide</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+                    <div id="cfValueWrapper">
+                        <label class="block text-[11.5px] font-medium mb-1" style="color: var(--text-secondary);">Valeur de comparaison</label>
+                        <input type="text" id="cfValueInput" placeholder="Ex: 500 ou Terminé"
+                            class="w-full rounded-lg px-2.5 py-1.5 text-[13px] outline-none border"
+                            style="background-color: var(--bg-control); border-color: transparent; color: var(--text-primary);">
+                    </div>
+                    <div>
+                        <label class="block text-[11.5px] font-medium mb-1" style="color: var(--text-secondary);">Style visuel</label>
+                        <select id="cfPresetSelect" class="hig-select w-full">
+                            <option value="green">Remplissage vert & texte vert foncé</option>
+                            <option value="red">Remplissage rouge & texte rouge</option>
+                            <option value="yellow">Remplissage ambre & texte brun</option>
+                            <option value="blue">Remplissage bleu & texte bleu</option>
+                            <option value="bold-gray">Gras sur fond gris doux</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end pt-1">
+                    <button onclick="addConditionalRule()" class="py-1.5 px-3.5 rounded-xl text-[12.5px] font-semibold text-white transition flex items-center gap-1.5" style="background-color: var(--accent);">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Ajouter la règle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Liste des règles actives sur la feuille -->
+            <div class="space-y-1.5">
+                <div class="text-[11.5px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
+                    Règles actives sur cette feuille
+                </div>
+                <div id="cfRulesList" class="max-h-40 overflow-y-auto space-y-1.5"></div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+                <button onclick="closeCondFormatModal()" class="py-1.5 px-4 rounded-xl text-[13px] font-medium transition" style="background-color: var(--bg-control); color: var(--text-primary);">
+                    Terminer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURATION, ÉTAT GLOBAL & THÈME
+        // ==========================================
+        const NUM_ROWS = 50;
+        const NUM_COLS = 26;
+        const DEFAULT_COL_WIDTH = 112;
+        const DEFAULT_ROW_HEIGHT = 28;
+
+        let workbook = {
+            activeSheetId: 'sheet1',
+            sheets: {
+                'sheet1': {
+                    name: 'Feuille 1',
+                    data: {},
+                    colWidths: {},
+                    rowHeights: {},
+                    merges: [],
+                    conditionalRules: []
+                }
+            }
+        };
+
+        let selection = {
+            start: { row: 0, col: 0 },
+            end: { row: 0, col: 0 },
+            isDragging: false,
+            isFilling: false
+        };
+
+        let isEditing = false;
+        let historyStack = [];
+        let redoStack = [];
+        let activeSortMenuCol = null;
+        let activeResize = null;
+        let internalClipboard = null;
+        let lastBorderPreset = 'all';
+        let currentBorderColor = '#1d1d1f';
+        let currentThemePref = 'auto';
+        let viewState = {
+            formulaBar: true,
+            gridlines: true,
+            showFormulas: false,
+            headers: true,
+            freezeRows: 0,
+            freezeCols: 0,
+            zoom: 1
+        };
+
+        function applyTheme(pref) {
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useDark = pref === 'dark' || (pref === 'auto' && prefersDark);
+            document.documentElement.classList.toggle('dark', useDark);
+
+            ['light', 'dark', 'auto'].forEach(mode => {
+                const checkEl = document.getElementById(`checkTheme${mode.charAt(0).toUpperCase() + mode.slice(1)}`);
+                if (checkEl) checkEl.classList.toggle('hidden', pref !== mode);
+            });
+        }
+
+        function setThemePreference(pref) {
+            currentThemePref = pref;
+            try { localStorage.setItem('le_tableur_theme', pref); } catch (_) {}
+            applyTheme(pref);
+            closeTopMenus();
+            refreshGridDisplay();
+            const labels = { light: 'Pâle', dark: 'Foncé', auto: 'Auto (Système)' };
+            showToast(`Thème : ${labels[pref] || pref}`);
+        }
+
+        function initTheme() {
+            try {
+                const saved = localStorage.getItem('le_tableur_theme');
+                if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+                    currentThemePref = saved;
+                }
+            } catch (_) {}
+            applyTheme(currentThemePref);
+
+            if (window.matchMedia) {
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+                    if (currentThemePref === 'auto') {
+                        applyTheme('auto');
+                        refreshGridDisplay();
+                    }
+                });
+            }
+        }
+
+        function colIndexToLetter(index) {
+            let letter = '';
+            while (index >= 0) {
+                letter = String.fromCharCode((index % 26) + 65) + letter;
+                index = Math.floor(index / 26) - 1;
+            }
+            return letter;
+        }
+
+        function letterToColIndex(letter) {
+            let col = 0;
+            for (let i = 0; i < letter.length; i++) {
+                col = col * 26 + (letter.charCodeAt(i) - 64);
+            }
+            return col - 1;
+        }
+
+        function getCellId(row, col) {
+            return `${colIndexToLetter(col)}${row + 1}`;
+        }
+
+        function parseCellId(cellId) {
+            const match = cellId.match(/^([A-Z]+)([0-9]+)$/);
+            if (!match) return null;
+            return {
+                col: letterToColIndex(match[1]),
+                row: parseInt(match[2], 10) - 1
+            };
+        }
+
+        function getCurrentSheet() {
+            return workbook.sheets[workbook.activeSheetId];
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2400);
+        }
+
+        // ==========================================
+        // MENUS MACOS : FICHIER, ÉDITION, INSERTION, FORMAT, DONNÉES & BORDURES
+        // ==========================================
+        let prefCloseTimer = null;
+
+        const TOP_MENUS = {
+            file: { btn: 'menuBtnFile', dropdown: 'dropdownFile' },
+            edit: { btn: 'menuBtnEdit', dropdown: 'dropdownEdit' },
+            view: { btn: 'menuBtnView', dropdown: 'dropdownView' },
+            insert: { btn: 'menuBtnInsert', dropdown: 'dropdownInsert' },
+            format: { btn: 'menuBtnFormat', dropdown: 'dropdownFormat' },
+            data: { btn: 'menuBtnData', dropdown: 'dropdownData' }
+        };
+
+        function toggleTopMenu(menuName, event) {
+            event.stopPropagation();
+            const target = TOP_MENUS[menuName];
+            if (!target) return;
+
+            const btn = document.getElementById(target.btn);
+            const dropdown = document.getElementById(target.dropdown);
+            const wasOpen = !dropdown.classList.contains('hidden');
+
+            closeTopMenus();
+            closeBordersMenu();
+            if (wasOpen) return;
+
+            if (menuName === 'edit') {
+                document.getElementById('menuEditUndo').disabled = historyStack.length === 0;
+                document.getElementById('menuEditRedo').disabled = redoStack.length === 0;
+            }
+            if (menuName === 'view') {
+                syncViewMenuUI();
+            }
+
+            const rect = btn.getBoundingClientRect();
+            dropdown.classList.remove('hidden');
+            const menuW = dropdown.offsetWidth || 235;
+            const left = Math.min(window.innerWidth - menuW - 8, Math.max(8, rect.left));
+            dropdown.style.top = `${rect.bottom + 5}px`;
+            dropdown.style.left = `${left}px`;
+            btn.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            lucide.createIcons();
+        }
+
+        function closeTopMenus() {
+            Object.values(TOP_MENUS).forEach(({ btn, dropdown }) => {
+                const d = document.getElementById(dropdown);
+                const b = document.getElementById(btn);
+                if (d) d.classList.add('hidden');
+                if (b) {
+                    b.classList.remove('open');
+                    b.setAttribute('aria-expanded', 'false');
+                }
+            });
+            closePrefSubmenu();
+            closeAllViewSubmenus();
+        }
+
+        let viewSubTimers = {};
+        function openViewSubmenu(subId) {
+            clearTimeout(viewSubTimers[subId]);
+            closeAllViewSubmenus(subId);
+            const sub = document.getElementById(subId);
+            if (!sub) return;
+            sub.classList.remove('hidden');
+            sub.style.top = '-5px';
+            sub.style.left = 'calc(100% + 4px)';
+            const rect = sub.getBoundingClientRect();
+            if (rect.right > window.innerWidth - 8) {
+                sub.style.left = 'auto';
+                sub.style.right = 'calc(100% + 4px)';
+            }
+            lucide.createIcons();
+        }
+
+        function scheduleCloseViewSubmenu(subId) {
+            viewSubTimers[subId] = setTimeout(() => {
+                document.getElementById(subId)?.classList.add('hidden');
+            }, 180);
+        }
+
+        function closeAllViewSubmenus(exceptId = null) {
+            ['submenuViewShow', 'submenuViewFreeze', 'submenuViewZoom'].forEach(id => {
+                if (id !== exceptId) document.getElementById(id)?.classList.add('hidden');
+            });
+        }
+
+        function toggleViewSubmenu(subId, event) {
+            event.stopPropagation();
+            const sub = document.getElementById(subId);
+            if (!sub) return;
+            if (sub.classList.contains('hidden')) openViewSubmenu(subId);
+            else sub.classList.add('hidden');
+        }
+
+        function syncViewMenuUI() {
+            const setCheck = (id, active) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('invisible', !active);
+            };
+            setCheck('checkViewFormulaBar', viewState.formulaBar);
+            setCheck('checkViewGridlines', viewState.gridlines);
+            setCheck('checkViewFormulas', viewState.showFormulas);
+            setCheck('checkViewHeaders', viewState.headers);
+
+            const activeR = selection.start.row + 1;
+            const activeC = selection.start.col + 1;
+            const lblRow = document.getElementById('labelFreezeRowActive');
+            const lblCol = document.getElementById('labelFreezeColActive');
+            if (lblRow) lblRow.textContent = `Jusqu'à la rangée ${activeR}`;
+            if (lblCol) lblCol.textContent = `Jusqu'à la colonne ${colIndexToLetter(selection.start.col)}`;
+
+            setCheck('checkFreezeRow0', viewState.freezeRows === 0);
+            setCheck('checkFreezeRow1', viewState.freezeRows === 1);
+            setCheck('checkFreezeRowCustom', viewState.freezeRows > 1);
+
+            setCheck('checkFreezeCol0', viewState.freezeCols === 0);
+            setCheck('checkFreezeCol1', viewState.freezeCols === 1);
+            setCheck('checkFreezeColCustom', viewState.freezeCols > 1);
+
+            const zoomPct = Math.round(viewState.zoom * 100);
+            const zoomLbl = document.getElementById('currentZoomLabel');
+            if (zoomLbl) zoomLbl.textContent = `${zoomPct} %`;
+            [75, 90, 100, 115, 125, 150].forEach(z => setCheck(`checkZoom${z}`, zoomPct === z));
+        }
+
+        function toggleViewOption(opt) {
+            viewState[opt] = !viewState[opt];
+            const table = document.getElementById('spreadsheetTable');
+            const formulaBar = document.getElementById('formulaBarWrapper');
+
+            if (opt === 'formulaBar' && formulaBar) {
+                formulaBar.classList.toggle('hidden', !viewState.formulaBar);
+            } else if (opt === 'gridlines' && table) {
+                table.classList.toggle('hide-gridlines', !viewState.gridlines);
+            } else if (opt === 'headers' && table) {
+                table.classList.toggle('hide-headers', !viewState.headers);
+                applyFrozenPositions();
+            } else if (opt === 'showFormulas') {
+                refreshGridDisplay();
+            }
+
+            syncViewMenuUI();
+            const names = {
+                formulaBar: viewState.formulaBar ? 'Barre de formule affichée' : 'Barre de formule masquée',
+                gridlines: viewState.gridlines ? 'Quadrillage affiché' : 'Quadrillage masqué',
+                headers: viewState.headers ? 'En-têtes affichés' : 'En-têtes masqués',
+                showFormulas: viewState.showFormulas ? 'Affichage des formules activé' : 'Affichage des résultats activé'
+            };
+            showToast(names[opt]);
+        }
+
+        function setFreezePanes(rows, cols) {
+            if (rows !== null) viewState.freezeRows = rows;
+            if (cols !== null) viewState.freezeCols = cols;
+            closeTopMenus();
+            applyFrozenPositions();
+            showToast(`Volet figé (${viewState.freezeRows} lig., ${viewState.freezeCols} col.)`);
+        }
+
+        function applyFrozenPositions() {
+            const sheet = getCurrentSheet();
+            const headerH = viewState.headers ? 28 : 0;
+            const rowHeaderW = viewState.headers ? 50 : 0;
+
+            let topOffsets = [];
+            let accTop = headerH;
+            for (let r = 0; r < NUM_ROWS; r++) {
+                topOffsets[r] = accTop;
+                accTop += (sheet.rowHeights && sheet.rowHeights[r]) || DEFAULT_ROW_HEIGHT;
+            }
+
+            let leftOffsets = [];
+            let accLeft = rowHeaderW;
+            for (let c = 0; c < NUM_COLS; c++) {
+                leftOffsets[c] = accLeft;
+                accLeft += (sheet.colWidths && sheet.colWidths[c]) || DEFAULT_COL_WIDTH;
+            }
+
+            for (let r = 0; r < NUM_ROWS; r++) {
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const td = document.getElementById(`cell-${getCellId(r, c)}`);
+                    if (!td) continue;
+                    const isFR = r < viewState.freezeRows;
+                    const isFC = c < viewState.freezeCols;
+                    td.classList.toggle('frozen-row', isFR);
+                    td.classList.toggle('frozen-col', isFC);
+                    td.style.top = isFR ? `${topOffsets[r]}px` : '';
+                    td.style.left = isFC ? `${leftOffsets[c]}px` : '';
+                }
+            }
+        }
+
+        function setGridZoom(zoomLevel) {
+            viewState.zoom = zoomLevel;
+            const table = document.getElementById('spreadsheetTable');
+            if (table) {
+                table.style.zoom = String(zoomLevel);
+            }
+            closeTopMenus();
+            showToast(`Zoom : ${Math.round(zoomLevel * 100)} %`);
+        }
+
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.().catch(() => {
+                    showToast('Plein écran non autorisé dans cet aperçu');
+                });
+            } else {
+                document.exitFullscreen?.();
+            }
+        }
+
+        function openPrefSubmenu() {
+            clearTimeout(prefCloseTimer);
+            const sub = document.getElementById('submenuPreferences');
+            const trigger = document.getElementById('prefMenuTrigger');
+            if (!sub || !trigger) return;
+
+            sub.classList.remove('hidden');
+            sub.style.top = '-5px';
+            sub.style.left = 'calc(100% + 4px)';
+
+            // Ajustement si le sous-menu dépasse à droite sur petit écran
+            const subRect = sub.getBoundingClientRect();
+            if (subRect.right > window.innerWidth - 8) {
+                sub.style.left = 'auto';
+                sub.style.right = 'calc(100% + 4px)';
+            }
+
+            trigger.setAttribute('aria-expanded', 'true');
+            lucide.createIcons();
+        }
+
+        function scheduleClosePrefSubmenu() {
+            prefCloseTimer = setTimeout(closePrefSubmenu, 180);
+        }
+
+        function closePrefSubmenu() {
+            const sub = document.getElementById('submenuPreferences');
+            const trigger = document.getElementById('prefMenuTrigger');
+            if (sub) sub.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        function togglePrefSubmenu(event) {
+            event.stopPropagation();
+            const sub = document.getElementById('submenuPreferences');
+            if (sub.classList.contains('hidden')) openPrefSubmenu();
+            else closePrefSubmenu();
+        }
+
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('.mac-dropdown') && !e.target.closest('.mac-menubar-item')) {
+                closeTopMenus();
+            }
+            if (!e.target.closest('#dropdownBorders') && !e.target.closest('#btnBordersMenu')) {
+                closeBordersMenu();
+            }
+        });
+
+        // ==========================================
+        // GESTION DES BORDURES DE CELLULES
+        // ==========================================
+        function toggleBordersMenu(event) {
+            event.stopPropagation();
+            const btn = document.getElementById('btnBordersMenu');
+            const dropdown = document.getElementById('dropdownBorders');
+            const wasOpen = !dropdown.classList.contains('hidden');
+
+            closeTopMenus();
+            closeBordersMenu();
+            if (wasOpen) return;
+
+            const rect = btn.getBoundingClientRect();
+            dropdown.classList.remove('hidden');
+            const menuW = dropdown.offsetWidth || 256;
+            const left = Math.min(window.innerWidth - menuW - 10, Math.max(8, rect.left - 28));
+            dropdown.style.top = `${rect.bottom + 5}px`;
+            dropdown.style.left = `${left}px`;
+            btn.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+            lucide.createIcons();
+        }
+
+        function closeBordersMenu() {
+            const dropdown = document.getElementById('dropdownBorders');
+            const btn = document.getElementById('btnBordersMenu');
+            if (dropdown) dropdown.classList.add('hidden');
+            if (btn) {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function setBorderColor(hexColor) {
+            currentBorderColor = hexColor;
+            applyBorderPreset(lastBorderPreset);
+        }
+
+        function applyBorderPreset(preset) {
+            lastBorderPreset = preset;
+            closeBordersMenu();
+            saveHistory();
+
+            const sheet = getCurrentSheet();
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const pickerVal = document.getElementById('borderColorPicker')?.value;
+            const defaultLineColor = isDark ? '#f5f5f7' : '#1d1d1f';
+            const lineColor = (pickerVal && pickerVal !== '#1d1d1f') ? pickerVal : defaultLineColor;
+
+            const thin = `1px solid ${lineColor}`;
+            const thick = `2px solid ${lineColor}`;
+            const double = `3px double ${lineColor}`;
+
+            const ensureCell = (r, c) => {
+                const id = getCellId(r, c);
+                if (!sheet.data[id]) sheet.data[id] = { raw: '', format: {} };
+                if (!sheet.data[id].format.borders) sheet.data[id].format.borders = {};
+                return sheet.data[id].format.borders;
+            };
+
+            const setSide = (r, c, side, styleVal) => {
+                if (r < 0 || r >= NUM_ROWS || c < 0 || c >= NUM_COLS) return;
+                const b = ensureCell(r, c);
+                b[side] = styleVal;
+
+                // Synchroniser la bordure partagée avec la cellule adjacente (car border-collapse: separate)
+                if (side === 'top' && r > 0) {
+                    const above = ensureCell(r - 1, c);
+                    above.bottom = 'none';
+                } else if (side === 'left' && c > 0) {
+                    const leftCell = ensureCell(r, c - 1);
+                    leftCell.right = 'none';
+                } else if (side === 'bottom' && r < NUM_ROWS - 1) {
+                    const below = sheet.data[getCellId(r + 1, c)]?.format?.borders;
+                    if (below && below.top) delete below.top;
+                } else if (side === 'right' && c < NUM_COLS - 1) {
+                    const rightCell = sheet.data[getCellId(r, c + 1)]?.format?.borders;
+                    if (rightCell && rightCell.left) delete rightCell.left;
+                }
+            };
+
+            const clearCellBorders = (r, c) => {
+                const id = getCellId(r, c);
+                if (sheet.data[id]?.format) {
+                    delete sheet.data[id].format.borders;
+                }
+                // Rétablir les bordures par défaut des voisins si elles avaient été masquées
+                if (r > 0) {
+                    const above = sheet.data[getCellId(r - 1, c)]?.format?.borders;
+                    if (above && above.bottom === 'none') delete above.bottom;
+                }
+                if (c > 0) {
+                    const leftCell = sheet.data[getCellId(r, c - 1)]?.format?.borders;
+                    if (leftCell && leftCell.right === 'none') delete leftCell.right;
+                }
+            };
+
+            for (let r = minR; r <= maxR; r++) {
+                for (let c = minC; c <= maxC; c++) {
+                    if (preset === 'none') {
+                        clearCellBorders(r, c);
+                        continue;
+                    }
+
+                    const isTop = (r === minR);
+                    const isBottom = (r === maxR);
+                    const isLeft = (c === minC);
+                    const isRight = (c === maxC);
+
+                    switch (preset) {
+                        case 'bottom':
+                            if (isBottom) setSide(r, c, 'bottom', thin);
+                            break;
+                        case 'top':
+                            if (isTop) setSide(r, c, 'top', thin);
+                            break;
+                        case 'left':
+                            if (isLeft) setSide(r, c, 'left', thin);
+                            break;
+                        case 'right':
+                            if (isRight) setSide(r, c, 'right', thin);
+                            break;
+                        case 'all':
+                            setSide(r, c, 'top', thin);
+                            setSide(r, c, 'bottom', thin);
+                            setSide(r, c, 'left', thin);
+                            setSide(r, c, 'right', thin);
+                            break;
+                        case 'outside':
+                            if (isTop) setSide(r, c, 'top', thin);
+                            if (isBottom) setSide(r, c, 'bottom', thin);
+                            if (isLeft) setSide(r, c, 'left', thin);
+                            if (isRight) setSide(r, c, 'right', thin);
+                            break;
+                        case 'outside-thick':
+                            if (isTop) setSide(r, c, 'top', thick);
+                            if (isBottom) setSide(r, c, 'bottom', thick);
+                            if (isLeft) setSide(r, c, 'left', thick);
+                            if (isRight) setSide(r, c, 'right', thick);
+                            break;
+                        case 'bottom-double':
+                            if (isBottom) setSide(r, c, 'bottom', double);
+                            break;
+                        case 'bottom-thick':
+                            if (isBottom) setSide(r, c, 'bottom', thick);
+                            break;
+                        case 'top-bottom':
+                            if (isTop) setSide(r, c, 'top', thin);
+                            if (isBottom) setSide(r, c, 'bottom', thin);
+                            break;
+                        case 'top-bottom-thick':
+                            if (isTop) setSide(r, c, 'top', thin);
+                            if (isBottom) setSide(r, c, 'bottom', thick);
+                            break;
+                        case 'top-bottom-double':
+                            if (isTop) setSide(r, c, 'top', thin);
+                            if (isBottom) setSide(r, c, 'bottom', double);
+                            break;
+                    }
+                }
+            }
+
+            refreshGridDisplay();
+            showToast(preset === 'none' ? 'Bordures effacées' : 'Bordure appliquée');
+        }
+
+        // Actions du menu Fichier
+        function newWorkbook() {
+            closeTopMenus();
+            saveHistory();
+            workbook = {
+                activeSheetId: 'sheet1',
+                sheets: {
+                    'sheet1': {
+                        name: 'Feuille 1',
+                        data: {},
+                        colWidths: {},
+                        rowHeights: {},
+                        merges: []
+                    }
+                }
+            };
+            document.getElementById('docTitle').value = 'Le Tableur';
+            renderSheetTabs();
+            applySheetDimensions();
+            refreshGridDisplay();
+            selectCell(0, 0);
+            showToast('Nouveau classeur créé');
+        }
+
+        function triggerOpenFile() {
+            closeTopMenus();
+            const input = document.getElementById('fileOpenInput');
+            input.value = '';
+            input.click();
+        }
+
+        function handleFileOpen(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const content = String(e.target.result || '');
+                    saveHistory();
+
+                    if (file.name.toLowerCase().endsWith('.json')) {
+                        const parsed = JSON.parse(content);
+                        if (parsed && parsed.sheets && parsed.activeSheetId) {
+                            workbook = parsed;
+                        } else {
+                            throw new Error('Format JSON invalide');
+                        }
+                    } else {
+                        // Import CSV / TXT (séparateur ; ou ,)
+                        const sheet = getCurrentSheet();
+                        sheet.data = {};
+                        sheet.merges = [];
+                        const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/);
+                        const sep = (lines[0] && lines[0].includes(';')) ? ';' : ',';
+                        lines.forEach((line, r) => {
+                            if (r >= NUM_ROWS || !line.trim()) return;
+                            const cells = line.split(sep).map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"'));
+                            cells.forEach((val, c) => {
+                                if (c >= NUM_COLS) return;
+                                if (val !== '') {
+                                    sheet.data[getCellId(r, c)] = { raw: val, format: {} };
+                                }
+                            });
+                        });
+                    }
+
+                    renderSheetTabs();
+                    applySheetDimensions();
+                    refreshGridDisplay();
+                    selectCell(0, 0);
+                    showToast(`Fichier « ${file.name} » ouvert`);
+                } catch (err) {
+                    showToast('Erreur lors de l’ouverture du fichier');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function saveWorkbookJSON() {
+            closeTopMenus();
+            const title = (document.getElementById('docTitle').value || 'Le Tableur').trim();
+            const blob = new Blob([JSON.stringify(workbook, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${title}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Classeur enregistré (.json)');
+        }
+
+        // ==========================================
+        // ACTIONS ÉDITION, INSERTION, FORMAT & DONNÉES
+        // ==========================================
+        function copySelection(notify = true) {
+            const sheet = getCurrentSheet();
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+
+            const cells = [];
+            let tsvRows = [];
+            for (let r = minR; r <= maxR; r++) {
+                let rowVals = [];
+                for (let c = minC; c <= maxC; c++) {
+                    const id = getCellId(r, c);
+                    const data = sheet.data[id] ? JSON.parse(JSON.stringify(sheet.data[id])) : { raw: '', format: {} };
+                    cells.push({ dRow: r - minR, dCol: c - minC, data });
+                    rowVals.push(String(evaluateCell(id)));
+                }
+                tsvRows.push(rowVals.join('\t'));
+            }
+            internalClipboard = { cells };
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = tsvRows.join('\n');
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (_) {}
+
+            if (notify) showToast('Sélection copiée');
+        }
+
+        function cutSelection() {
+            copySelection(false);
+            deleteSelectedCells();
+            showToast('Sélection coupée');
+        }
+
+        function pasteSelection() {
+            if (!internalClipboard || !internalClipboard.cells) {
+                showToast('Rien à coller');
+                return;
+            }
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const baseR = selection.start.row;
+            const baseC = selection.start.col;
+
+            internalClipboard.cells.forEach(({ dRow, dCol, data }) => {
+                const tr = baseR + dRow;
+                const tc = baseC + dCol;
+                if (tr < NUM_ROWS && tc < NUM_COLS) {
+                    sheet.data[getCellId(tr, tc)] = JSON.parse(JSON.stringify(data));
+                }
+            });
+
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Collé');
+        }
+
+        function selectAllCells() {
+            selection.start = { row: 0, col: 0 };
+            selection.end = { row: NUM_ROWS - 1, col: NUM_COLS - 1 };
+            updateSelectionUI();
+        }
+
+        function insertRowAtSelection(offset = 0) {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const insertAt = selection.start.row + offset;
+
+            for (let r = NUM_ROWS - 1; r > insertAt; r--) {
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const above = sheet.data[getCellId(r - 1, c)];
+                    if (above) sheet.data[getCellId(r, c)] = JSON.parse(JSON.stringify(above));
+                    else delete sheet.data[getCellId(r, c)];
+                }
+            }
+            for (let c = 0; c < NUM_COLS; c++) {
+                delete sheet.data[getCellId(insertAt, c)];
+            }
+
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Rangée insérée');
+        }
+
+        function insertColAtSelection(offset = 0) {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const insertAt = selection.start.col + offset;
+
+            for (let c = NUM_COLS - 1; c > insertAt; c--) {
+                for (let r = 0; r < NUM_ROWS; r++) {
+                    const left = sheet.data[getCellId(r, c - 1)];
+                    if (left) sheet.data[getCellId(r, c)] = JSON.parse(JSON.stringify(left));
+                    else delete sheet.data[getCellId(r, c)];
+                }
+            }
+            for (let r = 0; r < NUM_ROWS; r++) {
+                delete sheet.data[getCellId(r, insertAt)];
+            }
+
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Colonne insérée');
+        }
+
+        function insertFormulaTemplate(funcName) {
+            const r = selection.start.row;
+            const c = selection.start.col;
+            if (r === 0) {
+                showToast('Placez le curseur sous une colonne de nombres.');
+                return;
+            }
+            let startRow = r - 1;
+            while (startRow >= 0 && typeof evaluateCell(getCellId(startRow, c)) === 'number') {
+                startRow--;
+            }
+            startRow++;
+            if (startRow <= r - 1) {
+                saveHistory();
+                const formula = `=${funcName}(${getCellId(startRow, c)}:${getCellId(r - 1, c)})`;
+                setCellRawValue(getCellId(r, c), formula);
+                refreshGridDisplay();
+                updateSelectionUI();
+                showToast(`Formule insérée : ${formula}`);
+            } else {
+                showToast('Aucun nombre détecté au-dessus.');
+            }
+        }
+
+        function clearSelectionFormatting() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            forEachSelectedCell((cellId) => {
+                if (sheet.data[cellId]) {
+                    sheet.data[cellId].format = {};
+                }
+            });
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Mise en forme effacée');
+        }
+
+        function removeDuplicateRows() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const col = selection.start.col;
+            const seen = new Set();
+            let removed = 0;
+
+            for (let r = 1; r < NUM_ROWS; r++) {
+                const val = String(evaluateCell(getCellId(r, col))).trim();
+                if (val === '') continue;
+                if (seen.has(val)) {
+                    for (let c = 0; c < NUM_COLS; c++) {
+                        delete sheet.data[getCellId(r, c)];
+                    }
+                    removed++;
+                } else {
+                    seen.add(val);
+                }
+            }
+            refreshGridDisplay();
+            showToast(removed > 0 ? `${removed} doublon(s) supprimé(s)` : 'Aucun doublon trouvé');
+        }
+
+        function deleteSelectedRow() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const delRow = selection.start.row;
+            for (let r = delRow; r < NUM_ROWS - 1; r++) {
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const below = sheet.data[getCellId(r + 1, c)];
+                    if (below) sheet.data[getCellId(r, c)] = JSON.parse(JSON.stringify(below));
+                    else delete sheet.data[getCellId(r, c)];
+                }
+            }
+            for (let c = 0; c < NUM_COLS; c++) delete sheet.data[getCellId(NUM_ROWS - 1, c)];
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Rangée supprimée');
+        }
+
+        function deleteSelectedCol() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const delCol = selection.start.col;
+            for (let c = delCol; c < NUM_COLS - 1; c++) {
+                for (let r = 0; r < NUM_ROWS; r++) {
+                    const right = sheet.data[getCellId(r, c + 1)];
+                    if (right) sheet.data[getCellId(r, c)] = JSON.parse(JSON.stringify(right));
+                    else delete sheet.data[getCellId(r, c)];
+                }
+            }
+            for (let r = 0; r < NUM_ROWS; r++) delete sheet.data[getCellId(r, NUM_COLS - 1)];
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Colonne supprimée');
+        }
+
+        // ==========================================
+        // MOTEUR DE CALCUL (FORMULES & PLAGES)
+        // ==========================================
+        function expandRange(rangeStr) {
+            const parts = rangeStr.split(':');
+            if (parts.length !== 2) return [];
+            const start = parseCellId(parts[0].trim());
+            const end = parseCellId(parts[1].trim());
+            if (!start || !end) return [];
+
+            const minR = Math.min(start.row, end.row);
+            const maxR = Math.max(start.row, end.row);
+            const minC = Math.min(start.col, end.col);
+            const maxC = Math.max(start.col, end.col);
+
+            const ids = [];
+            for (let r = minR; r <= maxR; r++) {
+                for (let c = minC; c <= maxC; c++) {
+                    ids.push(getCellId(r, c));
+                }
+            }
+            return ids;
+        }
+
+        function evaluateCell(cellId, visited = new Set()) {
+            if (visited.has(cellId)) return '#REF!';
+            const sheet = getCurrentSheet();
+            const cellData = sheet.data[cellId];
+            if (!cellData || cellData.raw === undefined || cellData.raw === null || cellData.raw === '') return '';
+
+            const raw = String(cellData.raw).trim();
+            if (!raw.startsWith('=')) {
+                const upper = raw.toUpperCase();
+                if (upper === 'VRAI' || upper === 'TRUE') return true;
+                if (upper === 'FAUX' || upper === 'FALSE') return false;
+                const num = Number(raw.replace(/\s/g, '').replace(',', '.'));
+                return (!isNaN(num) && raw !== '') ? num : raw;
+            }
+
+            const nextVisited = new Set(visited);
+            nextVisited.add(cellId);
+
+            try {
+                let expr = raw.slice(1).trim();
+
+                // Fonctions d'agrégation (SOMME, MOYENNE, MIN, MAX, NB)
+                expr = expr.replace(/\b(SOMME|SUM|MOYENNE|AVERAGE|MIN|MAX|NB|COUNT)\(([^()]+)\)/gi, (_, fn, argsStr) => {
+                    const tokens = argsStr.split(/[;,]/);
+                    let values = [];
+                    tokens.forEach(tok => {
+                        const t = tok.trim().toUpperCase();
+                        if (t.includes(':')) {
+                            expandRange(t).forEach(id => {
+                                const v = evaluateCell(id, nextVisited);
+                                if (typeof v === 'number' && !isNaN(v)) values.push(v);
+                            });
+                        } else if (/^[A-Z]+[0-9]+$/.test(t)) {
+                            const v = evaluateCell(t, nextVisited);
+                            if (typeof v === 'number' && !isNaN(v)) values.push(v);
+                        } else {
+                            const n = Number(t.replace(',', '.'));
+                            if (!isNaN(n)) values.push(n);
+                        }
+                    });
+
+                    const f = fn.toUpperCase();
+                    if (f === 'NB' || f === 'COUNT') return values.length;
+                    if (values.length === 0) return 0;
+                    if (f === 'SOMME' || f === 'SUM') return values.reduce((a, b) => a + b, 0);
+                    if (f === 'MOYENNE' || f === 'AVERAGE') return values.reduce((a, b) => a + b, 0) / values.length;
+                    if (f === 'MIN') return Math.min(...values);
+                    if (f === 'MAX') return Math.max(...values);
+                    return 0;
+                });
+
+                // Références de cellules individuelles
+                expr = expr.replace(/\b([A-Z]+[0-9]+)\b/gi, (_, ref) => {
+                    const val = evaluateCell(ref.toUpperCase(), nextVisited);
+                    if (typeof val === 'number') return val;
+                    if (typeof val === 'boolean') return val ? 1 : 0;
+                    if (val === '') return 0;
+                    return JSON.stringify(String(val));
+                });
+
+                // Évaluation sécurisée de l'expression arithmétique
+                const result = Function(`"use strict"; return (${expr});`)();
+                if (typeof result === 'number' && !isFinite(result)) return '#DIV/0!';
+                return typeof result === 'number' ? Math.round(result * 100000) / 100000 : result;
+            } catch (_) {
+                return '#ERREUR!';
+            }
+        }
+
+        function formatDisplayValue(val, fmt = {}) {
+            if (val === '' || val === null || val === undefined) return '';
+            if (typeof val === 'boolean') return val ? 'VRAI' : 'FAUX';
+            if (typeof val !== 'number') return String(val);
+
+            if (fmt.numFormat === 'currency') {
+                return val.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' });
+            }
+            if (fmt.numFormat === 'percent') {
+                return (val * 100).toLocaleString('fr-CA', { maximumFractionDigits: 2 }) + ' %';
+            }
+            if (fmt.numFormat === 'number') {
+                return val.toLocaleString('fr-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+            return val.toLocaleString('fr-CA');
+        }
+
+        // ==========================================
+        // INITIALISATION & RENDU DE LA GRILLE
+        // ==========================================
+        function initGrid() {
+            const thead = document.getElementById('tableHead');
+            const tbody = document.getElementById('tableBody');
+
+            let headHtml = '<tr><th id="corner-header" title="Tout sélectionner (⌘A)" aria-label="Tout sélectionner"></th>';
+            for (let c = 0; c < NUM_COLS; c++) {
+                const letter = colIndexToLetter(c);
+                headHtml += `
+                    <th id="col-header-${c}" class="col-header-cell" data-col="${c}" style="width: ${DEFAULT_COL_WIDTH}px;">
+                        <div class="col-header-inner">
+                            <span>${letter}</span>
+                            <button type="button" class="col-sort-btn" onclick="toggleColSortMenu(${c}, event)" title="Options de tri (${letter})" aria-label="Trier la colonne ${letter}">
+                                <svg class="w-3 h-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 4.5L6 7.5L9 4.5"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="col-resizer" data-col="${c}" title="Glisser pour redimensionner la colonne"></div>
+                    </th>`;
+            }
+            headHtml += '</tr>';
+            thead.innerHTML = headHtml;
+
+            let bodyHtml = '';
+            for (let r = 0; r < NUM_ROWS; r++) {
+                bodyHtml += `<tr id="row-${r}" style="height: ${DEFAULT_ROW_HEIGHT}px;">`;
+                bodyHtml += `
+                    <th id="row-header-${r}" data-row="${r}" style="height: ${DEFAULT_ROW_HEIGHT}px;">
+                        <span>${r + 1}</span>
+                        <div class="row-resizer" data-row="${r}" title="Glisser pour redimensionner la rangée"></div>
+                    </th>`;
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const id = getCellId(r, c);
+                    bodyHtml += `<td id="cell-${id}" class="cell" data-row="${r}" data-col="${c}" role="gridcell"></td>`;
+                }
+                bodyHtml += '</tr>';
+            }
+            tbody.innerHTML = bodyHtml;
+
+            attachGridEvents();
+            attachResizeEvents();
+            renderSheetTabs();
+            applySheetDimensions();
+            refreshGridDisplay();
+            selectCell(0, 0);
+        }
+
+        function applySheetDimensions() {
+            const sheet = getCurrentSheet();
+            for (let c = 0; c < NUM_COLS; c++) {
+                const w = (sheet.colWidths && sheet.colWidths[c]) || DEFAULT_COL_WIDTH;
+                const th = document.getElementById(`col-header-${c}`);
+                if (th) th.style.width = `${w}px`;
+            }
+            for (let r = 0; r < NUM_ROWS; r++) {
+                const h = (sheet.rowHeights && sheet.rowHeights[r]) || DEFAULT_ROW_HEIGHT;
+                const tr = document.getElementById(`row-${r}`);
+                const rowTh = document.getElementById(`row-header-${r}`);
+                if (tr) tr.style.height = `${h}px`;
+                if (rowTh) rowTh.style.height = `${h}px`;
+            }
+        }
+
+        function attachResizeEvents() {
+            const thead = document.getElementById('tableHead');
+            const tbody = document.getElementById('tableBody');
+
+            thead.addEventListener('mousedown', (e) => {
+                const resizer = e.target.closest('.col-resizer');
+                if (!resizer) return;
+                e.stopPropagation();
+                e.preventDefault();
+
+                const col = parseInt(resizer.dataset.col, 10);
+                const th = document.getElementById(`col-header-${col}`);
+                const startWidth = th.offsetWidth;
+
+                const guide = document.createElement('div');
+                guide.className = 'resize-guide-v';
+                guide.style.left = `${e.clientX}px`;
+                document.body.appendChild(guide);
+                resizer.classList.add('resizing');
+
+                activeResize = { type: 'col', index: col, startPos: e.clientX, startSize: startWidth, guide, resizer };
+            });
+
+            thead.addEventListener('dblclick', (e) => {
+                const resizer = e.target.closest('.col-resizer');
+                if (!resizer) return;
+                const col = parseInt(resizer.dataset.col, 10);
+                saveHistory();
+                const sheet = getCurrentSheet();
+                if (!sheet.colWidths) sheet.colWidths = {};
+                delete sheet.colWidths[col];
+                applySheetDimensions();
+                applyFrozenPositions();
+            });
+
+            tbody.addEventListener('mousedown', (e) => {
+                const resizer = e.target.closest('.row-resizer');
+                if (!resizer) return;
+                e.stopPropagation();
+                e.preventDefault();
+
+                const row = parseInt(resizer.dataset.row, 10);
+                const tr = document.getElementById(`row-${row}`);
+                const startHeight = tr.offsetHeight;
+
+                const guide = document.createElement('div');
+                guide.className = 'resize-guide-h';
+                guide.style.top = `${e.clientY}px`;
+                document.body.appendChild(guide);
+                resizer.classList.add('resizing');
+
+                activeResize = { type: 'row', index: row, startPos: e.clientY, startSize: startHeight, guide, resizer };
+            });
+
+            tbody.addEventListener('dblclick', (e) => {
+                const resizer = e.target.closest('.row-resizer');
+                if (!resizer) return;
+                const row = parseInt(resizer.dataset.row, 10);
+                saveHistory();
+                const sheet = getCurrentSheet();
+                if (!sheet.rowHeights) sheet.rowHeights = {};
+                delete sheet.rowHeights[row];
+                applySheetDimensions();
+                refreshGridDisplay();
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!activeResize) return;
+                if (activeResize.type === 'col') {
+                    const newW = Math.max(48, Math.min(600, activeResize.startSize + (e.clientX - activeResize.startPos)));
+                    activeResize.guide.style.left = `${e.clientX}px`;
+                    const th = document.getElementById(`col-header-${activeResize.index}`);
+                    if (th) th.style.width = `${newW}px`;
+                    activeResize.currentSize = newW;
+                } else {
+                    const newH = Math.max(20, Math.min(300, activeResize.startSize + (e.clientY - activeResize.startPos)));
+                    activeResize.guide.style.top = `${e.clientY}px`;
+                    const tr = document.getElementById(`row-${activeResize.index}`);
+                    const rowTh = document.getElementById(`row-header-${activeResize.index}`);
+                    if (tr) tr.style.height = `${newH}px`;
+                    if (rowTh) rowTh.style.height = `${newH}px`;
+                    activeResize.currentSize = newH;
+                }
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!activeResize) return;
+                activeResize.guide.remove();
+                activeResize.resizer.classList.remove('resizing');
+                if (activeResize.currentSize) {
+                    saveHistory();
+                    const sheet = getCurrentSheet();
+                    if (activeResize.type === 'col') {
+                        if (!sheet.colWidths) sheet.colWidths = {};
+                        sheet.colWidths[activeResize.index] = activeResize.currentSize;
+                    } else {
+                        if (!sheet.rowHeights) sheet.rowHeights = {};
+                        sheet.rowHeights[activeResize.index] = activeResize.currentSize;
+                    }
+                    refreshGridDisplay();
+                }
+                activeResize = null;
+            });
+        }
+
+        function refreshGridDisplay() {
+            const sheet = getCurrentSheet();
+            if (!sheet.merges) sheet.merges = [];
+            const isDark = document.documentElement.classList.contains('dark');
+
+            // Réinitialiser les fusions avant recalcul
+            for (let r = 0; r < NUM_ROWS; r++) {
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const td = document.getElementById(`cell-${getCellId(r, c)}`);
+                    if (!td) continue;
+                    td.classList.remove('merged-hidden');
+                    td.removeAttribute('rowspan');
+                    td.removeAttribute('colspan');
+                }
+            }
+
+            // Appliquer les plages fusionnées
+            sheet.merges.forEach(m => {
+                const masterTd = document.getElementById(`cell-${getCellId(m.startRow, m.startCol)}`);
+                if (masterTd) {
+                    const rSpan = m.endRow - m.startRow + 1;
+                    const cSpan = m.endCol - m.startCol + 1;
+                    if (rSpan > 1) masterTd.rowSpan = rSpan;
+                    if (cSpan > 1) masterTd.colSpan = cSpan;
+                }
+                for (let r = m.startRow; r <= m.endRow; r++) {
+                    for (let c = m.startCol; c <= m.endCol; c++) {
+                        if (r === m.startRow && c === m.startCol) continue;
+                        const hiddenTd = document.getElementById(`cell-${getCellId(r, c)}`);
+                        if (hiddenTd) hiddenTd.classList.add('merged-hidden');
+                    }
+                }
+            });
+
+            for (let r = 0; r < NUM_ROWS; r++) {
+                const h = (sheet.rowHeights && sheet.rowHeights[r]) || DEFAULT_ROW_HEIGHT;
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const cellId = getCellId(r, c);
+                    const td = document.getElementById(`cell-${cellId}`);
+                    if (!td) continue;
+
+                    const cellData = sheet.data[cellId];
+                    const fmt = cellData?.format || {};
+                    const condStyle = evaluateConditionalStyle(r, c, sheet);
+
+                    td.removeAttribute('style');
+                    td.style.height = `${h}px`;
+
+                    if (fmt.fontFamily) td.style.fontFamily = fmt.fontFamily;
+                    if (fmt.fontSize) td.style.fontSize = `${fmt.fontSize}px`;
+                    td.style.fontWeight = (fmt.bold || condStyle?.bold) ? '600' : '400';
+                    td.style.fontStyle = fmt.italic ? 'italic' : 'normal';
+                    td.style.textDecoration = fmt.underline ? 'underline' : 'none';
+
+                    if (condStyle?.color) td.style.color = condStyle.color;
+                    else if (fmt.color) td.style.color = fmt.color;
+
+                    if (condStyle?.bgColor) td.style.backgroundColor = condStyle.bgColor;
+                    else if (fmt.bgColor) td.style.backgroundColor = fmt.bgColor;
+
+                    if (fmt.borders) {
+                        if (fmt.borders.top) td.style.borderTop = fmt.borders.top;
+                        if (fmt.borders.bottom) td.style.borderBottom = fmt.borders.bottom;
+                        if (fmt.borders.left) td.style.borderLeft = fmt.borders.left;
+                        if (fmt.borders.right) td.style.borderRight = fmt.borders.right;
+                    }
+
+                    const evaluated = evaluateCell(cellId);
+
+                    if (fmt.checkbox) {
+                        const isChecked = evaluated === true || String(evaluated).toUpperCase() === 'VRAI' || evaluated === 1;
+                        td.style.textAlign = fmt.align || 'center';
+                        td.innerHTML = `<input type="checkbox" class="cell-checkbox" ${isChecked ? 'checked' : ''} onmousedown="event.stopPropagation()" onchange="onCellCheckboxToggle(${r}, ${c}, this.checked)">`;
+                    } else if (fmt.dropdown) {
+                        const disp = evaluated !== '' ? escapeHtml(String(evaluated)) : `<span style="opacity:0.45;">Choisir…</span>`;
+                        td.style.textAlign = fmt.align || 'left';
+                        td.innerHTML = `<button type="button" class="cell-dropdown-trigger" onmousedown="event.stopPropagation()" onclick="openCellDropdownPopover(${r}, ${c}, this, event)">
+                            <span class="truncate">${disp}</span>
+                            <svg class="w-3 h-3 shrink-0 opacity-70" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+                        </button>`;
+                    } else if (cellData && cellData.raw !== undefined && cellData.raw !== '') {
+                        const rawStr = String(cellData.raw);
+                        if (viewState.showFormulas && rawStr.startsWith('=')) {
+                            td.textContent = rawStr;
+                            td.style.textAlign = 'left';
+                        } else {
+                            td.textContent = formatDisplayValue(evaluated, fmt);
+                            if (fmt.align) {
+                                td.style.textAlign = fmt.align;
+                            } else {
+                                td.style.textAlign = (typeof evaluated === 'number') ? 'right' : 'left';
+                            }
+
+                            if (typeof evaluated === 'string' && evaluated.startsWith('#')) {
+                                td.style.color = isDark ? '#ff453a' : '#ff3b30';
+                                td.style.fontWeight = '600';
+                            }
+                        }
+                    } else {
+                        td.textContent = '';
+                    }
+                }
+            }
+            applyFrozenPositions();
+            updateStatusBarStats();
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ==========================================
+        // CASES À COCHER, MENUS DÉROULANTS (BDD) & MISE EN FORME CONDITIONNELLE
+        // ==========================================
+        function toggleCheckboxCells() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const activeId = getCellId(selection.start.row, selection.start.col);
+            const currentlyCheckbox = Boolean(sheet.data[activeId]?.format?.checkbox);
+
+            forEachSelectedCell((cellId) => {
+                if (!sheet.data[cellId]) sheet.data[cellId] = { raw: '', format: {} };
+                if (!currentlyCheckbox) {
+                    delete sheet.data[cellId].format.dropdown;
+                    sheet.data[cellId].format.checkbox = true;
+                    const cur = String(sheet.data[cellId].raw || '').trim().toUpperCase();
+                    if (cur !== 'VRAI' && cur !== 'FAUX' && cur !== 'TRUE' && cur !== 'FALSE') {
+                        sheet.data[cellId].raw = 'FAUX';
+                    }
+                } else {
+                    delete sheet.data[cellId].format.checkbox;
+                }
+            });
+
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast(!currentlyCheckbox ? 'Cases à cocher ajoutées' : 'Cases à cocher retirées');
+        }
+
+        function onCellCheckboxToggle(row, col, isChecked) {
+            saveHistory();
+            const cellId = getCellId(row, col);
+            setCellRawValue(cellId, isChecked ? 'VRAI' : 'FAUX');
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        // --- Menus déroulants (Base de données ou liste manuelle) ---
+        function openDropdownModal() {
+            const sheet = getCurrentSheet();
+            const activeId = getCellId(selection.start.row, selection.start.col);
+            const existing = sheet.data[activeId]?.format?.dropdown;
+
+            const typeSelect = document.getElementById('ddSourceType');
+            const rangeInput = document.getElementById('ddRangeInput');
+            const manualInput = document.getElementById('ddManualInput');
+
+            if (existing) {
+                typeSelect.value = existing.type || 'range';
+                rangeInput.value = existing.range || '';
+                manualInput.value = (existing.items || []).join(', ');
+            } else {
+                typeSelect.value = 'range';
+                rangeInput.value = '';
+                manualInput.value = 'À faire, En cours, Terminé';
+            }
+
+            toggleDropdownSourceUI();
+            const modal = document.getElementById('dropdownModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => {
+                if (typeSelect.value === 'range') rangeInput.focus();
+                else manualInput.focus();
+            }, 30);
+        }
+
+        function closeDropdownModal() {
+            const modal = document.getElementById('dropdownModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleDropdownSourceUI() {
+            const type = document.getElementById('ddSourceType').value;
+            document.getElementById('ddRangeGroup').classList.toggle('hidden', type !== 'range');
+            document.getElementById('ddManualGroup').classList.toggle('hidden', type !== 'manual');
+        }
+
+        function saveDropdownToSelection() {
+            const type = document.getElementById('ddSourceType').value;
+            const rangeVal = document.getElementById('ddRangeInput').value.trim().toUpperCase();
+            const manualVal = document.getElementById('ddManualInput').value.trim();
+
+            if (type === 'range' && !rangeVal.includes(':')) {
+                showToast('Veuillez saisir une plage valide (ex: F2:F10).');
+                return;
+            }
+            if (type === 'manual' && !manualVal) {
+                showToast('Veuillez saisir au moins un élément.');
+                return;
+            }
+
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const dropdownConfig = type === 'range'
+                ? { type: 'range', range: rangeVal }
+                : { type: 'manual', items: manualVal.split(',').map(s => s.trim()).filter(Boolean) };
+
+            forEachSelectedCell((cellId) => {
+                if (!sheet.data[cellId]) sheet.data[cellId] = { raw: '', format: {} };
+                delete sheet.data[cellId].format.checkbox;
+                sheet.data[cellId].format.dropdown = JSON.parse(JSON.stringify(dropdownConfig));
+            });
+
+            closeDropdownModal();
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Menu déroulant appliqué');
+        }
+
+        function removeDropdownFromSelection() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            forEachSelectedCell((cellId) => {
+                if (sheet.data[cellId]?.format?.dropdown) {
+                    delete sheet.data[cellId].format.dropdown;
+                }
+            });
+            closeDropdownModal();
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Menu déroulant retiré');
+        }
+
+        function getDropdownOptionsForCell(cellData) {
+            const dd = cellData?.format?.dropdown;
+            if (!dd) return [];
+            if (dd.type === 'manual') return dd.items || [];
+            if (dd.type === 'range' && dd.range) {
+                let targetSheet = getCurrentSheet();
+                let rangePart = dd.range;
+
+                // Supporte le format "NomDeFeuille!A2:A10" pour une base de données sur un autre onglet
+                if (dd.range.includes('!')) {
+                    const [sheetNameRaw, refRange] = dd.range.split('!');
+                    const cleanName = sheetNameRaw.replace(/^'|'$/g, '').trim().toLowerCase();
+                    const foundSheet = Object.values(workbook.sheets).find(s => s.name.trim().toLowerCase() === cleanName);
+                    if (foundSheet) targetSheet = foundSheet;
+                    rangePart = refRange;
+                }
+
+                const cells = expandRange(rangePart);
+                const vals = [];
+                const prevSheetId = workbook.activeSheetId;
+                const foundEntry = Object.entries(workbook.sheets).find(([, s]) => s === targetSheet);
+                if (foundEntry) workbook.activeSheetId = foundEntry[0];
+
+                cells.forEach(id => {
+                    const v = evaluateCell(id);
+                    if (v !== '' && v !== null && v !== undefined) {
+                        const str = String(v).trim();
+                        if (str && !vals.includes(str)) vals.push(str);
+                    }
+                });
+
+                workbook.activeSheetId = prevSheetId;
+                return vals;
+            }
+            return [];
+        }
+
+        function openCellDropdownPopover(row, col, btnEl, event) {
+            event.stopPropagation();
+            selectCell(row, col);
+
+            const popover = document.getElementById('cellDropdownPopover');
+            const cellId = getCellId(row, col);
+            const cellData = getCurrentSheet().data[cellId];
+            const options = getDropdownOptionsForCell(cellData);
+
+            if (options.length === 0) {
+                popover.innerHTML = `<div class="px-3 py-2 text-[12px]" style="color: var(--text-tertiary);">Aucune donnée dans la source</div>`;
+            } else {
+                const currentVal = String(evaluateCell(cellId));
+                popover.innerHTML = options.map(opt => {
+                    const isSelected = opt === currentVal;
+                    return `<button type="button" class="mac-menu-item" onclick="selectCellDropdownValue(${row}, ${col}, '${opt.replace(/'/g, "\\'")}')">
+                        <span class="truncate">${escapeHtml(opt)}</span>
+                        ${isSelected ? '<span style="color: var(--accent); font-weight:700;">✓</span>' : ''}
+                    </button>`;
+                }).join('') + `<div class="mac-menu-sep"></div>
+                <button type="button" class="mac-menu-item" style="color: var(--text-secondary);" onclick="selectCellDropdownValue(${row}, ${col}, '')">
+                    <span>Effacer la valeur</span>
+                </button>`;
+            }
+
+            const rect = btnEl.getBoundingClientRect();
+            popover.classList.remove('hidden');
+            const popW = Math.max(160, rect.width);
+            popover.style.minWidth = `${popW}px`;
+            popover.style.top = `${Math.min(window.innerHeight - 220, rect.bottom + 4)}px`;
+            popover.style.left = `${Math.min(window.innerWidth - popW - 10, rect.left)}px`;
+        }
+
+        function selectCellDropdownValue(row, col, val) {
+            document.getElementById('cellDropdownPopover').classList.add('hidden');
+            saveHistory();
+            setCellRawValue(getCellId(row, col), val);
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('#cellDropdownPopover') && !e.target.closest('.cell-dropdown-trigger')) {
+                document.getElementById('cellDropdownPopover')?.classList.add('hidden');
+            }
+        });
+
+        // --- Mise en forme conditionnelle ---
+        const CF_STYLES = {
+            'green': { label: 'Vert succès', bgColor: 'rgba(48, 209, 88, 0.20)', color: '#145a32', darkColor: '#6ee787', bold: true },
+            'red': { label: 'Rouge alerte', bgColor: 'rgba(255, 59, 48, 0.18)', color: '#b91c1c', darkColor: '#ff6961', bold: true },
+            'yellow': { label: 'Ambre attention', bgColor: 'rgba(255, 204, 0, 0.24)', color: '#854d0e', darkColor: '#ffd60a', bold: false },
+            'blue': { label: 'Bleu info', bgColor: 'rgba(10, 132, 255, 0.18)', color: '#1d4ed8', darkColor: '#64d2ff', bold: false },
+            'bold-gray': { label: 'Gras neutre', bgColor: 'rgba(142, 142, 147, 0.22)', color: '', darkColor: '', bold: true }
+        };
+
+        function openCondFormatModal() {
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+
+            const rangeStr = (minR === maxR && minC === maxC)
+                ? getCellId(minR, minC)
+                : `${getCellId(minR, minC)}:${getCellId(maxR, maxC)}`;
+
+            document.getElementById('cfRangeInput').value = rangeStr;
+            document.getElementById('cfValueInput').value = '';
+            toggleCfValueField();
+            renderCondRulesList();
+
+            const modal = document.getElementById('condFormatModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCondFormatModal() {
+            const modal = document.getElementById('condFormatModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleCfValueField() {
+            const op = document.getElementById('cfOperatorSelect').value;
+            const needsVal = ['gt', 'lt', 'eq', 'contains'].includes(op);
+            document.getElementById('cfValueWrapper').style.opacity = needsVal ? '1' : '0.4';
+            document.getElementById('cfValueInput').disabled = !needsVal;
+        }
+
+        function addConditionalRule() {
+            const range = document.getElementById('cfRangeInput').value.trim().toUpperCase();
+            const operator = document.getElementById('cfOperatorSelect').value;
+            const value = document.getElementById('cfValueInput').value.trim();
+            const preset = document.getElementById('cfPresetSelect').value;
+
+            if (!range) {
+                showToast('Veuillez indiquer une plage de cellules.');
+                return;
+            }
+            if (['gt', 'lt', 'eq', 'contains'].includes(operator) && value === '') {
+                showToast('Veuillez indiquer une valeur de comparaison.');
+                return;
+            }
+
+            saveHistory();
+            const sheet = getCurrentSheet();
+            if (!sheet.conditionalRules) sheet.conditionalRules = [];
+
+            sheet.conditionalRules.push({
+                id: `cf_${Date.now()}`,
+                range: range.includes(':') ? range : `${range}:${range}`,
+                operator,
+                value,
+                preset
+            });
+
+            renderCondRulesList();
+            refreshGridDisplay();
+            showToast('Règle conditionnelle ajoutée');
+        }
+
+        function deleteConditionalRule(ruleId) {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            sheet.conditionalRules = (sheet.conditionalRules || []).filter(r => r.id !== ruleId);
+            renderCondRulesList();
+            refreshGridDisplay();
+        }
+
+        function renderCondRulesList() {
+            const container = document.getElementById('cfRulesList');
+            const rules = getCurrentSheet().conditionalRules || [];
+            const opLabels = {
+                gt: '>',
+                lt: '<',
+                eq: '=',
+                contains: 'contient',
+                checked: 'est coché',
+                unchecked: 'non coché',
+                empty: 'est vide'
+            };
+
+            if (rules.length === 0) {
+                container.innerHTML = `<div class="text-[12.5px] py-3 text-center rounded-xl" style="background-color: var(--bg-control); color: var(--text-tertiary);">Aucune règle active sur cette feuille.</div>`;
+                return;
+            }
+
+            container.innerHTML = rules.map(rule => {
+                const st = CF_STYLES[rule.preset] || CF_STYLES.green;
+                const condText = ['checked', 'unchecked', 'empty'].includes(rule.operator)
+                    ? opLabels[rule.operator]
+                    : `${opLabels[rule.operator]} « ${escapeHtml(rule.value)} »`;
+
+                return `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-[12.5px]" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded font-semibold shrink-0" style="background-color: ${st.bgColor}; color: ${st.color || 'inherit'};">${rule.range}</span>
+                        <span class="truncate" style="color: var(--text-primary);">${condText}</span>
+                    </div>
+                    <button type="button" onclick="deleteConditionalRule('${rule.id}')" class="p-1 rounded-lg hover:bg-red-500/10" style="color: var(--danger);" title="Supprimer la règle">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>`;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function evaluateConditionalStyle(row, col, sheet) {
+            const rules = sheet.conditionalRules;
+            if (!rules || rules.length === 0) return null;
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const cellId = getCellId(row, col);
+            const rawVal = evaluateCell(cellId);
+
+            for (let i = rules.length - 1; i >= 0; i--) {
+                const rule = rules[i];
+                const parts = rule.range.split(':');
+                const s = parseCellId(parts[0]);
+                const e = parseCellId(parts[1] || parts[0]);
+                if (!s || !e) continue;
+
+                const minR = Math.min(s.row, e.row);
+                const maxR = Math.max(s.row, e.row);
+                const minC = Math.min(s.col, e.col);
+                const maxC = Math.max(s.col, e.col);
+
+                if (row < minR || row > maxR || col < minC || col > maxC) continue;
+
+                let matches = false;
+                const numCell = typeof rawVal === 'number' ? rawVal : Number(String(rawVal).replace(',', '.'));
+                const numTarget = Number(String(rule.value).replace(',', '.'));
+                const strCell = String(rawVal ?? '').trim().toLowerCase();
+                const strTarget = String(rule.value ?? '').trim().toLowerCase();
+
+                switch (rule.operator) {
+                    case 'gt':
+                        matches = rawVal !== '' && !isNaN(numCell) && !isNaN(numTarget) && numCell > numTarget;
+                        break;
+                    case 'lt':
+                        matches = rawVal !== '' && !isNaN(numCell) && !isNaN(numTarget) && numCell < numTarget;
+                        break;
+                    case 'eq':
+                        matches = (!isNaN(numCell) && !isNaN(numTarget) && rawVal !== '' && rule.value !== '')
+                            ? (numCell === numTarget)
+                            : (strCell === strTarget);
+                        break;
+                    case 'contains':
+                        matches = strTarget !== '' && strCell.includes(strTarget);
+                        break;
+                    case 'checked':
+                        matches = strCell === 'vrai' || strCell === 'true' || rawVal === true || rawVal === 1;
+                        break;
+                    case 'unchecked':
+                        matches = strCell === 'faux' || strCell === 'false' || rawVal === false || rawVal === 0;
+                        break;
+                    case 'empty':
+                        matches = rawVal === '' || rawVal === null || rawVal === undefined;
+                        break;
+                }
+
+                if (matches) {
+                    const st = CF_STYLES[rule.preset] || CF_STYLES.green;
+                    return {
+                        bgColor: st.bgColor,
+                        color: isDark ? (st.darkColor || st.color) : st.color,
+                        bold: st.bold
+                    };
+                }
+            }
+            return null;
+        }
+
+        // ==========================================
+        // SÉLECTION, POIGNÉE DE RECOPIE & CLAVIER
+        // ==========================================
+        function attachGridEvents() {
+            const thead = document.getElementById('tableHead');
+            const tbody = document.getElementById('tableBody');
+
+            // Clic sur l'en-tête d'une colonne (A, B, C...) ou sur le coin supérieur gauche
+            thead.addEventListener('mousedown', (e) => {
+                if (e.target.closest('.col-resizer') || e.target.closest('.col-sort-btn')) return;
+
+                if (e.target.closest('#corner-header')) {
+                    if (isEditing) {
+                        const activeEditor = document.querySelector('.cell-editor');
+                        if (activeEditor) commitEdit(activeEditor.value);
+                    }
+                    selectAllCells();
+                    return;
+                }
+
+                const th = e.target.closest('th.col-header-cell');
+                if (!th) return;
+
+                if (isEditing) {
+                    const activeEditor = document.querySelector('.cell-editor');
+                    if (activeEditor) commitEdit(activeEditor.value);
+                }
+
+                const col = parseInt(th.dataset.col, 10);
+                if (e.shiftKey) {
+                    selection.start.row = 0;
+                    selection.end = { row: NUM_ROWS - 1, col };
+                } else {
+                    selection.start = { row: 0, col };
+                    selection.end = { row: NUM_ROWS - 1, col };
+                }
+                updateSelectionUI();
+            });
+
+            tbody.addEventListener('mousedown', (e) => {
+                if (e.target.closest('.row-resizer')) return;
+
+                // Clic sur l'en-tête d'une rangée (1, 2, 3...) pour sélectionner toute la rangée
+                const rowTh = e.target.closest('tbody th');
+                if (rowTh) {
+                    if (isEditing) {
+                        const activeEditor = document.querySelector('.cell-editor');
+                        if (activeEditor) commitEdit(activeEditor.value);
+                    }
+                    const row = parseInt(rowTh.dataset.row, 10);
+                    if (e.shiftKey) {
+                        selection.start.col = 0;
+                        selection.end = { row, col: NUM_COLS - 1 };
+                    } else {
+                        selection.start = { row, col: 0 };
+                        selection.end = { row, col: NUM_COLS - 1 };
+                    }
+                    updateSelectionUI();
+                    return;
+                }
+
+                if (e.target.classList.contains('fill-handle')) {
+                    e.stopPropagation();
+                    selection.isFilling = true;
+                    return;
+                }
+
+                const td = e.target.closest('td.cell');
+                if (!td) return;
+
+                if (isEditing) {
+                    const activeEditor = document.querySelector('.cell-editor');
+                    if (activeEditor) commitEdit(activeEditor.value);
+                }
+
+                const row = parseInt(td.dataset.row);
+                const col = parseInt(td.dataset.col);
+
+                if (e.shiftKey) {
+                    selection.end = { row, col };
+                } else {
+                    selection.start = { row, col };
+                    selection.end = { row, col };
+                    selection.isDragging = true;
+                }
+                updateSelectionUI();
+            });
+
+            tbody.addEventListener('mouseover', (e) => {
+                if (!selection.isDragging && !selection.isFilling) return;
+                const td = e.target.closest('td.cell');
+                if (!td) return;
+
+                selection.end = {
+                    row: parseInt(td.dataset.row),
+                    col: parseInt(td.dataset.col)
+                };
+                updateSelectionUI();
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (selection.isFilling) {
+                    executeAutoFill();
+                }
+                selection.isDragging = false;
+                selection.isFilling = false;
+            });
+
+            tbody.addEventListener('dblclick', (e) => {
+                const td = e.target.closest('td.cell');
+                if (!td) return;
+                startEditing(parseInt(td.dataset.row), parseInt(td.dataset.col));
+            });
+
+            const formulaInput = document.getElementById('formulaInput');
+            formulaInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveHistory();
+                    const cellId = getCellId(selection.start.row, selection.start.col);
+                    setCellRawValue(cellId, formulaInput.value);
+                    refreshGridDisplay();
+                    moveSelection(1, 0);
+                }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                const isModalOpen =
+                    !document.getElementById('dropdownModal')?.classList.contains('hidden') ||
+                    !document.getElementById('condFormatModal')?.classList.contains('hidden') ||
+                    !document.getElementById('confirmModal')?.classList.contains('hidden');
+
+                if (e.key === 'Escape') {
+                    closeTopMenus();
+                    closeBordersMenu();
+                    closeColSortMenu();
+                    closeConfirmModal();
+                    closeDropdownModal();
+                    closeCondFormatModal();
+                    return;
+                }
+
+                const tag = document.activeElement?.tagName;
+                if (isModalOpen || isEditing || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+                if (e.ctrlKey && e.key === '`') {
+                    e.preventDefault();
+                    toggleViewOption('showFormulas');
+                    return;
+                }
+
+                if (e.ctrlKey || e.metaKey) {
+                    const k = e.key.toLowerCase();
+                    if (k === 'z' && e.shiftKey) { e.preventDefault(); redo(); return; }
+                    if (k === 'z') { e.preventDefault(); undo(); return; }
+                    if (k === 'y') { e.preventDefault(); redo(); return; }
+                    if (k === 'c') { e.preventDefault(); copySelection(false); return; }
+                    if (k === 'x') { e.preventDefault(); cutSelection(); return; }
+                    if (k === 'v') { e.preventDefault(); pasteSelection(); return; }
+                    if (k === 'a') { e.preventDefault(); selectAllCells(); return; }
+                    if (k === 's') { e.preventDefault(); saveWorkbookJSON(); return; }
+                    if (k === 'o') { e.preventDefault(); triggerOpenFile(); return; }
+                    if (k === 'n') { e.preventDefault(); newWorkbook(); return; }
+                    if (k === 'b') { e.preventDefault(); toggleFormat('bold'); return; }
+                    if (k === 'i') { e.preventDefault(); toggleFormat('italic'); return; }
+                    if (k === 'u') { e.preventDefault(); toggleFormat('underline'); return; }
+                }
+
+                switch (e.key) {
+                    case 'ArrowUp':
+                        e.preventDefault();
+                        moveSelection(-1, 0);
+                        break;
+                    case 'ArrowDown':
+                        e.preventDefault();
+                        moveSelection(1, 0);
+                        break;
+                    case 'ArrowLeft':
+                        e.preventDefault();
+                        moveSelection(0, -1);
+                        break;
+                    case 'ArrowRight':
+                        e.preventDefault();
+                        moveSelection(0, 1);
+                        break;
+                    case 'Tab':
+                        e.preventDefault();
+                        moveSelection(0, e.shiftKey ? -1 : 1);
+                        break;
+                    case 'Enter':
+                        e.preventDefault();
+                        startEditing(selection.start.row, selection.start.col);
+                        break;
+                    case 'Delete':
+                    case 'Backspace':
+                        e.preventDefault();
+                        deleteSelectedCells();
+                        break;
+                    default:
+                        if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                            e.preventDefault();
+                            startEditing(selection.start.row, selection.start.col, e.key);
+                        }
+                        break;
+                }
+            });
+        }
+
+        function executeAutoFill() {
+            const sourceId = getCellId(selection.start.row, selection.start.col);
+            const sheet = getCurrentSheet();
+            const sourceCell = sheet.data[sourceId];
+            if (!sourceCell || sourceCell.raw === '') return;
+
+            saveHistory();
+            const baseVal = Number(sourceCell.raw);
+            const isNumeric = !isNaN(baseVal) && !String(sourceCell.raw).startsWith('=');
+
+            let step = 0;
+            forEachSelectedCell((cellId) => {
+                if (cellId === sourceId) return;
+                step++;
+                const newVal = isNumeric ? String(baseVal + step) : sourceCell.raw;
+                sheet.data[cellId] = {
+                    raw: newVal,
+                    format: JSON.parse(JSON.stringify(sourceCell.format || {}))
+                };
+            });
+
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Série recopiée');
+        }
+
+        function selectCell(row, col) {
+            selection.start = { row, col };
+            selection.end = { row, col };
+            updateSelectionUI();
+        }
+
+        function moveSelection(dRow, dCol) {
+            const newRow = Math.max(0, Math.min(NUM_ROWS - 1, selection.start.row + dRow));
+            const newCol = Math.max(0, Math.min(NUM_COLS - 1, selection.start.col + dCol));
+            selectCell(newRow, newCol);
+
+            const td = document.getElementById(`cell-${getCellId(newRow, newCol)}`);
+            if (td) td.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+
+        function updateSelectionUI() {
+            document.querySelectorAll('td.selected, td.in-range').forEach(el => {
+                el.classList.remove('selected', 'in-range');
+                el.removeAttribute('aria-selected');
+            });
+            document.querySelectorAll('.fill-handle').forEach(el => el.remove());
+            document.querySelectorAll('th.header-active').forEach(el => el.classList.remove('header-active'));
+
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+
+            for (let r = minR; r <= maxR; r++) {
+                document.getElementById(`row-header-${r}`)?.classList.add('header-active');
+                for (let c = minC; c <= maxC; c++) {
+                    document.getElementById(`col-header-${c}`)?.classList.add('header-active');
+                    const td = document.getElementById(`cell-${getCellId(r, c)}`);
+                    if (td) {
+                        td.classList.add('in-range');
+                        td.setAttribute('aria-selected', 'true');
+                    }
+                }
+            }
+
+            const activeId = getCellId(selection.start.row, selection.start.col);
+            const activeTd = document.getElementById(`cell-${activeId}`);
+            if (activeTd) {
+                activeTd.classList.remove('in-range');
+                activeTd.classList.add('selected');
+
+                const handle = document.createElement('div');
+                handle.className = 'fill-handle';
+                handle.title = 'Glisser pour recopier';
+                activeTd.appendChild(handle);
+            }
+
+            const isEntireCol = (minR === 0 && maxR === NUM_ROWS - 1 && !(minC === 0 && maxC === NUM_COLS - 1));
+            const isEntireRow = (minC === 0 && maxC === NUM_COLS - 1 && !(minR === 0 && maxR === NUM_ROWS - 1));
+            const isEntireSheet = (minR === 0 && maxR === NUM_ROWS - 1 && minC === 0 && maxC === NUM_COLS - 1);
+
+            let rangeLabel;
+            if (isEntireSheet) {
+                rangeLabel = 'Tout';
+            } else if (isEntireCol) {
+                rangeLabel = minC === maxC ? `Col ${colIndexToLetter(minC)}` : `${colIndexToLetter(minC)}:${colIndexToLetter(maxC)}`;
+            } else if (isEntireRow) {
+                rangeLabel = minR === maxR ? `Lig ${minR + 1}` : `${minR + 1}:${maxR + 1}`;
+            } else if (minR === maxR && minC === maxC) {
+                rangeLabel = activeId;
+            } else {
+                rangeLabel = `${getCellId(minR, minC)}:${getCellId(maxR, maxC)}`;
+            }
+            document.getElementById('activeCellDisplay').textContent = rangeLabel;
+
+            const sheet = getCurrentSheet();
+            const cellData = sheet.data[activeId];
+            document.getElementById('formulaInput').value = cellData ? (cellData.raw || '') : '';
+
+            updateToolbarState(cellData?.format || {});
+            updateStatusBarStats();
+        }
+
+        // ==========================================
+        // ÉDITION DIRECTE DANS LES CELLULES
+        // ==========================================
+        function startEditing(row, col, initialChar = null) {
+            if (isEditing) return;
+            isEditing = true;
+
+            const cellId = getCellId(row, col);
+            const td = document.getElementById(`cell-${cellId}`);
+            const sheet = getCurrentSheet();
+            const currentRaw = sheet.data[cellId]?.raw || '';
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'cell-editor';
+            input.value = initialChar !== null ? initialChar : currentRaw;
+
+            td.appendChild(input);
+            input.focus();
+            const len = input.value.length;
+            input.setSelectionRange(len, len);
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    commitEdit(input.value, row, col);
+                    moveSelection(1, 0);
+                } else if (e.key === 'Tab') {
+                    e.preventDefault();
+                    commitEdit(input.value, row, col);
+                    moveSelection(0, e.shiftKey ? -1 : 1);
+                } else if (e.key === 'Escape') {
+                    cancelEdit(td);
+                }
+            });
+
+            input.addEventListener('blur', () => {
+                if (isEditing) commitEdit(input.value, row, col);
+            });
+        }
+
+        function commitEdit(newValue, row = selection.start.row, col = selection.start.col) {
+            if (!isEditing) return;
+            isEditing = false;
+
+            const cellId = getCellId(row, col);
+            const td = document.getElementById(`cell-${cellId}`);
+            const editor = td.querySelector('.cell-editor');
+            const finalValue = newValue !== undefined ? newValue : (editor ? editor.value : '');
+            if (editor) editor.remove();
+
+            saveHistory();
+            setCellRawValue(cellId, finalValue);
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        function cancelEdit(td) {
+            isEditing = false;
+            const editor = td.querySelector('.cell-editor');
+            if (editor) editor.remove();
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        function setCellRawValue(cellId, rawValue) {
+            const sheet = getCurrentSheet();
+            if (!sheet.data[cellId]) {
+                sheet.data[cellId] = { raw: '', format: {} };
+            }
+            sheet.data[cellId].raw = rawValue;
+        }
+
+        function deleteSelectedCells() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            forEachSelectedCell((cellId) => {
+                if (sheet.data[cellId]) {
+                    sheet.data[cellId].raw = '';
+                }
+            });
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        // ==========================================
+        // FORMATAGE & OUTILS
+        // ==========================================
+        function forEachSelectedCell(callback) {
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+
+            for (let r = minR; r <= maxR; r++) {
+                for (let c = minC; c <= maxC; c++) {
+                    callback(getCellId(r, c), r, c);
+                }
+            }
+        }
+
+        function toggleFormat(prop) {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const activeId = getCellId(selection.start.row, selection.start.col);
+            const currentVal = sheet.data[activeId]?.format?.[prop] || false;
+
+            forEachSelectedCell((cellId) => {
+                if (!sheet.data[cellId]) sheet.data[cellId] = { raw: '', format: {} };
+                sheet.data[cellId].format[prop] = !currentVal;
+            });
+
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        function setFormat(prop, value) {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            forEachSelectedCell((cellId) => {
+                if (!sheet.data[cellId]) sheet.data[cellId] = { raw: '', format: {} };
+                sheet.data[cellId].format[prop] = value;
+            });
+            refreshGridDisplay();
+            updateSelectionUI();
+        }
+
+        function stepFontSize(delta) {
+            const sizes = [10, 11, 12, 13.5, 15, 18, 22, 28];
+            const sheet = getCurrentSheet();
+            const activeId = getCellId(selection.start.row, selection.start.col);
+            const current = Number(sheet.data[activeId]?.format?.fontSize) || 13.5;
+
+            let idx = sizes.findIndex(s => s >= current);
+            if (idx === -1) idx = 3;
+            const nextIdx = Math.max(0, Math.min(sizes.length - 1, idx + delta));
+            setFormat('fontSize', sizes[nextIdx]);
+        }
+
+        function toggleMergeCells() {
+            const sheet = getCurrentSheet();
+            if (!sheet.merges) sheet.merges = [];
+
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+
+            const overlappingIndices = [];
+            sheet.merges.forEach((m, idx) => {
+                const overlaps = !(m.endRow < minR || m.startRow > maxR || m.endCol < minC || m.startCol > maxC);
+                if (overlaps) overlappingIndices.push(idx);
+            });
+
+            if (overlappingIndices.length > 0) {
+                saveHistory();
+                sheet.merges = sheet.merges.filter((_, idx) => !overlappingIndices.includes(idx));
+                refreshGridDisplay();
+                updateSelectionUI();
+                showToast('Cellules défusionnées');
+                return;
+            }
+
+            if (minR === maxR && minC === maxC) {
+                showToast('Sélectionnez au moins deux cellules pour les fusionner.');
+                return;
+            }
+
+            saveHistory();
+
+            let combinedRaw = '';
+            const masterId = getCellId(minR, minC);
+            for (let r = minR; r <= maxR; r++) {
+                for (let c = minC; c <= maxC; c++) {
+                    const id = getCellId(r, c);
+                    const val = sheet.data[id]?.raw;
+                    if (val !== undefined && val !== '') {
+                        if (combinedRaw === '') combinedRaw = val;
+                        if (id !== masterId) sheet.data[id].raw = '';
+                    }
+                }
+            }
+
+            if (!sheet.data[masterId]) sheet.data[masterId] = { raw: '', format: {} };
+            sheet.data[masterId].raw = combinedRaw;
+
+            sheet.merges.push({
+                startRow: minR,
+                startCol: minC,
+                endRow: maxR,
+                endCol: maxC
+            });
+
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast('Cellules fusionnées');
+        }
+
+        function setNumberFormat(numFormat) {
+            setFormat('numFormat', numFormat);
+        }
+
+        function updateToolbarState(fmt) {
+            const toggleBtn = (id, active) => {
+                const btn = document.getElementById(id);
+                if (active) btn.classList.add('active');
+                else btn.classList.remove('active');
+            };
+
+            toggleBtn('btnBold', fmt.bold);
+            toggleBtn('btnItalic', fmt.italic);
+            toggleBtn('btnUnderline', fmt.underline);
+            toggleBtn('btnAlignLeft', fmt.align === 'left');
+            toggleBtn('btnAlignCenter', fmt.align === 'center');
+            toggleBtn('btnAlignRight', fmt.align === 'right');
+            toggleBtn('btnCheckbox', Boolean(fmt.checkbox));
+            toggleBtn('btnDropdownList', Boolean(fmt.dropdown));
+
+            const fontFamilySelect = document.getElementById('fontFamilySelect');
+            if (fontFamilySelect) fontFamilySelect.value = fmt.fontFamily || '';
+
+            const fontSizeSelect = document.getElementById('fontSizeSelect');
+            if (fontSizeSelect) fontSizeSelect.value = String(fmt.fontSize || 13.5);
+
+            const sheet = getCurrentSheet();
+            const minR = Math.min(selection.start.row, selection.end.row);
+            const maxR = Math.max(selection.start.row, selection.end.row);
+            const minC = Math.min(selection.start.col, selection.end.col);
+            const maxC = Math.max(selection.start.col, selection.end.col);
+            const hasMerge = (sheet.merges || []).some(m => !(m.endRow < minR || m.startRow > maxR || m.endCol < minC || m.startCol > maxC));
+            toggleBtn('btnMerge', hasMerge);
+        }
+
+        // ==========================================
+        // MENU DE TRI SUR EN-TÊTE DE COLONNE & FORMULES
+        // ==========================================
+        function toggleColSortMenu(colIndex, event) {
+            event.stopPropagation();
+            const menu = document.getElementById('colSortMenu');
+            const btn = event.currentTarget;
+
+            if (activeSortMenuCol === colIndex && !menu.classList.contains('hidden')) {
+                closeColSortMenu();
+                return;
+            }
+
+            closeColSortMenu();
+            activeSortMenuCol = colIndex;
+            btn.classList.add('menu-open');
+
+            const letter = colIndexToLetter(colIndex);
+            document.getElementById('colSortMenuTitle').textContent = `Colonne ${letter}`;
+
+            const rect = btn.getBoundingClientRect();
+            menu.classList.remove('hidden');
+
+            const menuWidth = 224;
+            const left = Math.min(window.innerWidth - menuWidth - 8, Math.max(8, rect.right - menuWidth));
+            menu.style.top = `${rect.bottom + 4}px`;
+            menu.style.left = `${left}px`;
+        }
+
+        function closeColSortMenu() {
+            const menu = document.getElementById('colSortMenu');
+            if (menu) menu.classList.add('hidden');
+            document.querySelectorAll('.col-sort-btn.menu-open').forEach(b => b.classList.remove('menu-open'));
+            activeSortMenuCol = null;
+        }
+
+        function applyColMenuSort(ascending) {
+            if (activeSortMenuCol === null) return;
+            const col = activeSortMenuCol;
+            closeColSortMenu();
+            sortColumn(ascending, col);
+        }
+
+        window.addEventListener('click', (e) => {
+            if (!e.target.closest('#colSortMenu') && !e.target.closest('.col-sort-btn')) {
+                closeColSortMenu();
+            }
+        });
+
+        function insertAutoSum() {
+            const r = selection.start.row;
+            const c = selection.start.col;
+            if (r === 0) {
+                showToast("Placez le curseur sous une colonne de nombres.");
+                return;
+            }
+
+            let startRow = r - 1;
+            while (startRow >= 0) {
+                const val = evaluateCell(getCellId(startRow, c));
+                if (typeof val === 'number' && val !== '') startRow--;
+                else break;
+            }
+            startRow++;
+
+            if (startRow <= r - 1) {
+                saveHistory();
+                const formula = `=SOMME(${getCellId(startRow, c)}:${getCellId(r - 1, c)})`;
+                setCellRawValue(getCellId(r, c), formula);
+                refreshGridDisplay();
+                updateSelectionUI();
+                showToast(`Formule insérée : ${formula}`);
+            } else {
+                showToast("Aucun nombre détecté au-dessus.");
+            }
+        }
+
+        function sortColumn(ascending = true, targetCol = selection.start.col) {
+            saveHistory();
+            const col = targetCol;
+            const sheet = getCurrentSheet();
+
+            let rowsData = [];
+            for (let r = 1; r < NUM_ROWS; r++) {
+                const val = evaluateCell(getCellId(r, col));
+                if (val !== '' && val !== null && val !== undefined) {
+                    let rowSnapshot = {};
+                    for (let c = 0; c < NUM_COLS; c++) {
+                        const id = getCellId(r, c);
+                        if (sheet.data[id]) rowSnapshot[c] = JSON.parse(JSON.stringify(sheet.data[id]));
+                    }
+                    rowsData.push({ sortVal: val, rowSnapshot });
+                }
+            }
+
+            rowsData.sort((a, b) => {
+                if (typeof a.sortVal === 'number' && typeof b.sortVal === 'number') {
+                    return ascending ? a.sortVal - b.sortVal : b.sortVal - a.sortVal;
+                }
+                return ascending
+                    ? String(a.sortVal).localeCompare(String(b.sortVal))
+                    : String(b.sortVal).localeCompare(String(a.sortVal));
+            });
+
+            rowsData.forEach((item, idx) => {
+                const targetRow = idx + 1;
+                for (let c = 0; c < NUM_COLS; c++) {
+                    const targetId = getCellId(targetRow, c);
+                    if (item.rowSnapshot[c]) sheet.data[targetId] = item.rowSnapshot[c];
+                    else delete sheet.data[targetId];
+                }
+            });
+
+            refreshGridDisplay();
+            showToast(`Colonne ${colIndexToLetter(col)} triée (${ascending ? 'A → Z' : 'Z → A'})`);
+        }
+
+        function updateStatusBarStats() {
+            let sum = 0;
+            let count = 0;
+            let numericCount = 0;
+
+            forEachSelectedCell((cellId) => {
+                const val = evaluateCell(cellId);
+                if (val !== '' && val !== null && val !== undefined) {
+                    count++;
+                    if (typeof val === 'number' && !isNaN(val)) {
+                        sum += val;
+                        numericCount++;
+                    }
+                }
+            });
+
+            const statsEl = document.getElementById('statusBarStats');
+            if (count > 1 && numericCount > 0) {
+                const avg = Math.round((sum / numericCount) * 100) / 100;
+                const cleanSum = Math.round(sum * 100) / 100;
+                statsEl.innerHTML = `
+                    <span>Moyenne <strong style="color: var(--text-primary)">${avg}</strong></span>
+                    <span>Nb <strong style="color: var(--text-primary)">${count}</strong></span>
+                    <span>Somme <strong style="color: var(--accent)">${cleanSum}</strong></span>
+                `;
+            } else {
+                statsEl.innerHTML = `<span>Prêt</span>`;
+            }
+        }
+
+        // ==========================================
+        // HISTORIQUE (ANNULER / RÉTABLIR)
+        // ==========================================
+        function saveHistory() {
+            historyStack.push(JSON.stringify(workbook));
+            if (historyStack.length > 30) historyStack.shift();
+            redoStack = [];
+            updateHistoryButtons();
+        }
+
+        function undo() {
+            if (historyStack.length === 0) return;
+            redoStack.push(JSON.stringify(workbook));
+            workbook = JSON.parse(historyStack.pop());
+            renderSheetTabs();
+            applySheetDimensions();
+            refreshGridDisplay();
+            updateSelectionUI();
+            updateHistoryButtons();
+        }
+
+        function redo() {
+            if (redoStack.length === 0) return;
+            historyStack.push(JSON.stringify(workbook));
+            workbook = JSON.parse(redoStack.pop());
+            renderSheetTabs();
+            applySheetDimensions();
+            refreshGridDisplay();
+            updateSelectionUI();
+            updateHistoryButtons();
+        }
+
+        function updateHistoryButtons() {
+            document.getElementById('btnUndo').disabled = historyStack.length === 0;
+            document.getElementById('btnRedo').disabled = redoStack.length === 0;
+        }
+
+        // ==========================================
+        // ONGLETS DE FEUILLES (STYLE NUMBERS)
+        // ==========================================
+        function renderSheetTabs() {
+            const container = document.getElementById('sheetTabs');
+            let html = '';
+
+            Object.keys(workbook.sheets).forEach(sheetId => {
+                const sheet = workbook.sheets[sheetId];
+                const isActive = sheetId === workbook.activeSheetId;
+                html += `
+                    <button role="tab" aria-selected="${isActive}"
+                        onclick="switchSheet('${sheetId}')"
+                        ondblclick="renameSheet('${sheetId}')"
+                        title="Double-cliquer pour renommer"
+                        class="px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${
+                            isActive ? 'shadow-sm' : 'opacity-75 hover:opacity-100'
+                        }"
+                        style="${isActive
+                            ? 'background-color: var(--bg-surface); color: var(--accent); border: 1px solid var(--border-hairline);'
+                            : 'background-color: var(--bg-control); color: var(--text-primary);'}">
+                        <span>${sheet.name}</span>
+                    </button>
+                `;
+            });
+
+            html += `
+                <button onclick="addNewSheet()" class="w-6 h-6 rounded-full flex items-center justify-center transition" style="background-color: var(--bg-control); color: var(--text-secondary);" title="Ajouter une feuille" aria-label="Ajouter une feuille">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function switchSheet(sheetId) {
+            workbook.activeSheetId = sheetId;
+            renderSheetTabs();
+            applySheetDimensions();
+            refreshGridDisplay();
+            selectCell(0, 0);
+        }
+
+        function addNewSheet() {
+            saveHistory();
+            const count = Object.keys(workbook.sheets).length + 1;
+            const newId = `sheet${Date.now()}`;
+            workbook.sheets[newId] = { name: `Feuille ${count}`, data: {}, colWidths: {}, rowHeights: {}, merges: [], conditionalRules: [] };
+            switchSheet(newId);
+        }
+
+        function renameSheet(sheetId) {
+            const tabContainer = document.getElementById('sheetTabs');
+            const sheet = workbook.sheets[sheetId];
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = sheet.name;
+            input.className = 'px-2.5 py-0.5 rounded-full text-xs font-medium outline-none w-28';
+            input.style.backgroundColor = 'var(--bg-surface)';
+            input.style.border = '1.5px solid var(--accent)';
+            input.style.color = 'var(--text-primary)';
+
+            const commitRename = () => {
+                const val = input.value.trim();
+                if (val) {
+                    saveHistory();
+                    sheet.name = val;
+                }
+                renderSheetTabs();
+            };
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') commitRename();
+                if (e.key === 'Escape') renderSheetTabs();
+            });
+            input.addEventListener('blur', commitRename);
+
+            tabContainer.innerHTML = '';
+            tabContainer.appendChild(input);
+            input.focus();
+            input.select();
+        }
+
+        // ==========================================
+        // EXPORT CSV, CONFIRMATION DESTRUCTIVE & DÉMO
+        // ==========================================
+        function exportToCSV() {
+            let csvRows = [];
+            let maxRow = 0;
+            let maxCol = 0;
+
+            const sheet = getCurrentSheet();
+            Object.keys(sheet.data).forEach(cellId => {
+                if (sheet.data[cellId].raw !== '') {
+                    const pos = parseCellId(cellId);
+                    if (pos) {
+                        maxRow = Math.max(maxRow, pos.row);
+                        maxCol = Math.max(maxCol, pos.col);
+                    }
+                }
+            });
+
+            for (let r = 0; r <= maxRow; r++) {
+                let rowVals = [];
+                for (let c = 0; c <= maxCol; c++) {
+                    let val = String(evaluateCell(getCellId(r, c))).replace(/"/g, '""');
+                    rowVals.push(`"${val}"`);
+                }
+                csvRows.push(rowVals.join(';'));
+            }
+
+            const csvContent = "\uFEFF" + csvRows.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const title = (document.getElementById('docTitle').value || 'export').trim();
+            link.href = url;
+            link.download = `${title}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Fichier CSV exporté");
+        }
+
+        function promptClearSheet() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmClearSheet() {
+            closeConfirmModal();
+            saveHistory();
+            const sheet = getCurrentSheet();
+            sheet.data = {};
+            sheet.merges = [];
+            sheet.conditionalRules = [];
+            refreshGridDisplay();
+            updateSelectionUI();
+            showToast("Feuille effacée");
+        }
+
+        function loadDemoData() {
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const isDark = document.documentElement.classList.contains('dark');
+            const hdrBg = isDark ? 'rgba(48, 209, 88, 0.16)' : 'rgba(29, 131, 72, 0.10)';
+            const hdrFg = isDark ? '#6ee787' : '#145a32';
+            const totBg = isDark ? 'rgba(255, 255, 255, 0.05)' : '#f2f2f7';
+            const accBg = isDark ? '#30d158' : '#1d8348';
+            const accFg = isDark ? '#0b2e13' : '#ffffff';
+
+            sheet.data = {
+                "A1": { raw: "Catégorie de dépense", format: { bold: true, bgColor: hdrBg, color: hdrFg } },
+                "B1": { raw: "Janvier", format: { bold: true, bgColor: hdrBg, color: hdrFg, align: "right" } },
+                "C1": { raw: "Février", format: { bold: true, bgColor: hdrBg, color: hdrFg, align: "right" } },
+                "D1": { raw: "Mars", format: { bold: true, bgColor: hdrBg, color: hdrFg, align: "right" } },
+                "E1": { raw: "Trimestre", format: { bold: true, bgColor: hdrBg, color: hdrFg, align: "right" } },
+
+                "A2": { raw: "Loyer & charges", format: {} },
+                "B2": { raw: "1200", format: { numFormat: "currency" } },
+                "C2": { raw: "1200", format: { numFormat: "currency" } },
+                "D2": { raw: "1250", format: { numFormat: "currency" } },
+                "E2": { raw: "=SOMME(B2:D2)", format: { bold: true, numFormat: "currency" } },
+
+                "A3": { raw: "Alimentation", format: {} },
+                "B3": { raw: "450", format: { numFormat: "currency" } },
+                "C3": { raw: "410", format: { numFormat: "currency" } },
+                "D3": { raw: "485", format: { numFormat: "currency" } },
+                "E3": { raw: "=SOMME(B3:D3)", format: { bold: true, numFormat: "currency" } },
+
+                "A4": { raw: "Transports", format: {} },
+                "B4": { raw: "120", format: { numFormat: "currency" } },
+                "C4": { raw: "95", format: { numFormat: "currency" } },
+                "D4": { raw: "140", format: { numFormat: "currency" } },
+                "E4": { raw: "=SOMME(B4:D4)", format: { bold: true, numFormat: "currency" } },
+
+                "A5": { raw: "Loisirs & culture", format: {} },
+                "B5": { raw: "180", format: { numFormat: "currency" } },
+                "C5": { raw: "220", format: { numFormat: "currency" } },
+                "D5": { raw: "160", format: { numFormat: "currency" } },
+                "E5": { raw: "=SOMME(B5:D5)", format: { bold: true, numFormat: "currency" } },
+
+                "A6": { raw: "Total mensuel", format: { bold: true, bgColor: totBg } },
+                "B6": { raw: "=SOMME(B2:B5)", format: { bold: true, bgColor: totBg, numFormat: "currency" } },
+                "C6": { raw: "=SOMME(C2:C5)", format: { bold: true, bgColor: totBg, numFormat: "currency" } },
+                "D6": { raw: "=SOMME(D2:D5)", format: { bold: true, bgColor: totBg, numFormat: "currency" } },
+                "E6": { raw: "=SOMME(E2:E5)", format: { bold: true, bgColor: accBg, color: accFg, numFormat: "currency" } },
+
+                "A8": { raw: "Moyenne mensuelle", format: { italic: true } },
+                "B8": { raw: "=MOYENNE(B6:D6)", format: { bold: true, numFormat: "currency" } }
+            };
+            sheet.merges = [];
+            refreshGridDisplay();
+            selectCell(5, 4);
+            showToast("Tableau budgétaire chargé");
+        }
+
+        window.onload = function() {
+            initTheme();
+            const titleEl = document.getElementById('docTitle');
+            if (titleEl) titleEl.size = Math.max(4, titleEl.value.length);
+            lucide.createIcons();
+            initGrid();
+            updateHistoryButtons();
+        };
+    </script>
+</body>
+</html>
