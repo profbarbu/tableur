@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Tableur</title>
+    <title>NmBR Studio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Icônes Lucide -->
@@ -18,21 +18,23 @@
             --bg-canvas: #f5f5f7;
             --bg-surface: #ffffff;
             --bg-elevated: rgba(255, 255, 255, 0.86);
+            --bg-glass: rgba(248, 248, 250, 0.78);
             --bg-header: #f2f2f7;
             --bg-header-hover: #e5e5ea;
             --bg-control: rgba(118, 118, 128, 0.12);
             --bg-control-hover: rgba(118, 118, 128, 0.18);
-            --border-hairline: rgba(60, 60, 67, 0.16);
+            --border-hairline: rgba(60, 60, 67, 0.18);
             --border-grid: #e5e5ea;
             --text-primary: #1d1d1f;
-            --text-secondary: #6e6e73;
-            --text-tertiary: #86868b;
+            --text-secondary: #515154;
+            --text-tertiary: #6e6e73;
             --accent: #1d8348;
             --accent-hover: #186a3b;
             --accent-soft: rgba(29, 131, 72, 0.11);
             --accent-header-bg: rgba(29, 131, 72, 0.14);
             --accent-header-text: #145a32;
-            --danger: #ff3b30;
+            --focus-ring: rgba(29, 131, 72, 0.42);
+            --danger: #d70015;
             --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
             --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
         }
@@ -41,20 +43,22 @@
             --bg-canvas: #161618;
             --bg-surface: #1c1c1e;
             --bg-elevated: rgba(36, 36, 38, 0.88);
+            --bg-glass: rgba(28, 28, 30, 0.78);
             --bg-header: #242426;
             --bg-header-hover: #323236;
             --bg-control: rgba(118, 118, 128, 0.24);
             --bg-control-hover: rgba(118, 118, 128, 0.34);
-            --border-hairline: rgba(255, 255, 255, 0.14);
+            --border-hairline: rgba(255, 255, 255, 0.15);
             --border-grid: #2c2c2e;
             --text-primary: #f5f5f7;
-            --text-secondary: #98989d;
-            --text-tertiary: #636366;
+            --text-secondary: #aeaeb2;
+            --text-tertiary: #8e8e93;
             --accent: #30d158;
             --accent-hover: #28b84c;
             --accent-soft: rgba(48, 209, 88, 0.16);
             --accent-header-bg: rgba(48, 209, 88, 0.18);
             --accent-header-text: #6ee787;
+            --focus-ring: rgba(48, 209, 88, 0.45);
             --danger: #ff453a;
             --shadow-popover: 0 14px 38px rgba(0, 0, 0, 0.52), 0 1px 2px rgba(255, 255, 255, 0.06);
             --shadow-sheet: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
@@ -63,6 +67,33 @@
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Matériau Liquid Glass (Apple HIG — Couche fonctionnelle translucide) */
+        .liquid-glass {
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        /* Anneaux de focus accessibles (Apple HIG — Focus & Selection) */
+        button:focus-visible,
+        select:focus-visible,
+        input:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
 
         body {
@@ -207,7 +238,7 @@
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
 
-        /* Sélecteurs natifs compacts (Police & Taille) */
+        /* Sélecteurs natifs compacts */
         .hig-select {
             height: 28px;
             padding: 0 8px;
@@ -267,7 +298,7 @@
             border-bottom: 1px solid var(--border-grid);
         }
 
-        /* En-têtes fixes (Sticky) style Numbers */
+        /* En-têtes fixes */
         thead th {
             position: sticky;
             top: 0;
@@ -327,7 +358,6 @@
             color: var(--text-primary);
         }
 
-        /* Poignée de redimensionnement de colonne (séparateur vertical) */
         .col-resizer {
             position: absolute;
             top: 0;
@@ -374,7 +404,6 @@
             background-color: var(--bg-header-hover);
         }
 
-        /* Poignée de redimensionnement de rangée (séparateur horizontal) */
         .row-resizer {
             position: absolute;
             left: 0;
@@ -402,7 +431,6 @@
             opacity: 1;
         }
 
-        /* Guide visuel de redimensionnement sur toute la grille */
         .resize-guide-v {
             position: fixed;
             top: 0;
@@ -422,7 +450,6 @@
             pointer-events: none;
         }
 
-        /* Cases à cocher et Menus déroulants intégrés aux cellules (Apple Numbers style) */
         .cell-checkbox {
             width: 16px;
             height: 16px;
@@ -462,7 +489,6 @@
             background-color: var(--bg-header-hover);
         }
 
-        /* Cellules de données : chiffres tabulaires et lisibilité optimale */
         td.cell {
             background-color: var(--bg-surface);
             color: var(--text-primary);
@@ -492,14 +518,12 @@
             background-color: var(--accent-soft) !important;
         }
 
-        /* Surlignage subtil des en-têtes actifs */
         th.header-active {
             background-color: var(--accent-header-bg) !important;
             color: var(--accent-header-text) !important;
             font-weight: 600;
         }
 
-        /* Options d'affichage (Quadrillage, En-têtes, Figer) */
         table.hide-gridlines td.cell {
             border-right-color: transparent;
             border-bottom-color: transparent;
@@ -522,7 +546,6 @@
             z-index: 16;
         }
 
-        /* Éditeur de cellule natif */
         .cell-editor {
             position: absolute;
             top: 0;
@@ -542,7 +565,6 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
-        /* Poignée de recopie interactive */
         .fill-handle {
             position: absolute;
             bottom: -4px;
@@ -557,7 +579,6 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
         }
 
-        /* Séparateur vertical dans le ruban */
         .toolbar-divider {
             width: 1px;
             height: 18px;
@@ -565,7 +586,6 @@
             margin: 0 4px;
         }
 
-        /* Modale feuille Apple (Confirmation destructive) */
         .sheet-backdrop {
             background-color: rgba(0, 0, 0, 0.42);
         }
@@ -573,6 +593,38 @@
             background-color: var(--bg-surface);
             box-shadow: var(--shadow-sheet);
             border: 1px solid var(--border-hairline);
+        }
+
+        .help-tab {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: background-color 0.14s ease, color 0.14s ease;
+        }
+        .help-tab:hover {
+            background-color: var(--bg-control-hover);
+            color: var(--text-primary);
+        }
+        .help-tab.active {
+            background-color: var(--bg-surface);
+            color: var(--accent);
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .kbd-chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", monospace;
+            background-color: var(--bg-control);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
         }
     </style>
 </head>
@@ -583,14 +635,27 @@
 
     <!-- Barre d'outils unifiée Liquid Glass (Style macOS) -->
     <header class="liquid-glass px-3 sm:px-4 py-2 flex items-center justify-between gap-2 z-30">
-        <!-- Gauche : Logo, Titre puis Barre de menus -->
+        <!-- Gauche : Pastille Logo, Titre puis Barre de menus -->
         <div class="flex items-center gap-2 min-w-0">
-            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 shadow-sm" style="background-color: var(--accent); color: #ffffff;">
-                <i data-lucide="table-2" class="w-4 h-4"></i>
+            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 overflow-hidden shadow-sm" title="NmBR Studio">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="208.7 330.1 161.3 161.3" class="w-full h-full block" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="nmbrPillGrad" x1="289.3" y1="492.2" x2="289.3" y2="330.7" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#2a8037"/>
+                            <stop offset="1" stop-color="#69b731"/>
+                        </linearGradient>
+                    </defs>
+                    <rect fill="url(#nmbrPillGrad)" x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7"/>
+                    <g fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="5.9">
+                        <rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/>
+                        <line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/>
+                        <line x1="273.7" y1="374.6" x2="273.7" y2="447"/>
+                    </g>
+                </svg>
             </div>
 
-            <input type="text" id="docTitle" value="Le Tableur" aria-label="Nom du classeur"
-                size="10"
+            <input type="text" id="docTitle" value="NmBR Studio" aria-label="Nom du classeur"
+                size="11"
                 oninput="this.size = Math.max(4, this.value.length)"
                 class="bg-transparent font-semibold text-sm sm:text-[15px] tracking-tight w-auto max-w-[160px] sm:max-w-[220px] px-1.5 py-0.5 rounded-md focus:outline-none transition shrink-0"
                 style="color: var(--text-primary);"
@@ -619,6 +684,9 @@
                 </button>
                 <button type="button" id="menuBtnData" onclick="toggleTopMenu('data', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
                     Données
+                </button>
+                <button type="button" id="menuBtnHelp" onclick="toggleTopMenu('help', event)" class="mac-menubar-item" aria-haspopup="true" aria-expanded="false">
+                    Aide
                 </button>
             </nav>
         </div>
@@ -670,7 +738,6 @@
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
             </button>
 
-            <!-- Panneau latéral du sous-menu Préférences -->
             <div id="submenuPreferences" class="mac-submenu hidden" role="menu" aria-label="Thème de couleur">
                 <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
                     Thème de couleur
@@ -737,7 +804,6 @@
 
     <!-- Menu Déroulant : AFFICHAGE -->
     <div id="dropdownView" class="mac-dropdown hidden" role="menu" aria-label="Menu Affichage">
-        <!-- Sous-menu : Afficher -->
         <div class="relative" onmouseenter="openViewSubmenu('submenuViewShow')" onmouseleave="scheduleCloseViewSubmenu('submenuViewShow')">
             <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewShow', event)" aria-haspopup="true">
                 <span class="flex items-center gap-2"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Afficher</span>
@@ -772,7 +838,6 @@
             </div>
         </div>
 
-        <!-- Sous-menu : Figer -->
         <div class="relative" onmouseenter="openViewSubmenu('submenuViewFreeze')" onmouseleave="scheduleCloseViewSubmenu('submenuViewFreeze')">
             <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewFreeze', event)" aria-haspopup="true">
                 <span class="flex items-center gap-2"><i data-lucide="panel-top-close" class="w-3.5 h-3.5"></i> Figer</span>
@@ -823,7 +888,6 @@
 
         <div class="mac-menu-sep"></div>
 
-        <!-- Sous-menu : Zoom -->
         <div class="relative" onmouseenter="openViewSubmenu('submenuViewZoom')" onmouseleave="scheduleCloseViewSubmenu('submenuViewZoom')">
             <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewZoom', event)" aria-haspopup="true">
                 <span class="flex items-center gap-2"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Zoom</span>
@@ -977,6 +1041,26 @@
         </button>
         <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteSelectedCol()">
             <span class="flex items-center gap-2"><i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Supprimer la colonne active</span>
+        </button>
+    </div>
+
+    <!-- Menu Déroulant : AIDE -->
+    <div id="dropdownHelp" class="mac-dropdown hidden" role="menu" aria-label="Menu Aide">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('overview')">
+            <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Découvrir NmBR Studio</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('formulas')">
+            <span class="flex items-center gap-2"><i data-lucide="function-square" class="w-3.5 h-3.5"></i> Guide des formules & calculs</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('advanced')">
+            <span class="flex items-center gap-2"><i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i> Outils avancés (BDD, règles…)</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('shortcuts')">
+            <span class="flex items-center gap-2"><i data-lucide="keyboard" class="w-3.5 h-3.5"></i> Raccourcis clavier</span>
+            <span class="mac-shortcut">⌘/</span>
         </button>
     </div>
 
@@ -1148,7 +1232,6 @@
 
     <!-- Ruban de formatage compact -->
     <div class="liquid-glass px-3 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto z-20" role="toolbar" aria-label="Outils de mise en forme">
-        <!-- Historique -->
         <div class="hig-segment">
             <button onclick="undo()" id="btnUndo" class="hig-btn" title="Annuler (⌘Z)" aria-label="Annuler">
                 <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
@@ -1160,7 +1243,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Éditeur de texte : Police & Taille -->
         <div class="flex items-center gap-1">
             <select id="fontFamilySelect" onchange="setFormat('fontFamily', this.value)" class="hig-select max-w-[125px]" title="Police de caractères" aria-label="Police de caractères">
                 <option value="">Système (SF Pro)</option>
@@ -1193,7 +1275,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Style typographique -->
         <div class="hig-segment">
             <button onclick="toggleFormat('bold')" id="btnBold" class="hig-btn" title="Gras (⌘B)" aria-label="Gras">
                 <i data-lucide="bold" class="w-3.5 h-3.5"></i>
@@ -1208,7 +1289,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Couleurs -->
         <div class="hig-segment">
             <label class="hig-btn cursor-pointer gap-1 px-2" title="Couleur du texte">
                 <i data-lucide="baseline" class="w-3.5 h-3.5"></i>
@@ -1220,7 +1300,6 @@
             </label>
         </div>
 
-        <!-- Bouton Bordures (avec flèche de menu) -->
         <div class="inline-flex items-center rounded-[7px] overflow-hidden shrink-0" style="background-color: var(--bg-control);">
             <button type="button" onclick="applyBorderPreset(lastBorderPreset)" class="hig-btn px-2 rounded-none" title="Appliquer la dernière bordure sélectionnée" aria-label="Appliquer la bordure">
                 <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
@@ -1236,7 +1315,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Alignement -->
         <div class="hig-segment">
             <button onclick="setFormat('align', 'left')" id="btnAlignLeft" class="hig-btn" title="Aligner à gauche" aria-label="Aligner à gauche">
                 <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
@@ -1251,7 +1329,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Fusion de cellules -->
         <button onclick="toggleMergeCells()" id="btnMerge" class="hig-btn gap-1.5 px-2.5" style="background-color: var(--bg-control);" title="Fusionner ou défusionner les cellules sélectionnées" aria-label="Fusionner les cellules">
             <i data-lucide="table-cells-merge" class="w-3.5 h-3.5"></i>
             <span class="text-[12.5px]">Fusionner</span>
@@ -1259,7 +1336,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Format numérique (CAD par défaut) -->
         <div class="hig-segment">
             <button onclick="setNumberFormat('currency')" class="hig-btn text-xs font-semibold" title="Format Monétaire ($ CA)">$</button>
             <button onclick="setNumberFormat('percent')" class="hig-btn text-xs font-semibold" title="Format Pourcentage (%)">%</button>
@@ -1268,7 +1344,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Formules rapides & Tri -->
         <div class="hig-segment">
             <button onclick="insertAutoSum()" class="hig-btn gap-1 px-2.5" title="Insérer une somme automatique">
                 <span class="font-serif font-bold text-sm" style="color: var(--accent);">∑</span>
@@ -1284,7 +1359,6 @@
 
         <div class="toolbar-divider"></div>
 
-        <!-- Contrôles intelligents : Case à cocher, Menu déroulant & Mise en forme conditionnelle -->
         <div class="hig-segment">
             <button onclick="toggleCheckboxCells()" id="btnCheckbox" class="hig-btn" title="Insérer ou retirer des cases à cocher" aria-label="Case à cocher">
                 <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
@@ -1339,12 +1413,29 @@
         </button>
     </div>
 
-    <!-- Barre inférieure : Onglets des feuilles & Statistiques en direct -->
+    <!-- Barre inférieure : Onglets des feuilles, Statistiques & Contrôle de Zoom -->
     <footer class="liquid-glass border-t border-b-0 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-1.5 overflow-x-auto" id="sheetTabs" role="tablist" aria-label="Feuilles du classeur"></div>
 
-        <div class="flex items-center gap-4 font-medium tabular-nums shrink-0" style="color: var(--text-secondary);" id="statusBarStats" aria-live="polite">
-            <span>Prêt</span>
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div class="flex items-center gap-3 sm:gap-4 font-medium tabular-nums" style="color: var(--text-secondary);" id="statusBarStats" aria-live="polite">
+                <span>Prêt</span>
+            </div>
+
+            <div class="toolbar-divider hidden sm:block"></div>
+
+            <!-- Contrôle de zoom compact style Apple Numbers -->
+            <div class="hidden sm:flex items-center gap-1" aria-label="Contrôle du niveau de zoom">
+                <button type="button" onclick="stepGridZoom(-0.15)" class="hig-btn px-1.5 min-h-[22px] min-w-[22px]" title="Zoom arrière" aria-label="Zoom arrière">
+                    <i data-lucide="minus" class="w-3 h-3"></i>
+                </button>
+                <button type="button" id="footerZoomBtn" onclick="setGridZoom(1)" class="hig-btn px-2 min-h-[22px] text-[11.5px] font-semibold tabular-nums" title="Rétablir le zoom à 100 %">
+                    100 %
+                </button>
+                <button type="button" onclick="stepGridZoom(0.15)" class="hig-btn px-1.5 min-h-[22px] min-w-[22px]" title="Zoom avant" aria-label="Zoom avant">
+                    <i data-lucide="plus" class="w-3 h-3"></i>
+                </button>
+            </div>
         </div>
     </footer>
 
@@ -1372,10 +1463,57 @@
                     Annuler
                 </button>
                 <button onclick="confirmClearSheet()" class="flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold text-white transition" style="background-color: var(--danger);">
-                    Effacer
+                    Effacer la feuille
                 </button>
             </div>
         </div>
+    </div>
+
+    <!-- Menu Contextuel (Clic droit sur la grille — macOS HIG) -->
+    <div id="gridContextMenu" class="mac-dropdown hidden" role="menu" aria-label="Menu contextuel de cellule">
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); cutSelection()">
+            <span class="flex items-center gap-2"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Couper</span>
+            <span class="mac-shortcut">⌘X</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); copySelection()">
+            <span class="flex items-center gap-2"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier</span>
+            <span class="mac-shortcut">⌘C</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); pasteSelection()">
+            <span class="flex items-center gap-2"><i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i> Coller</span>
+            <span class="mac-shortcut">⌘V</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); insertRowAtSelection(0)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-up-from-line" class="w-3.5 h-3.5"></i> Insérer une rangée au-dessus</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); insertColAtSelection(0)">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-left-from-line" class="w-3.5 h-3.5"></i> Insérer une colonne à gauche</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); toggleMergeCells()">
+            <span class="flex items-center gap-2"><i data-lucide="table-cells-merge" class="w-3.5 h-3.5"></i> Fusionner / Défusionner</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); toggleCheckboxCells()">
+            <span class="flex items-center gap-2"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> Case à cocher</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); openDropdownModal()">
+            <span class="flex items-center gap-2"><i data-lucide="list-filter" class="w-3.5 h-3.5"></i> Menu déroulant…</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); openCondFormatModal()">
+            <span class="flex items-center gap-2"><i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i> Mise en forme conditionnelle…</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
+        <button type="button" class="mac-menu-item danger" onclick="closeGridContextMenu(); deleteSelectedCells()">
+            <span class="flex items-center gap-2"><i data-lucide="delete" class="w-3.5 h-3.5"></i> Effacer le contenu</span>
+            <span class="mac-shortcut">⌫</span>
+        </button>
     </div>
 
     <!-- Popover de choix pour cellule avec Menu Déroulant -->
@@ -1458,7 +1596,6 @@
                 </button>
             </div>
 
-            <!-- Formulaire d'ajout de règle -->
             <div class="p-3.5 rounded-xl space-y-3 border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
                     <div>
@@ -1506,7 +1643,6 @@
                 </div>
             </div>
 
-            <!-- Liste des règles actives sur la feuille -->
             <div class="space-y-1.5">
                 <div class="text-[11.5px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
                     Règles actives sur cette feuille
@@ -1517,6 +1653,257 @@
             <div class="flex justify-end pt-1">
                 <button onclick="closeCondFormatModal()" class="py-1.5 px-4 rounded-xl text-[13px] font-medium transition" style="background-color: var(--bg-control); color: var(--text-primary);">
                     Terminer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale : Guide d'utilisation & Aide NmBR Studio -->
+    <div id="helpModal" class="fixed inset-0 sheet-backdrop hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+        <div class="sheet-dialog w-full max-w-2xl rounded-2xl p-5 flex flex-col max-h-[86vh] space-y-4">
+            <div class="flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="208.7 330.1 161.3 161.3" class="w-full h-full block" aria-hidden="true">
+                            <rect fill="url(#nmbrPillGrad)" x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7"/>
+                            <g fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="5.9">
+                                <rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/>
+                                <line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/>
+                                <line x1="273.7" y1="374.6" x2="273.7" y2="447"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="helpModalTitle" class="text-[16px] font-semibold tracking-tight">Guide d'utilisation — NmBR Studio</h2>
+                        <p class="text-[12px]" style="color: var(--text-secondary);">Tableur moderne, rapide et intelligent inspiré d'Apple Numbers</p>
+                    </div>
+                </div>
+                <button onclick="closeHelpModal()" class="hig-btn rounded-full w-7 h-7 p-0" aria-label="Fermer">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Onglets de navigation du guide -->
+            <div class="hig-segment self-start shrink-0 overflow-x-auto max-w-full" role="tablist">
+                <button type="button" id="helpTabOverview" class="help-tab active" onclick="switchHelpTab('overview')">Présentation & Bases</button>
+                <button type="button" id="helpTabFormulas" class="help-tab" onclick="switchHelpTab('formulas')">Formules & Calculs</button>
+                <button type="button" id="helpTabAdvanced" class="help-tab" onclick="switchHelpTab('advanced')">Outils avancés</button>
+                <button type="button" id="helpTabShortcuts" class="help-tab" onclick="switchHelpTab('shortcuts')">Raccourcis</button>
+            </div>
+
+            <!-- Contenu défilant des sections -->
+            <div class="overflow-y-auto pr-1 space-y-4 text-[13px] leading-relaxed" style="color: var(--text-primary);">
+
+                <!-- Onglet 1 : Présentation & Bases -->
+                <div id="helpSectionOverview" class="space-y-3.5">
+                    <!-- En-tête de présentation avec le logo complet NmBR Studio -->
+                    <div class="p-4 rounded-xl border flex flex-col sm:flex-row items-center gap-4" style="background-color: var(--accent-soft); border-color: var(--border-hairline);">
+                        <div class="shrink-0 w-44 sm:w-48">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="200 322 435 176" class="w-full h-auto block" role="img" aria-label="Logo complet NmBR Studio">
+                                <defs>
+                                    <linearGradient id="nmbrFullLogoGrad" x1="289.3" y1="492.2" x2="289.3" y2="330.7" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="#2a8037"/>
+                                        <stop offset="1" stop-color="#69b731"/>
+                                    </linearGradient>
+                                </defs>
+                                <g style="fill: var(--text-primary);">
+                                    <path d="M415.4,470.1c-4.7,0-8.7-1.1-12.1-3.4-3.4-2.3-6-5.8-7.9-10.6l9.8-4c1.3,2.9,2.8,5,4.5,6.3,1.7,1.3,3.8,2,6.1,2s4.2-.6,5.6-1.7c1.5-1.1,2.2-2.6,2.2-4.5s-1-3.3-2.9-4.5c-2-1.2-4.9-2.4-8.9-3.7-4.9-1.6-8.5-3.7-11-6.1s-3.7-5.5-3.7-9.1,1.7-8.1,5.2-11c3.4-2.9,7.8-4.3,13.2-4.3s7.9.9,10.9,2.8c3,1.9,5.4,4.7,7.2,8.5l-9.5,3.9c-1.1-2-2.3-3.4-3.7-4.3-1.4-.9-3.2-1.4-5.3-1.4s-3.4.5-4.7,1.4c-1.3,1-2,2.2-2,3.7s.6,2.6,1.9,3.5c1.2.9,4.2,2.1,9,3.6,5.5,1.6,9.4,3.8,12,6.6,2.5,2.8,3.8,6.1,3.8,10s-1.9,8.8-5.7,11.8c-3.8,3-8.4,4.5-13.9,4.5Z"/>
+                                    <path d="M438.5,440v-8.6h25.8v8.6h-25.8ZM457,470.1c-4.1,0-7.3-1.1-9.5-3.2-2.3-2.1-3.4-5.3-3.4-9.6v-36.1h11.4v34.5c0,1.8.4,3.1,1.1,4,.8.9,1.9,1.3,3.3,1.3s1.3,0,2-.2c.7-.2,1.5-.4,2.5-.8v8.8c-1.4.4-2.7.8-3.8.9-1.1.2-2.3.3-3.6.3Z"/>
+                                    <path d="M485.1,470.1c-4.4,0-7.8-1.2-10.2-3.7-2.5-2.5-3.7-6-3.7-10.5v-24.4h11.4v22.7c0,2.4.6,4.3,1.7,5.6,1.1,1.3,2.7,1.9,4.8,1.9s4-.8,5.4-2.5,2.2-3.7,2.2-6.1v-21.6h11.4v37.4h-10.7v-10.1l5.2,5.2h-5.5c-1,1.8-2.6,3.3-4.7,4.5-2.1,1.2-4.5,1.7-7.3,1.7Z"/>
+                                    <path d="M531.9,470.1c-5,0-9.2-1.8-12.4-5.4-3.3-3.6-4.9-8.4-4.9-14.5s1.7-10.7,5-14.4c3.4-3.7,7.6-5.6,12.9-5.6s4.6.5,6.6,1.5,3.5,2.3,4.5,3.9h.3v-18.8h11.2v52.1h-10.9v-6l1.1,1.5h-1.3c-1.1,1.8-2.7,3.2-4.8,4.3-2.2,1.1-4.6,1.6-7.2,1.6ZM534.8,460.6c2.6,0,4.8-1,6.6-3,1.8-2,2.6-4.5,2.6-7.5s-.9-5.6-2.7-7.5-4-2.9-6.6-2.9-4.8,1-6.6,2.9c-1.8,1.9-2.7,4.5-2.7,7.5s.9,5.6,2.7,7.5,4,3,6.6,3Z"/>
+                                    <path d="M569.8,425.6c-1.8,0-3.3-.6-4.5-1.8-1.2-1.2-1.9-2.7-1.9-4.5s.6-3.3,1.9-4.5,2.8-1.8,4.5-1.8,3.4.6,4.6,1.8,1.8,2.7,1.8,4.5-.6,3.3-1.8,4.5c-1.2,1.2-2.7,1.8-4.6,1.8ZM564.1,468.8v-37.4h11.4v37.4h-11.4Z"/>
+                                    <path d="M602.8,470.1c-6,0-10.9-1.9-14.8-5.6s-5.8-8.5-5.8-14.3,1.9-10.6,5.8-14.4c3.9-3.7,8.8-5.6,14.8-5.6s10.9,1.9,14.8,5.6c3.9,3.7,5.8,8.5,5.8,14.4s-1.9,10.6-5.8,14.3-8.8,5.6-14.8,5.6ZM602.8,460.6c2.7,0,4.9-1,6.7-2.9s2.7-4.5,2.7-7.5-.9-5.6-2.7-7.5-4.1-2.9-6.7-2.9-4.9,1-6.8,2.9c-1.8,1.9-2.7,4.5-2.7,7.5s.9,5.5,2.7,7.5c1.8,2,4.1,2.9,6.8,2.9Z"/>
+                                    <path d="M397.1,404.1v-52.1h16.2l14.7,23.1h.3l-.3-7.6v-15.5h16v52.1h-14.5l-16.3-23.8h-.3l.3,7.6v16.3h-16Z"/>
+                                    <path d="M453.2,404.1v-37.7h15.9v7.2l-1.3-1.8h1.6c1-2,2.6-3.6,4.8-4.9s4.7-1.9,7.5-1.9,4.9.6,7,1.7c2.1,1.1,3.5,2.7,4.4,4.8,1.6-2.3,3.6-4,5.8-5,2.2-1,4.6-1.5,7.1-1.5,4.9,0,8.5,1.3,10.9,4,2.4,2.6,3.5,6.3,3.5,11.1v24h-16.5v-20.9c0-1.6-.4-2.9-1.1-3.8-.7-.9-1.8-1.3-3.2-1.3s-2.4.5-3.2,1.4c-.8.9-1.2,2.2-1.2,3.9v20.7h-16.6v-20.9c0-1.7-.4-3-1.1-3.9-.8-.9-1.8-1.3-3.2-1.3s-2.4.5-3.2,1.5c-.8,1-1.2,2.3-1.2,3.9v20.7h-16.6Z"/>
+                                    <path d="M528.8,404.1v-52.1h25.8c4.7,0,8.5,1.3,11.4,3.8,2.9,2.5,4.4,5.7,4.4,9.6s-.7,5.5-2.2,7.5c-1.5,2-3.3,3.4-5.5,4.2h0c2.8.8,5.2,2.3,7,4.5s2.7,4.9,2.7,8.1-1.5,7.3-4.4,10.2c-3,2.8-6.9,4.3-11.9,4.3h-27.3ZM545.5,391.6h5.2c1.3,0,2.4-.4,3.4-1.1.9-.7,1.4-1.8,1.4-3.3s-.5-2.6-1.5-3.3c-1-.7-2.1-1.1-3.5-1.1h-8v-9.9h7.3c1.3,0,2.4-.4,3.2-1.1.8-.7,1.2-1.7,1.2-2.9s-.4-2.2-1.2-2.9c-.8-.7-1.8-1.1-3.1-1.1h-4.6v26.7Z"/>
+                                    <path d="M579.1,404.1v-52.1h23.4c5.7,0,10.5,1.6,14.4,4.9,3.9,3.3,5.9,7.7,5.9,13.4s-1.8,9-5.4,12.2c-3.6,3.2-8.1,4.8-13.5,4.8h-18.6v-10.7h15.4c1.5,0,2.7-.5,3.8-1.5,1-1,1.6-2.2,1.6-3.8s-.5-2.5-1.5-3.5-2.2-1.5-3.6-1.5h-5.1v37.7h-16.7ZM608.5,404.1l-14.9-22.8,17.5-.4,16.7,23.2h-19.2Z"/>
+                                </g>
+                                <rect fill="url(#nmbrFullLogoGrad)" x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7"/>
+                                <g fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="5.9">
+                                    <rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/>
+                                    <line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/>
+                                    <line x1="273.7" y1="374.6" x2="273.7" y2="447"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <p class="text-[13px]">
+                            <strong>NmBR Studio</strong> est une plateforme de feuille de calcul interactive conçue pour organiser vos budgets, suivis de projets, inventaires et analyses financières directement dans votre navigateur, sans installation ni dépendance externe.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
+                                <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i> Saisie & Sélection
+                            </div>
+                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                                Cliquez sur une cellule et tapez directement ou double-cliquez pour éditer. Glissez pour sélectionner une plage, ou cliquez sur un en-tête (<strong>A, B…</strong> ou <strong>1, 2…</strong>) pour sélectionner toute une colonne ou rangée.
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
+                                <i data-lucide="move-diagonal" class="w-4 h-4"></i> Recopie & Redimensionnement
+                            </div>
+                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                                Tirez le <strong>point vert</strong> en bas à droite d'une cellule active pour recopier une valeur ou incrémenter une série numérique. Glissez la bordure des en-têtes pour ajuster la largeur ou la hauteur (double-clic pour réinitialiser).
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
+                                <i data-lucide="layers" class="w-4 h-4"></i> Classeur multi-feuilles
+                            </div>
+                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                                Utilisez la barre inférieure pour ajouter des onglets (<strong>+</strong>), basculer d'une feuille à l'autre ou double-cliquer sur un onglet pour le renommer.
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
+                                <i data-lucide="download" class="w-4 h-4"></i> Sauvegarde & Export
+                            </div>
+                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                                Enregistrez l'intégralité de votre classeur (formules, styles et règles) au format <strong>.json</strong> via <em>Fichier → Enregistrer</em>, ou exportez vos données en <strong>CSV</strong> pour Excel et Numbers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet 2 : Formules & Calculs -->
+                <div id="helpSectionFormulas" class="hidden space-y-3">
+                    <p style="color: var(--text-secondary);">
+                        Toute formule commence par le signe <code class="px-1.5 py-0.5 rounded font-mono text-xs" style="background-color: var(--bg-control);">=</code>. Les calculs se mettent à jour automatiquement dès qu'une cellule référencée est modifiée.
+                    </p>
+
+                    <div class="rounded-xl border overflow-hidden" style="border-color: var(--border-hairline);">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr style="background-color: var(--bg-header);">
+                                    <th class="py-2 px-3 text-xs font-semibold">Fonction</th>
+                                    <th class="py-2 px-3 text-xs font-semibold">Exemple</th>
+                                    <th class="py-2 px-3 text-xs font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y text-[12.5px]" style="border-color: var(--border-grid);">
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=SOMME(...)</td>
+                                    <td class="py-2 px-3 font-mono">=SOMME(B2:B10)</td>
+                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Additionne toutes les valeurs numériques d'une plage.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=MOYENNE(...)</td>
+                                    <td class="py-2 px-3 font-mono">=MOYENNE(B2:D2)</td>
+                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Calcule la moyenne arithmétique de la plage.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=MIN(...) / =MAX(...)</td>
+                                    <td class="py-2 px-3 font-mono">=MAX(C2:C20)</td>
+                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Renvoie la plus petite ou la plus grande valeur.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=NB(...)</td>
+                                    <td class="py-2 px-3 font-mono">=NB(A2:A15)</td>
+                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Compte le nombre de cellules contenant un nombre.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">Opérations</td>
+                                    <td class="py-2 px-3 font-mono">=(B2*C2)*1.15</td>
+                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Supporte +, -, *, /, parenthèses et références directes.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-3 rounded-xl border text-[12.5px]" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-secondary);">
+                        <strong>Astuce :</strong> Sélectionnez plusieurs cellules numériques pour voir instantanément leur <strong>Moyenne</strong>, leur <strong>Nombre (Nb)</strong> et leur <strong>Somme</strong> dans la barre inférieure. Utilisez <strong>Ctrl+`</strong> pour afficher toutes les formules sur la grille.
+                    </div>
+                </div>
+
+                <!-- Onglet 3 : Outils avancés -->
+                <div id="helpSectionAdvanced" class="hidden space-y-3">
+                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
+                            <i data-lucide="check-square" class="w-4 h-4"></i> Cases à cocher interactives
+                        </div>
+                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                            Sélectionnez une ou plusieurs cellules et cliquez sur l'icône <strong>Case à cocher</strong> dans le ruban (ou <em>Insertion → Case à cocher</em>). Chaque case vaut <code>VRAI</code> ou <code>FAUX</code> et peut être combinée avec des règles conditionnelles.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
+                            <i data-lucide="database" class="w-4 h-4"></i> Menus déroulants liés à une base de données
+                        </div>
+                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                            Cliquez sur <strong>Menu déroulant</strong> dans le ruban pour transformer vos cellules en listes de choix. Vous pouvez saisir une liste manuelle ou pointer vers une plage de cellules faisant office de base de données (ex. <code>F2:F10</code> ou <code>Feuille 2!A2:A10</code>).
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
+                            <i data-lucide="wand-sparkles" class="w-4 h-4"></i> Mise en forme conditionnelle
+                        </div>
+                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                            Définissez des règles visuelles automatiques (supérieur à, inférieur à, égal à, contient le texte, est coché…) pour colorer dynamiquement vos cellules selon leurs valeurs.
+                        </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
+                            <i data-lucide="panel-top-close" class="w-4 h-4"></i> Volets figés & Tri rapide
+                        </div>
+                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
+                            Dans le menu <em>Affichage → Figer</em>, bloquez vos rangées d'en-tête ou vos premières colonnes lors du défilement. Survolez l'en-tête d'une colonne (A, B…) pour afficher le bouton de tri croissant ou décroissant.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Onglet 4 : Raccourcis clavier -->
+                <div id="helpSectionShortcuts" class="hidden space-y-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px]">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Annuler / Rétablir</span>
+                            <span class="flex gap-1"><kbd class="kbd-chip">⌘Z</kbd><kbd class="kbd-chip">⇧⌘Z</kbd></span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Couper / Copier / Coller</span>
+                            <span class="flex gap-1"><kbd class="kbd-chip">⌘X</kbd><kbd class="kbd-chip">⌘C</kbd><kbd class="kbd-chip">⌘V</kbd></span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Gras / Italique / Souligné</span>
+                            <span class="flex gap-1"><kbd class="kbd-chip">⌘B</kbd><kbd class="kbd-chip">⌘I</kbd><kbd class="kbd-chip">⌘U</kbd></span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Tout sélectionner</span>
+                            <kbd class="kbd-chip">⌘A</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Nouveau / Ouvrir / Enregistrer</span>
+                            <span class="flex gap-1"><kbd class="kbd-chip">⌘N</kbd><kbd class="kbd-chip">⌘O</kbd><kbd class="kbd-chip">⌘S</kbd></span>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Afficher / Masquer les formules</span>
+                            <kbd class="kbd-chip">Ctrl + `</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Éditer / Valider une cellule</span>
+                            <kbd class="kbd-chip">Entrée</kbd>
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
+                            <span>Ouvrir ce guide d'aide</span>
+                            <kbd class="kbd-chip">⌘/</kbd>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t shrink-0" style="border-color: var(--border-hairline);">
+                <button type="button" onclick="closeHelpModal(); loadDemoData()" class="py-1.5 px-3 rounded-xl text-[12.5px] font-medium transition flex items-center gap-1.5" style="background-color: var(--bg-control); color: var(--accent);">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Essayer avec le tableau d'exemple
+                </button>
+                <button type="button" onclick="closeHelpModal()" class="py-1.5 px-4 rounded-xl text-[13px] font-semibold text-white transition" style="background-color: var(--accent);">
+                    Compris
                 </button>
             </div>
         </div>
@@ -1584,7 +1971,7 @@
 
         function setThemePreference(pref) {
             currentThemePref = pref;
-            try { localStorage.setItem('le_tableur_theme', pref); } catch (_) {}
+            try { localStorage.setItem('nmbr_studio_theme', pref); } catch (_) {}
             applyTheme(pref);
             closeTopMenus();
             refreshGridDisplay();
@@ -1594,7 +1981,7 @@
 
         function initTheme() {
             try {
-                const saved = localStorage.getItem('le_tableur_theme');
+                const saved = localStorage.getItem('nmbr_studio_theme');
                 if (saved === 'light' || saved === 'dark' || saved === 'auto') {
                     currentThemePref = saved;
                 }
@@ -1658,7 +2045,7 @@
         }
 
         // ==========================================
-        // MENUS MACOS : FICHIER, ÉDITION, INSERTION, FORMAT, DONNÉES & BORDURES
+        // MENUS MACOS : FICHIER, ÉDITION, AFFICHAGE, INSERTION, FORMAT, DONNÉES, AIDE
         // ==========================================
         let prefCloseTimer = null;
 
@@ -1668,7 +2055,8 @@
             view: { btn: 'menuBtnView', dropdown: 'dropdownView' },
             insert: { btn: 'menuBtnInsert', dropdown: 'dropdownInsert' },
             format: { btn: 'menuBtnFormat', dropdown: 'dropdownFormat' },
-            data: { btn: 'menuBtnData', dropdown: 'dropdownData' }
+            data: { btn: 'menuBtnData', dropdown: 'dropdownData' },
+            help: { btn: 'menuBtnHelp', dropdown: 'dropdownHelp' }
         };
 
         function toggleTopMenu(menuName, event) {
@@ -1715,6 +2103,38 @@
             });
             closePrefSubmenu();
             closeAllViewSubmenus();
+        }
+
+        // ==========================================
+        // MODALE D'AIDE INTERACTIVE
+        // ==========================================
+        function openHelpModal(tabName = 'overview') {
+            switchHelpTab(tabName);
+            const modal = document.getElementById('helpModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeHelpModal() {
+            const modal = document.getElementById('helpModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchHelpTab(tabName) {
+            const tabs = {
+                overview: { btn: 'helpTabOverview', sec: 'helpSectionOverview' },
+                formulas: { btn: 'helpTabFormulas', sec: 'helpSectionFormulas' },
+                advanced: { btn: 'helpTabAdvanced', sec: 'helpSectionAdvanced' },
+                shortcuts: { btn: 'helpTabShortcuts', sec: 'helpSectionShortcuts' }
+            };
+
+            Object.entries(tabs).forEach(([key, ids]) => {
+                const active = key === tabName;
+                document.getElementById(ids.btn)?.classList.toggle('active', active);
+                document.getElementById(ids.sec)?.classList.toggle('hidden', !active);
+            });
         }
 
         let viewSubTimers = {};
@@ -1765,7 +2185,6 @@
             setCheck('checkViewHeaders', viewState.headers);
 
             const activeR = selection.start.row + 1;
-            const activeC = selection.start.col + 1;
             const lblRow = document.getElementById('labelFreezeRowActive');
             const lblCol = document.getElementById('labelFreezeColActive');
             if (lblRow) lblRow.textContent = `Jusqu'à la rangée ${activeR}`;
@@ -1853,13 +2272,28 @@
         }
 
         function setGridZoom(zoomLevel) {
-            viewState.zoom = zoomLevel;
+            const clamped = Math.max(0.75, Math.min(1.5, Math.round(zoomLevel * 100) / 100));
+            viewState.zoom = clamped;
             const table = document.getElementById('spreadsheetTable');
             if (table) {
-                table.style.zoom = String(zoomLevel);
+                table.style.transformOrigin = 'top left';
+                table.style.transform = clamped === 1 ? '' : `scale(${clamped})`;
+                table.style.width = clamped === 1 ? '' : `${100 / clamped}%`;
+            }
+            const footerZoomBtn = document.getElementById('footerZoomBtn');
+            if (footerZoomBtn) {
+                footerZoomBtn.textContent = `${Math.round(clamped * 100)} %`;
             }
             closeTopMenus();
-            showToast(`Zoom : ${Math.round(zoomLevel * 100)} %`);
+            showToast(`Zoom : ${Math.round(clamped * 100)} %`);
+        }
+
+        function stepGridZoom(delta) {
+            setGridZoom(viewState.zoom + delta);
+        }
+
+        function closeGridContextMenu() {
+            document.getElementById('gridContextMenu')?.classList.add('hidden');
         }
 
         function toggleFullScreen() {
@@ -1882,7 +2316,6 @@
             sub.style.top = '-5px';
             sub.style.left = 'calc(100% + 4px)';
 
-            // Ajustement si le sous-menu dépasse à droite sur petit écran
             const subRect = sub.getBoundingClientRect();
             if (subRect.right > window.innerWidth - 8) {
                 sub.style.left = 'auto';
@@ -1917,6 +2350,9 @@
             }
             if (!e.target.closest('#dropdownBorders') && !e.target.closest('#btnBordersMenu')) {
                 closeBordersMenu();
+            }
+            if (!e.target.closest('#gridContextMenu')) {
+                closeGridContextMenu();
             }
         });
 
@@ -1991,7 +2427,6 @@
                 const b = ensureCell(r, c);
                 b[side] = styleVal;
 
-                // Synchroniser la bordure partagée avec la cellule adjacente (car border-collapse: separate)
                 if (side === 'top' && r > 0) {
                     const above = ensureCell(r - 1, c);
                     above.bottom = 'none';
@@ -2012,7 +2447,6 @@
                 if (sheet.data[id]?.format) {
                     delete sheet.data[id].format.borders;
                 }
-                // Rétablir les bordures par défaut des voisins si elles avaient été masquées
                 if (r > 0) {
                     const above = sheet.data[getCellId(r - 1, c)]?.format?.borders;
                     if (above && above.bottom === 'none') delete above.bottom;
@@ -2104,11 +2538,12 @@
                         data: {},
                         colWidths: {},
                         rowHeights: {},
-                        merges: []
+                        merges: [],
+                        conditionalRules: []
                     }
                 }
             };
-            document.getElementById('docTitle').value = 'Le Tableur';
+            document.getElementById('docTitle').value = 'NmBR Studio';
             renderSheetTabs();
             applySheetDimensions();
             refreshGridDisplay();
@@ -2141,7 +2576,6 @@
                             throw new Error('Format JSON invalide');
                         }
                     } else {
-                        // Import CSV / TXT (séparateur ; ou ,)
                         const sheet = getCurrentSheet();
                         sheet.data = {};
                         sheet.merges = [];
@@ -2173,7 +2607,7 @@
 
         function saveWorkbookJSON() {
             closeTopMenus();
-            const title = (document.getElementById('docTitle').value || 'Le Tableur').trim();
+            const title = (document.getElementById('docTitle').value || 'NmBR Studio').trim();
             const blob = new Blob([JSON.stringify(workbook, null, 2)], { type: 'application/json;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -2437,7 +2871,6 @@
             try {
                 let expr = raw.slice(1).trim();
 
-                // Fonctions d'agrégation (SOMME, MOYENNE, MIN, MAX, NB)
                 expr = expr.replace(/\b(SOMME|SUM|MOYENNE|AVERAGE|MIN|MAX|NB|COUNT)\(([^()]+)\)/gi, (_, fn, argsStr) => {
                     const tokens = argsStr.split(/[;,]/);
                     let values = [];
@@ -2467,7 +2900,6 @@
                     return 0;
                 });
 
-                // Références de cellules individuelles
                 expr = expr.replace(/\b([A-Z]+[0-9]+)\b/gi, (_, ref) => {
                     const val = evaluateCell(ref.toUpperCase(), nextVisited);
                     if (typeof val === 'number') return val;
@@ -2476,7 +2908,6 @@
                     return JSON.stringify(String(val));
                 });
 
-                // Évaluation sécurisée de l'expression arithmétique
                 const result = Function(`"use strict"; return (${expr});`)();
                 if (typeof result === 'number' && !isFinite(result)) return '#DIV/0!';
                 return typeof result === 'number' ? Math.round(result * 100000) / 100000 : result;
@@ -2678,7 +3109,6 @@
             if (!sheet.merges) sheet.merges = [];
             const isDark = document.documentElement.classList.contains('dark');
 
-            // Réinitialiser les fusions avant recalcul
             for (let r = 0; r < NUM_ROWS; r++) {
                 for (let c = 0; c < NUM_COLS; c++) {
                     const td = document.getElementById(`cell-${getCellId(r, c)}`);
@@ -2689,7 +3119,6 @@
                 }
             }
 
-            // Appliquer les plages fusionnées
             sheet.merges.forEach(m => {
                 const masterTd = document.getElementById(`cell-${getCellId(m.startRow, m.startCol)}`);
                 if (masterTd) {
@@ -2767,7 +3196,7 @@
                             }
 
                             if (typeof evaluated === 'string' && evaluated.startsWith('#')) {
-                                td.style.color = isDark ? '#ff453a' : '#ff3b30';
+                                td.style.color = isDark ? '#ff453a' : '#d70015';
                                 td.style.fontWeight = '600';
                             }
                         }
@@ -2820,7 +3249,6 @@
             updateSelectionUI();
         }
 
-        // --- Menus déroulants (Base de données ou liste manuelle) ---
         function openDropdownModal() {
             const sheet = getCurrentSheet();
             const activeId = getCellId(selection.start.row, selection.start.col);
@@ -2917,7 +3345,6 @@
                 let targetSheet = getCurrentSheet();
                 let rangePart = dd.range;
 
-                // Supporte le format "NomDeFeuille!A2:A10" pour une base de données sur un autre onglet
                 if (dd.range.includes('!')) {
                     const [sheetNameRaw, refRange] = dd.range.split('!');
                     const cleanName = sheetNameRaw.replace(/^'|'$/g, '').trim().toLowerCase();
@@ -3186,7 +3613,6 @@
             const thead = document.getElementById('tableHead');
             const tbody = document.getElementById('tableBody');
 
-            // Clic sur l'en-tête d'une colonne (A, B, C...) ou sur le coin supérieur gauche
             thead.addEventListener('mousedown', (e) => {
                 if (e.target.closest('.col-resizer') || e.target.closest('.col-sort-btn')) return;
 
@@ -3221,7 +3647,6 @@
             tbody.addEventListener('mousedown', (e) => {
                 if (e.target.closest('.row-resizer')) return;
 
-                // Clic sur l'en-tête d'une rangée (1, 2, 3...) pour sélectionner toute la rangée
                 const rowTh = e.target.closest('tbody th');
                 if (rowTh) {
                     if (isEditing) {
@@ -3293,6 +3718,38 @@
                 startEditing(parseInt(td.dataset.row), parseInt(td.dataset.col));
             });
 
+            // Menu contextuel (Clic droit macOS HIG)
+            tbody.addEventListener('contextmenu', (e) => {
+                const td = e.target.closest('td.cell');
+                if (!td) return;
+                e.preventDefault();
+                closeTopMenus();
+                closeBordersMenu();
+                closeColSortMenu();
+
+                const row = parseInt(td.dataset.row, 10);
+                const col = parseInt(td.dataset.col, 10);
+                const minR = Math.min(selection.start.row, selection.end.row);
+                const maxR = Math.max(selection.start.row, selection.end.row);
+                const minC = Math.min(selection.start.col, selection.end.col);
+                const maxC = Math.max(selection.start.col, selection.end.col);
+
+                if (row < minR || row > maxR || col < minC || col > maxC) {
+                    selectCell(row, col);
+                }
+
+                const menu = document.getElementById('gridContextMenu');
+                if (!menu) return;
+                menu.classList.remove('hidden');
+                const menuW = menu.offsetWidth || 235;
+                const menuH = menu.offsetHeight || 290;
+                const left = Math.min(window.innerWidth - menuW - 10, Math.max(8, e.clientX));
+                const top = Math.min(window.innerHeight - menuH - 10, Math.max(8, e.clientY));
+                menu.style.left = `${left}px`;
+                menu.style.top = `${top}px`;
+                lucide.createIcons();
+            });
+
             const formulaInput = document.getElementById('formulaInput');
             formulaInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -3309,15 +3766,24 @@
                 const isModalOpen =
                     !document.getElementById('dropdownModal')?.classList.contains('hidden') ||
                     !document.getElementById('condFormatModal')?.classList.contains('hidden') ||
-                    !document.getElementById('confirmModal')?.classList.contains('hidden');
+                    !document.getElementById('confirmModal')?.classList.contains('hidden') ||
+                    !document.getElementById('helpModal')?.classList.contains('hidden');
 
                 if (e.key === 'Escape') {
                     closeTopMenus();
                     closeBordersMenu();
                     closeColSortMenu();
+                    closeGridContextMenu();
                     closeConfirmModal();
                     closeDropdownModal();
                     closeCondFormatModal();
+                    closeHelpModal();
+                    return;
+                }
+
+                if ((e.ctrlKey || e.metaKey) && (e.key === '/' || e.key === '?')) {
+                    e.preventDefault();
+                    openHelpModal('shortcuts');
                     return;
                 }
 
@@ -3909,7 +4375,7 @@
         }
 
         // ==========================================
-        // ONGLETS DE FEUILLES (STYLE NUMBERS)
+        // ONGLETS DE FEUILLES
         // ==========================================
         function renderSheetTabs() {
             const container = document.getElementById('sheetTabs');
