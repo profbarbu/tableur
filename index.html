@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NmBR Studio</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <!-- Icônes Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
     <!-- Police Inter en secours de SF Pro -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -18,23 +18,21 @@
             --bg-canvas: #f5f5f7;
             --bg-surface: #ffffff;
             --bg-elevated: rgba(255, 255, 255, 0.86);
-            --bg-glass: rgba(248, 248, 250, 0.78);
             --bg-header: #f2f2f7;
             --bg-header-hover: #e5e5ea;
             --bg-control: rgba(118, 118, 128, 0.12);
             --bg-control-hover: rgba(118, 118, 128, 0.18);
-            --border-hairline: rgba(60, 60, 67, 0.18);
+            --border-hairline: rgba(60, 60, 67, 0.16);
             --border-grid: #e5e5ea;
             --text-primary: #1d1d1f;
-            --text-secondary: #515154;
-            --text-tertiary: #6e6e73;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #86868b;
             --accent: #1d8348;
             --accent-hover: #186a3b;
             --accent-soft: rgba(29, 131, 72, 0.11);
             --accent-header-bg: rgba(29, 131, 72, 0.14);
             --accent-header-text: #145a32;
-            --focus-ring: rgba(29, 131, 72, 0.42);
-            --danger: #d70015;
+            --danger: #ff3b30;
             --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
             --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.22), 0 2px 8px rgba(0, 0, 0, 0.08);
         }
@@ -43,22 +41,20 @@
             --bg-canvas: #161618;
             --bg-surface: #1c1c1e;
             --bg-elevated: rgba(36, 36, 38, 0.88);
-            --bg-glass: rgba(28, 28, 30, 0.78);
             --bg-header: #242426;
             --bg-header-hover: #323236;
             --bg-control: rgba(118, 118, 128, 0.24);
             --bg-control-hover: rgba(118, 118, 128, 0.34);
-            --border-hairline: rgba(255, 255, 255, 0.15);
+            --border-hairline: rgba(255, 255, 255, 0.14);
             --border-grid: #2c2c2e;
             --text-primary: #f5f5f7;
-            --text-secondary: #aeaeb2;
-            --text-tertiary: #8e8e93;
+            --text-secondary: #98989d;
+            --text-tertiary: #636366;
             --accent: #30d158;
             --accent-hover: #28b84c;
             --accent-soft: rgba(48, 209, 88, 0.16);
             --accent-header-bg: rgba(48, 209, 88, 0.18);
             --accent-header-text: #6ee787;
-            --focus-ring: rgba(48, 209, 88, 0.45);
             --danger: #ff453a;
             --shadow-popover: 0 14px 38px rgba(0, 0, 0, 0.52), 0 1px 2px rgba(255, 255, 255, 0.06);
             --shadow-sheet: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
@@ -69,33 +65,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Matériau Liquid Glass (Apple HIG — Couche fonctionnelle translucide) */
-        .liquid-glass {
-            background-color: var(--bg-glass);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border-bottom: 1px solid var(--border-hairline);
-        }
-
-        /* Anneaux de focus accessibles (Apple HIG — Focus & Selection) */
-        button:focus-visible,
-        select:focus-visible,
-        input:focus-visible,
-        [tabindex]:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 2px;
-            box-shadow: 0 0 0 4px var(--focus-ring);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
             background-color: var(--bg-canvas);
@@ -103,6 +72,7 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             user-select: none;
+            -webkit-user-select: none;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
@@ -238,7 +208,7 @@
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
         }
 
-        /* Sélecteurs natifs compacts */
+        /* Sélecteurs natifs compacts (Police & Taille) */
         .hig-select {
             height: 28px;
             padding: 0 8px;
@@ -298,7 +268,7 @@
             border-bottom: 1px solid var(--border-grid);
         }
 
-        /* En-têtes fixes */
+        /* En-têtes fixes (Sticky) style Numbers */
         thead th {
             position: sticky;
             top: 0;
@@ -358,6 +328,7 @@
             color: var(--text-primary);
         }
 
+        /* Poignée de redimensionnement de colonne (séparateur vertical) */
         .col-resizer {
             position: absolute;
             top: 0;
@@ -404,6 +375,7 @@
             background-color: var(--bg-header-hover);
         }
 
+        /* Poignée de redimensionnement de rangée (séparateur horizontal) */
         .row-resizer {
             position: absolute;
             left: 0;
@@ -431,6 +403,7 @@
             opacity: 1;
         }
 
+        /* Guide visuel de redimensionnement sur toute la grille */
         .resize-guide-v {
             position: fixed;
             top: 0;
@@ -450,6 +423,7 @@
             pointer-events: none;
         }
 
+        /* Cases à cocher et Menus déroulants intégrés aux cellules (Apple Numbers style) */
         .cell-checkbox {
             width: 16px;
             height: 16px;
@@ -489,6 +463,7 @@
             background-color: var(--bg-header-hover);
         }
 
+        /* Cellules de données : chiffres tabulaires et lisibilité optimale */
         td.cell {
             background-color: var(--bg-surface);
             color: var(--text-primary);
@@ -518,12 +493,14 @@
             background-color: var(--accent-soft) !important;
         }
 
+        /* Surlignage subtil des en-têtes actifs */
         th.header-active {
             background-color: var(--accent-header-bg) !important;
             color: var(--accent-header-text) !important;
             font-weight: 600;
         }
 
+        /* Options d'affichage (Quadrillage, En-têtes, Figer) */
         table.hide-gridlines td.cell {
             border-right-color: transparent;
             border-bottom-color: transparent;
@@ -546,6 +523,7 @@
             z-index: 16;
         }
 
+        /* Éditeur de cellule natif */
         .cell-editor {
             position: absolute;
             top: 0;
@@ -565,6 +543,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         }
 
+        /* Poignée de recopie interactive */
         .fill-handle {
             position: absolute;
             bottom: -4px;
@@ -579,6 +558,7 @@
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
         }
 
+        /* Séparateur vertical dans le ruban */
         .toolbar-divider {
             width: 1px;
             height: 18px;
@@ -586,6 +566,7 @@
             margin: 0 4px;
         }
 
+        /* Modale feuille Apple (Confirmation destructive) */
         .sheet-backdrop {
             background-color: rgba(0, 0, 0, 0.42);
         }
@@ -594,39 +575,40 @@
             box-shadow: var(--shadow-sheet);
             border: 1px solid var(--border-hairline);
         }
-
-        .help-tab {
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 12.5px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: background-color 0.14s ease, color 0.14s ease;
+    
+        .help-body h3{font-weight:600;margin:14px 0 4px}.help-body p{margin:4px 0}.help-body code{background:var(--bg-control);border-radius:5px;padding:1px 5px;font-size:12.5px}
+        .help-body ul{padding-left:18px;list-style:disc}.help-body table{width:100%;border-collapse:collapse}.help-body td{padding:3px 0;border-bottom:1px solid var(--border-hairline)}.help-body td:last-child{text-align:right;color:var(--text-secondary);white-space:nowrap}
+        @page { size: landscape; margin: 10mm; }
+        @media print {
+            html.dark, :root { --bg-surface:#fff; --bg-canvas:#fff; --bg-header:#f2f2f7; --text-primary:#000; --text-secondary:#444; --border-grid:#bbb; --accent-soft:transparent; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body > *:not(#gridContainer) { display: none !important; }
+            body, #gridContainer { display: block !important; height: auto !important; overflow: visible !important; position: static !important; background: #fff !important; }
+            .fill-handle { display: none !important; }
         }
-        .help-tab:hover {
-            background-color: var(--bg-control-hover);
-            color: var(--text-primary);
-        }
-        .help-tab.active {
-            background-color: var(--bg-surface);
-            color: var(--accent);
-            font-weight: 600;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-        }
-
-        .kbd-chip {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px 7px;
-            border-radius: 5px;
-            font-size: 11.5px;
-            font-weight: 600;
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", monospace;
-            background-color: var(--bg-control);
-            border: 1px solid var(--border-hairline);
-            color: var(--text-primary);
-        }
-    </style>
+        .hg-tabs{display:flex;gap:2px;padding:4px;border-radius:12px;background:var(--bg-control);width:max-content;max-width:100%;overflow-x:auto}
+        .hg-tab{padding:6px 14px;border-radius:9px;font:inherit;font-weight:500;color:var(--text-secondary);white-space:nowrap;background:none;border:0;cursor:pointer}
+        .hg-tab[aria-selected="true"]{background:var(--bg-surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+        .hg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+        @media (max-width:640px){.hg-grid{grid-template-columns:1fr}.hg-banner{flex-direction:column;align-items:flex-start!important}}
+        .hg-card{border:1px solid var(--border-hairline);border-radius:14px;padding:14px 16px;background:var(--bg-surface)}
+        .hg-card h4{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:14px;margin-bottom:6px}
+        .hg-card p{margin:0;color:var(--text-secondary)}
+        .hg-banner{display:flex;gap:20px;align-items:center;padding:18px 20px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--border-hairline);margin-bottom:12px}
+        .hg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:14px}
+        .hg-kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;border-radius:7px;background:var(--bg-control);border:1px solid var(--border-hairline);font-size:12.5px;font-weight:500;white-space:nowrap}
+        .hg-fn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.4fr);border:1px solid var(--border-hairline);border-radius:14px;overflow:hidden;font-size:12.5px;margin:10px 0 12px}
+        .hg-fn>div{padding:8px 12px;border-bottom:1px solid var(--border-hairline);overflow-wrap:anywhere}
+        .hg-fn>div.hd{background:var(--bg-header);font-weight:600;color:var(--text-secondary)}
+        .hg-fn>div.f,.hg-fn>div.e{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.hg-fn>div.f{color:var(--accent);font-weight:600}
+        .hg-fn>div:nth-last-child(-n+3){border-bottom:0}
+        [role="toolbar"] > *, [role="toolbar"] .hig-btn, .toolbar-divider { flex-shrink: 0; }
+        #btnMerge { white-space: nowrap; }
+        [role="toolbar"] { flex-wrap: wrap !important; overflow-x: visible !important; row-gap: 6px; }
+        #spreadsheetTable, #spreadsheetTable * { -webkit-user-select: none; user-select: none; }
+        #spreadsheetTable .cell-editor { -webkit-user-select: text; user-select: text; }
+        #spreadsheetTable ::selection { background: transparent; }
+</style>
 </head>
 <body class="flex flex-col h-screen overflow-hidden">
 
@@ -635,27 +617,16 @@
 
     <!-- Barre d'outils unifiée Liquid Glass (Style macOS) -->
     <header class="liquid-glass px-3 sm:px-4 py-2 flex items-center justify-between gap-2 z-30">
-        <!-- Gauche : Pastille Logo, Titre puis Barre de menus -->
+        <!-- Gauche : Logo, Titre puis Barre de menus -->
         <div class="flex items-center gap-2 min-w-0">
-            <div class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 overflow-hidden shadow-sm" title="NmBR Studio">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="208.7 330.1 161.3 161.3" class="w-full h-full block" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="nmbrPillGrad" x1="289.3" y1="492.2" x2="289.3" y2="330.7" gradientUnits="userSpaceOnUse">
-                            <stop offset="0" stop-color="#2a8037"/>
-                            <stop offset="1" stop-color="#69b731"/>
-                        </linearGradient>
-                    </defs>
-                    <rect fill="url(#nmbrPillGrad)" x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7"/>
-                    <g fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="5.9">
-                        <rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/>
-                        <line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/>
-                        <line x1="273.7" y1="374.6" x2="273.7" y2="447"/>
-                    </g>
-                </svg>
-            </div>
+            <svg class="w-7 h-7 shrink-0 shadow-sm" style="border-radius:7px" viewBox="208.7 330.1 161.3 161.3" role="img" aria-label="NmBR Studio">
+                <defs><linearGradient id="nmbrGrad" x1="289.3" y1="492.2" x2="289.3" y2="330.7" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a8037"/><stop offset="1" stop-color="#69b731"/></linearGradient></defs>
+                <rect x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7" fill="url(#nmbrGrad)"/>
+                <g fill="none" stroke="#fff" stroke-width="5.9" stroke-miterlimit="10"><rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/><line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/><line x1="273.7" y1="374.6" x2="273.7" y2="447"/></g>
+            </svg>
 
             <input type="text" id="docTitle" value="NmBR Studio" aria-label="Nom du classeur"
-                size="11"
+                size="10"
                 oninput="this.size = Math.max(4, this.value.length)"
                 class="bg-transparent font-semibold text-sm sm:text-[15px] tracking-tight w-auto max-w-[160px] sm:max-w-[220px] px-1.5 py-0.5 rounded-md focus:outline-none transition shrink-0"
                 style="color: var(--text-primary);"
@@ -693,15 +664,6 @@
 
         <!-- Droite : Actions rapides & Export -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button onclick="loadDemoData()" class="hig-btn gap-1.5 px-2.5" style="background-color: var(--bg-control);" title="Charger un tableau d'exemple">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
-                <span class="hidden md:inline text-[13px]">Exemple</span>
-            </button>
-
-            <button onclick="exportToCSV()" class="hig-btn gap-1.5 px-3 text-white shadow-sm" style="background-color: var(--accent);" title="Exporter la feuille au format CSV">
-                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                <span class="text-[13px] font-medium">Exporter</span>
-            </button>
         </div>
     </header>
 
@@ -738,6 +700,7 @@
                 <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-75"></i>
             </button>
 
+            <!-- Panneau latéral du sous-menu Préférences -->
             <div id="submenuPreferences" class="mac-submenu hidden" role="menu" aria-label="Thème de couleur">
                 <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
                     Thème de couleur
@@ -761,6 +724,11 @@
 
         <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); promptClearSheet()">
             <span class="flex items-center gap-2"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Effacer la feuille…</span>
+        </button>
+        <div class="mac-menu-sep"></div>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); printSheet()">
+            <span class="flex items-center gap-2"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Imprimer / Exporter en PDF…</span>
+            <span class="mac-shortcut">⌘P</span>
         </button>
     </div>
 
@@ -792,6 +760,17 @@
 
         <div class="mac-menu-sep"></div>
 
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openFind(false)">
+            <span class="flex items-center gap-2"><i data-lucide="search" class="w-3.5 h-3.5"></i> Rechercher…</span>
+            <span class="mac-shortcut">⌘F</span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openFind(true)">
+            <span class="flex items-center gap-2"><i data-lucide="replace" class="w-3.5 h-3.5"></i> Remplacer…</span>
+            <span class="mac-shortcut">⌘H</span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
+
         <button type="button" class="mac-menu-item" onclick="closeTopMenus(); selectAllCells()">
             <span class="flex items-center gap-2"><i data-lucide="box-select" class="w-3.5 h-3.5"></i> Tout sélectionner</span>
             <span class="mac-shortcut">⌘A</span>
@@ -804,6 +783,7 @@
 
     <!-- Menu Déroulant : AFFICHAGE -->
     <div id="dropdownView" class="mac-dropdown hidden" role="menu" aria-label="Menu Affichage">
+        <!-- Sous-menu : Afficher -->
         <div class="relative" onmouseenter="openViewSubmenu('submenuViewShow')" onmouseleave="scheduleCloseViewSubmenu('submenuViewShow')">
             <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewShow', event)" aria-haspopup="true">
                 <span class="flex items-center gap-2"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Afficher</span>
@@ -838,6 +818,7 @@
             </div>
         </div>
 
+        <!-- Sous-menu : Figer -->
         <div class="relative" onmouseenter="openViewSubmenu('submenuViewFreeze')" onmouseleave="scheduleCloseViewSubmenu('submenuViewFreeze')">
             <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewFreeze', event)" aria-haspopup="true">
                 <span class="flex items-center gap-2"><i data-lucide="panel-top-close" class="w-3.5 h-3.5"></i> Figer</span>
@@ -888,6 +869,7 @@
 
         <div class="mac-menu-sep"></div>
 
+        <!-- Sous-menu : Zoom -->
         <div class="relative" onmouseenter="openViewSubmenu('submenuViewZoom')" onmouseleave="scheduleCloseViewSubmenu('submenuViewZoom')">
             <button type="button" class="mac-menu-item" onclick="toggleViewSubmenu('submenuViewZoom', event)" aria-haspopup="true">
                 <span class="flex items-center gap-2"><i data-lucide="zoom-in" class="w-3.5 h-3.5"></i> Zoom</span>
@@ -909,6 +891,23 @@
         <button type="button" class="mac-menu-item" onclick="closeTopMenus(); toggleFullScreen()">
             <span class="flex items-center gap-2"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Plein écran</span>
             <span class="mac-shortcut">⌃⌘F</span>
+        </button>
+        <div class="mac-menu-sep"></div>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); hideSelectedRows()">
+            <span class="flex items-center gap-2"><i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Masquer les lignes</span>
+            <span class="mac-shortcut"></span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); showAllRows()">
+            <span class="flex items-center gap-2"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Afficher toutes les lignes</span>
+            <span class="mac-shortcut"></span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); hideSelectedCols()">
+            <span class="flex items-center gap-2"><i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Masquer les colonnes</span>
+            <span class="mac-shortcut"></span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); showAllCols()">
+            <span class="flex items-center gap-2"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Afficher toutes les colonnes</span>
+            <span class="mac-shortcut"></span>
         </button>
     </div>
 
@@ -986,6 +985,21 @@
         </button>
 
         <div class="mac-menu-sep"></div>
+        <div style="padding:4px 12px 2px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-tertiary)">Comportement du texte</div>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setOverflow('spill')">
+            <span class="flex items-center gap-2"><i data-lucide="arrow-right-to-line" class="w-3.5 h-3.5"></i> Laisser dépasser</span>
+            <span class="mac-shortcut" data-ov-check="spill"></span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setOverflow('wrap')">
+            <span class="flex items-center gap-2"><i data-lucide="wrap-text" class="w-3.5 h-3.5"></i> Retour à la ligne</span>
+            <span class="mac-shortcut" data-ov-check="wrap"></span>
+        </button>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setOverflow('clip')">
+            <span class="flex items-center gap-2"><i data-lucide="ellipsis" class="w-3.5 h-3.5"></i> Tronquer</span>
+            <span class="mac-shortcut" data-ov-check="clip"></span>
+        </button>
+
+        <div class="mac-menu-sep"></div>
 
         <button type="button" class="mac-menu-item" onclick="closeTopMenus(); setNumberFormat('currency')">
             <span class="flex items-center gap-2"><i data-lucide="dollar-sign" class="w-3.5 h-3.5"></i> Monétaire ($ CA)</span>
@@ -1036,35 +1050,36 @@
 
         <div class="mac-menu-sep"></div>
 
-        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteSelectedRow()">
+        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteRows()">
             <span class="flex items-center gap-2"><i data-lucide="rows-3" class="w-3.5 h-3.5"></i> Supprimer la rangée active</span>
         </button>
-        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteSelectedCol()">
+        <button type="button" class="mac-menu-item danger" onclick="closeTopMenus(); deleteCols()">
             <span class="flex items-center gap-2"><i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Supprimer la colonne active</span>
         </button>
     </div>
 
+    <!-- Menu Déroulant : BORDURES -->
     <!-- Menu Déroulant : AIDE -->
     <div id="dropdownHelp" class="mac-dropdown hidden" role="menu" aria-label="Menu Aide">
-        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('overview')">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelp('discover')">
             <span class="flex items-center gap-2"><i data-lucide="book-open" class="w-3.5 h-3.5"></i> Découvrir NmBR Studio</span>
+            <span class="mac-shortcut"></span>
         </button>
-        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('formulas')">
-            <span class="flex items-center gap-2"><i data-lucide="function-square" class="w-3.5 h-3.5"></i> Guide des formules & calculs</span>
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelp('formulas')">
+            <span class="flex items-center gap-2"><i data-lucide="square-function" class="w-3.5 h-3.5"></i> Guide des formules &amp; calculs</span>
+            <span class="mac-shortcut"></span>
         </button>
-        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('advanced')">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelp('advanced')">
             <span class="flex items-center gap-2"><i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i> Outils avancés (BDD, règles…)</span>
+            <span class="mac-shortcut"></span>
         </button>
-
         <div class="mac-menu-sep"></div>
-
-        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelpModal('shortcuts')">
+        <button type="button" class="mac-menu-item" onclick="closeTopMenus(); openHelp('shortcuts')">
             <span class="flex items-center gap-2"><i data-lucide="keyboard" class="w-3.5 h-3.5"></i> Raccourcis clavier</span>
             <span class="mac-shortcut">⌘/</span>
         </button>
     </div>
 
-    <!-- Menu Déroulant : BORDURES -->
     <div id="dropdownBorders" class="mac-dropdown hidden w-64 max-h-[82vh] overflow-y-auto" role="menu" aria-label="Menu Bordures">
         <div class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
             Bordures
@@ -1232,17 +1247,7 @@
 
     <!-- Ruban de formatage compact -->
     <div class="liquid-glass px-3 sm:px-4 py-1.5 flex items-center gap-1.5 overflow-x-auto z-20" role="toolbar" aria-label="Outils de mise en forme">
-        <div class="hig-segment">
-            <button onclick="undo()" id="btnUndo" class="hig-btn" title="Annuler (⌘Z)" aria-label="Annuler">
-                <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
-            </button>
-            <button onclick="redo()" id="btnRedo" class="hig-btn" title="Rétablir (⇧⌘Z)" aria-label="Rétablir">
-                <i data-lucide="redo-2" class="w-3.5 h-3.5"></i>
-            </button>
-        </div>
-
-        <div class="toolbar-divider"></div>
-
+        <!-- Éditeur de texte : Police & Taille -->
         <div class="flex items-center gap-1">
             <select id="fontFamilySelect" onchange="setFormat('fontFamily', this.value)" class="hig-select max-w-[125px]" title="Police de caractères" aria-label="Police de caractères">
                 <option value="">Système (SF Pro)</option>
@@ -1275,6 +1280,7 @@
 
         <div class="toolbar-divider"></div>
 
+        <!-- Style typographique -->
         <div class="hig-segment">
             <button onclick="toggleFormat('bold')" id="btnBold" class="hig-btn" title="Gras (⌘B)" aria-label="Gras">
                 <i data-lucide="bold" class="w-3.5 h-3.5"></i>
@@ -1285,10 +1291,18 @@
             <button onclick="toggleFormat('underline')" id="btnUnderline" class="hig-btn" title="Souligné (⌘U)" aria-label="Souligné">
                 <i data-lucide="underline" class="w-3.5 h-3.5"></i>
             </button>
+            <button onclick="toggleFmt('strike')" id="btnStrike" class="hig-btn" title="Barré" aria-label="Barré">
+                <i data-lucide="strikethrough" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="toggleOverflowMenu(event)" id="btnOverflow" class="hig-btn gap-0.5 px-1.5" title="Comportement du texte : laisser dépasser, retour à la ligne, tronquer" aria-label="Comportement du texte" aria-haspopup="true">
+                <i data-lucide="wrap-text" class="w-3.5 h-3.5"></i>
+                <i data-lucide="chevron-down" class="w-3 h-3"></i>
+            </button>
         </div>
 
         <div class="toolbar-divider"></div>
 
+        <!-- Couleurs -->
         <div class="hig-segment">
             <label class="hig-btn cursor-pointer gap-1 px-2" title="Couleur du texte">
                 <i data-lucide="baseline" class="w-3.5 h-3.5"></i>
@@ -1300,6 +1314,7 @@
             </label>
         </div>
 
+        <!-- Bouton Bordures (avec flèche de menu) -->
         <div class="inline-flex items-center rounded-[7px] overflow-hidden shrink-0" style="background-color: var(--bg-control);">
             <button type="button" onclick="applyBorderPreset(lastBorderPreset)" class="hig-btn px-2 rounded-none" title="Appliquer la dernière bordure sélectionnée" aria-label="Appliquer la bordure">
                 <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3">
@@ -1315,6 +1330,7 @@
 
         <div class="toolbar-divider"></div>
 
+        <!-- Alignement -->
         <div class="hig-segment">
             <button onclick="setFormat('align', 'left')" id="btnAlignLeft" class="hig-btn" title="Aligner à gauche" aria-label="Aligner à gauche">
                 <i data-lucide="align-left" class="w-3.5 h-3.5"></i>
@@ -1329,6 +1345,7 @@
 
         <div class="toolbar-divider"></div>
 
+        <!-- Fusion de cellules -->
         <button onclick="toggleMergeCells()" id="btnMerge" class="hig-btn gap-1.5 px-2.5" style="background-color: var(--bg-control);" title="Fusionner ou défusionner les cellules sélectionnées" aria-label="Fusionner les cellules">
             <i data-lucide="table-cells-merge" class="w-3.5 h-3.5"></i>
             <span class="text-[12.5px]">Fusionner</span>
@@ -1336,14 +1353,22 @@
 
         <div class="toolbar-divider"></div>
 
+        <!-- Format numérique (CAD par défaut) -->
         <div class="hig-segment">
             <button onclick="setNumberFormat('currency')" class="hig-btn text-xs font-semibold" title="Format Monétaire ($ CA)">$</button>
             <button onclick="setNumberFormat('percent')" class="hig-btn text-xs font-semibold" title="Format Pourcentage (%)">%</button>
+            <button onclick="stepDecimals(-1)" id="btnDecDown" class="hig-btn text-xs font-semibold tabular-nums" title="Réduire les décimales" aria-label="Réduire les décimales">
+                −.0
+            </button>
+            <button onclick="stepDecimals(1)" id="btnDecUp" class="hig-btn text-xs font-semibold tabular-nums" title="Ajouter une décimale" aria-label="Ajouter une décimale">
+                +.0
+            </button>
             <button onclick="setNumberFormat('number')" class="hig-btn text-xs font-semibold" title="Format Nombre standard">123</button>
         </div>
 
         <div class="toolbar-divider"></div>
 
+        <!-- Formules rapides & Tri -->
         <div class="hig-segment">
             <button onclick="insertAutoSum()" class="hig-btn gap-1 px-2.5" title="Insérer une somme automatique">
                 <span class="font-serif font-bold text-sm" style="color: var(--accent);">∑</span>
@@ -1359,6 +1384,7 @@
 
         <div class="toolbar-divider"></div>
 
+        <!-- Contrôles intelligents : Case à cocher, Menu déroulant & Mise en forme conditionnelle -->
         <div class="hig-segment">
             <button onclick="toggleCheckboxCells()" id="btnCheckbox" class="hig-btn" title="Insérer ou retirer des cases à cocher" aria-label="Case à cocher">
                 <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
@@ -1370,15 +1396,21 @@
                 <i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i>
             </button>
         </div>
+
+        <div class="toolbar-divider"></div>
+
+        <!-- Exemple -->
+        <button onclick="loadDemoData()" class="hig-btn gap-1.5 px-2.5 shrink-0" style="background-color: var(--bg-control);" title="Charger un tableau d'exemple">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+                <span class="text-[13px]">Exemple</span>
+            </button>
     </div>
 
     <!-- Barre de Formule intégrée -->
     <div id="formulaBarWrapper" class="px-3 sm:px-4 py-1.5 flex items-center gap-2 border-b" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-        <div id="activeCellDisplay" aria-live="polite"
-            class="rounded-md px-2.5 py-1 text-xs font-semibold w-20 text-center tabular-nums tracking-wide"
+        <input type="text" id="activeCellDisplay" value="A1" autocomplete="off" spellcheck="false" aria-label="Zone de nom : aller à une cellule ou une plage" title="Saisir une adresse (B7 ou B2:D5) puis Entrée"
+            class="rounded-md px-2.5 py-1 text-xs font-semibold w-24 text-center tabular-nums tracking-wide focus:outline-none"
             style="background-color: var(--bg-control); color: var(--text-primary);">
-            A1
-        </div>
 
         <span class="font-serif italic font-semibold text-sm px-1 select-none" style="color: var(--text-tertiary);">fx</span>
 
@@ -1411,31 +1443,33 @@
             <i data-lucide="arrow-up-z-a" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
             <span>Trier de Z à A / 9 à 0</span>
         </button>
+        <div class="my-1 h-px" style="background-color: var(--border-hairline);"></div>
+        <button type="button" onclick="openColWidthDialog()" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-left transition hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="move-horizontal" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+            <span>Largeur de la colonne…</span>
+        </button>
+        <div class="my-1 h-px" style="background-color: var(--border-hairline);"></div>
+        <div class="px-2.5 pt-1 pb-0.5 text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">Comportement du texte</div>
+        <button type="button" onclick="applyColMenuOverflow('spill')" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-left transition hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="arrow-right-to-line" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+            <span>Laisser dépasser</span>
+        </button>
+        <button type="button" onclick="applyColMenuOverflow('wrap')" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-left transition hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="wrap-text" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+            <span>Retour à la ligne</span>
+        </button>
+        <button type="button" onclick="applyColMenuOverflow('clip')" class="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[13px] font-medium text-left transition hover:bg-black/5 dark:hover:bg-white/10">
+            <i data-lucide="ellipsis" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+            <span>Tronquer</span>
+        </button>
     </div>
 
-    <!-- Barre inférieure : Onglets des feuilles, Statistiques & Contrôle de Zoom -->
+    <!-- Barre inférieure : Onglets des feuilles & Statistiques en direct -->
     <footer class="liquid-glass border-t border-b-0 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-3 text-xs">
         <div class="flex items-center gap-1.5 overflow-x-auto" id="sheetTabs" role="tablist" aria-label="Feuilles du classeur"></div>
 
-        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-            <div class="flex items-center gap-3 sm:gap-4 font-medium tabular-nums" style="color: var(--text-secondary);" id="statusBarStats" aria-live="polite">
-                <span>Prêt</span>
-            </div>
-
-            <div class="toolbar-divider hidden sm:block"></div>
-
-            <!-- Contrôle de zoom compact style Apple Numbers -->
-            <div class="hidden sm:flex items-center gap-1" aria-label="Contrôle du niveau de zoom">
-                <button type="button" onclick="stepGridZoom(-0.15)" class="hig-btn px-1.5 min-h-[22px] min-w-[22px]" title="Zoom arrière" aria-label="Zoom arrière">
-                    <i data-lucide="minus" class="w-3 h-3"></i>
-                </button>
-                <button type="button" id="footerZoomBtn" onclick="setGridZoom(1)" class="hig-btn px-2 min-h-[22px] text-[11.5px] font-semibold tabular-nums" title="Rétablir le zoom à 100 %">
-                    100 %
-                </button>
-                <button type="button" onclick="stepGridZoom(0.15)" class="hig-btn px-1.5 min-h-[22px] min-w-[22px]" title="Zoom avant" aria-label="Zoom avant">
-                    <i data-lucide="plus" class="w-3 h-3"></i>
-                </button>
-            </div>
+        <div class="flex items-center gap-4 font-medium tabular-nums shrink-0" style="color: var(--text-secondary);" id="statusBarStats" aria-live="polite">
+            <span>Prêt</span>
         </div>
     </footer>
 
@@ -1463,57 +1497,10 @@
                     Annuler
                 </button>
                 <button onclick="confirmClearSheet()" class="flex-1 py-2 px-3 rounded-xl text-[13px] font-semibold text-white transition" style="background-color: var(--danger);">
-                    Effacer la feuille
+                    Effacer
                 </button>
             </div>
         </div>
-    </div>
-
-    <!-- Menu Contextuel (Clic droit sur la grille — macOS HIG) -->
-    <div id="gridContextMenu" class="mac-dropdown hidden" role="menu" aria-label="Menu contextuel de cellule">
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); cutSelection()">
-            <span class="flex items-center gap-2"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Couper</span>
-            <span class="mac-shortcut">⌘X</span>
-        </button>
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); copySelection()">
-            <span class="flex items-center gap-2"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier</span>
-            <span class="mac-shortcut">⌘C</span>
-        </button>
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); pasteSelection()">
-            <span class="flex items-center gap-2"><i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i> Coller</span>
-            <span class="mac-shortcut">⌘V</span>
-        </button>
-
-        <div class="mac-menu-sep"></div>
-
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); insertRowAtSelection(0)">
-            <span class="flex items-center gap-2"><i data-lucide="arrow-up-from-line" class="w-3.5 h-3.5"></i> Insérer une rangée au-dessus</span>
-        </button>
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); insertColAtSelection(0)">
-            <span class="flex items-center gap-2"><i data-lucide="arrow-left-from-line" class="w-3.5 h-3.5"></i> Insérer une colonne à gauche</span>
-        </button>
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); toggleMergeCells()">
-            <span class="flex items-center gap-2"><i data-lucide="table-cells-merge" class="w-3.5 h-3.5"></i> Fusionner / Défusionner</span>
-        </button>
-
-        <div class="mac-menu-sep"></div>
-
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); toggleCheckboxCells()">
-            <span class="flex items-center gap-2"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> Case à cocher</span>
-        </button>
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); openDropdownModal()">
-            <span class="flex items-center gap-2"><i data-lucide="list-filter" class="w-3.5 h-3.5"></i> Menu déroulant…</span>
-        </button>
-        <button type="button" class="mac-menu-item" onclick="closeGridContextMenu(); openCondFormatModal()">
-            <span class="flex items-center gap-2"><i data-lucide="wand-sparkles" class="w-3.5 h-3.5"></i> Mise en forme conditionnelle…</span>
-        </button>
-
-        <div class="mac-menu-sep"></div>
-
-        <button type="button" class="mac-menu-item danger" onclick="closeGridContextMenu(); deleteSelectedCells()">
-            <span class="flex items-center gap-2"><i data-lucide="delete" class="w-3.5 h-3.5"></i> Effacer le contenu</span>
-            <span class="mac-shortcut">⌫</span>
-        </button>
     </div>
 
     <!-- Popover de choix pour cellule avec Menu Déroulant -->
@@ -1596,6 +1583,7 @@
                 </button>
             </div>
 
+            <!-- Formulaire d'ajout de règle -->
             <div class="p-3.5 rounded-xl space-y-3 border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
                     <div>
@@ -1643,6 +1631,7 @@
                 </div>
             </div>
 
+            <!-- Liste des règles actives sur la feuille -->
             <div class="space-y-1.5">
                 <div class="text-[11.5px] font-semibold uppercase tracking-wider" style="color: var(--text-tertiary);">
                     Règles actives sur cette feuille
@@ -1653,257 +1642,6 @@
             <div class="flex justify-end pt-1">
                 <button onclick="closeCondFormatModal()" class="py-1.5 px-4 rounded-xl text-[13px] font-medium transition" style="background-color: var(--bg-control); color: var(--text-primary);">
                     Terminer
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modale : Guide d'utilisation & Aide NmBR Studio -->
-    <div id="helpModal" class="fixed inset-0 sheet-backdrop hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-        <div class="sheet-dialog w-full max-w-2xl rounded-2xl p-5 flex flex-col max-h-[86vh] space-y-4">
-            <div class="flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="208.7 330.1 161.3 161.3" class="w-full h-full block" aria-hidden="true">
-                            <rect fill="url(#nmbrPillGrad)" x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7"/>
-                            <g fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="5.9">
-                                <rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/>
-                                <line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/>
-                                <line x1="273.7" y1="374.6" x2="273.7" y2="447"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div>
-                        <h2 id="helpModalTitle" class="text-[16px] font-semibold tracking-tight">Guide d'utilisation — NmBR Studio</h2>
-                        <p class="text-[12px]" style="color: var(--text-secondary);">Tableur moderne, rapide et intelligent inspiré d'Apple Numbers</p>
-                    </div>
-                </div>
-                <button onclick="closeHelpModal()" class="hig-btn rounded-full w-7 h-7 p-0" aria-label="Fermer">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Onglets de navigation du guide -->
-            <div class="hig-segment self-start shrink-0 overflow-x-auto max-w-full" role="tablist">
-                <button type="button" id="helpTabOverview" class="help-tab active" onclick="switchHelpTab('overview')">Présentation & Bases</button>
-                <button type="button" id="helpTabFormulas" class="help-tab" onclick="switchHelpTab('formulas')">Formules & Calculs</button>
-                <button type="button" id="helpTabAdvanced" class="help-tab" onclick="switchHelpTab('advanced')">Outils avancés</button>
-                <button type="button" id="helpTabShortcuts" class="help-tab" onclick="switchHelpTab('shortcuts')">Raccourcis</button>
-            </div>
-
-            <!-- Contenu défilant des sections -->
-            <div class="overflow-y-auto pr-1 space-y-4 text-[13px] leading-relaxed" style="color: var(--text-primary);">
-
-                <!-- Onglet 1 : Présentation & Bases -->
-                <div id="helpSectionOverview" class="space-y-3.5">
-                    <!-- En-tête de présentation avec le logo complet NmBR Studio -->
-                    <div class="p-4 rounded-xl border flex flex-col sm:flex-row items-center gap-4" style="background-color: var(--accent-soft); border-color: var(--border-hairline);">
-                        <div class="shrink-0 w-44 sm:w-48">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="200 322 435 176" class="w-full h-auto block" role="img" aria-label="Logo complet NmBR Studio">
-                                <defs>
-                                    <linearGradient id="nmbrFullLogoGrad" x1="289.3" y1="492.2" x2="289.3" y2="330.7" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0" stop-color="#2a8037"/>
-                                        <stop offset="1" stop-color="#69b731"/>
-                                    </linearGradient>
-                                </defs>
-                                <g style="fill: var(--text-primary);">
-                                    <path d="M415.4,470.1c-4.7,0-8.7-1.1-12.1-3.4-3.4-2.3-6-5.8-7.9-10.6l9.8-4c1.3,2.9,2.8,5,4.5,6.3,1.7,1.3,3.8,2,6.1,2s4.2-.6,5.6-1.7c1.5-1.1,2.2-2.6,2.2-4.5s-1-3.3-2.9-4.5c-2-1.2-4.9-2.4-8.9-3.7-4.9-1.6-8.5-3.7-11-6.1s-3.7-5.5-3.7-9.1,1.7-8.1,5.2-11c3.4-2.9,7.8-4.3,13.2-4.3s7.9.9,10.9,2.8c3,1.9,5.4,4.7,7.2,8.5l-9.5,3.9c-1.1-2-2.3-3.4-3.7-4.3-1.4-.9-3.2-1.4-5.3-1.4s-3.4.5-4.7,1.4c-1.3,1-2,2.2-2,3.7s.6,2.6,1.9,3.5c1.2.9,4.2,2.1,9,3.6,5.5,1.6,9.4,3.8,12,6.6,2.5,2.8,3.8,6.1,3.8,10s-1.9,8.8-5.7,11.8c-3.8,3-8.4,4.5-13.9,4.5Z"/>
-                                    <path d="M438.5,440v-8.6h25.8v8.6h-25.8ZM457,470.1c-4.1,0-7.3-1.1-9.5-3.2-2.3-2.1-3.4-5.3-3.4-9.6v-36.1h11.4v34.5c0,1.8.4,3.1,1.1,4,.8.9,1.9,1.3,3.3,1.3s1.3,0,2-.2c.7-.2,1.5-.4,2.5-.8v8.8c-1.4.4-2.7.8-3.8.9-1.1.2-2.3.3-3.6.3Z"/>
-                                    <path d="M485.1,470.1c-4.4,0-7.8-1.2-10.2-3.7-2.5-2.5-3.7-6-3.7-10.5v-24.4h11.4v22.7c0,2.4.6,4.3,1.7,5.6,1.1,1.3,2.7,1.9,4.8,1.9s4-.8,5.4-2.5,2.2-3.7,2.2-6.1v-21.6h11.4v37.4h-10.7v-10.1l5.2,5.2h-5.5c-1,1.8-2.6,3.3-4.7,4.5-2.1,1.2-4.5,1.7-7.3,1.7Z"/>
-                                    <path d="M531.9,470.1c-5,0-9.2-1.8-12.4-5.4-3.3-3.6-4.9-8.4-4.9-14.5s1.7-10.7,5-14.4c3.4-3.7,7.6-5.6,12.9-5.6s4.6.5,6.6,1.5,3.5,2.3,4.5,3.9h.3v-18.8h11.2v52.1h-10.9v-6l1.1,1.5h-1.3c-1.1,1.8-2.7,3.2-4.8,4.3-2.2,1.1-4.6,1.6-7.2,1.6ZM534.8,460.6c2.6,0,4.8-1,6.6-3,1.8-2,2.6-4.5,2.6-7.5s-.9-5.6-2.7-7.5-4-2.9-6.6-2.9-4.8,1-6.6,2.9c-1.8,1.9-2.7,4.5-2.7,7.5s.9,5.6,2.7,7.5,4,3,6.6,3Z"/>
-                                    <path d="M569.8,425.6c-1.8,0-3.3-.6-4.5-1.8-1.2-1.2-1.9-2.7-1.9-4.5s.6-3.3,1.9-4.5,2.8-1.8,4.5-1.8,3.4.6,4.6,1.8,1.8,2.7,1.8,4.5-.6,3.3-1.8,4.5c-1.2,1.2-2.7,1.8-4.6,1.8ZM564.1,468.8v-37.4h11.4v37.4h-11.4Z"/>
-                                    <path d="M602.8,470.1c-6,0-10.9-1.9-14.8-5.6s-5.8-8.5-5.8-14.3,1.9-10.6,5.8-14.4c3.9-3.7,8.8-5.6,14.8-5.6s10.9,1.9,14.8,5.6c3.9,3.7,5.8,8.5,5.8,14.4s-1.9,10.6-5.8,14.3-8.8,5.6-14.8,5.6ZM602.8,460.6c2.7,0,4.9-1,6.7-2.9s2.7-4.5,2.7-7.5-.9-5.6-2.7-7.5-4.1-2.9-6.7-2.9-4.9,1-6.8,2.9c-1.8,1.9-2.7,4.5-2.7,7.5s.9,5.5,2.7,7.5c1.8,2,4.1,2.9,6.8,2.9Z"/>
-                                    <path d="M397.1,404.1v-52.1h16.2l14.7,23.1h.3l-.3-7.6v-15.5h16v52.1h-14.5l-16.3-23.8h-.3l.3,7.6v16.3h-16Z"/>
-                                    <path d="M453.2,404.1v-37.7h15.9v7.2l-1.3-1.8h1.6c1-2,2.6-3.6,4.8-4.9s4.7-1.9,7.5-1.9,4.9.6,7,1.7c2.1,1.1,3.5,2.7,4.4,4.8,1.6-2.3,3.6-4,5.8-5,2.2-1,4.6-1.5,7.1-1.5,4.9,0,8.5,1.3,10.9,4,2.4,2.6,3.5,6.3,3.5,11.1v24h-16.5v-20.9c0-1.6-.4-2.9-1.1-3.8-.7-.9-1.8-1.3-3.2-1.3s-2.4.5-3.2,1.4c-.8.9-1.2,2.2-1.2,3.9v20.7h-16.6v-20.9c0-1.7-.4-3-1.1-3.9-.8-.9-1.8-1.3-3.2-1.3s-2.4.5-3.2,1.5c-.8,1-1.2,2.3-1.2,3.9v20.7h-16.6Z"/>
-                                    <path d="M528.8,404.1v-52.1h25.8c4.7,0,8.5,1.3,11.4,3.8,2.9,2.5,4.4,5.7,4.4,9.6s-.7,5.5-2.2,7.5c-1.5,2-3.3,3.4-5.5,4.2h0c2.8.8,5.2,2.3,7,4.5s2.7,4.9,2.7,8.1-1.5,7.3-4.4,10.2c-3,2.8-6.9,4.3-11.9,4.3h-27.3ZM545.5,391.6h5.2c1.3,0,2.4-.4,3.4-1.1.9-.7,1.4-1.8,1.4-3.3s-.5-2.6-1.5-3.3c-1-.7-2.1-1.1-3.5-1.1h-8v-9.9h7.3c1.3,0,2.4-.4,3.2-1.1.8-.7,1.2-1.7,1.2-2.9s-.4-2.2-1.2-2.9c-.8-.7-1.8-1.1-3.1-1.1h-4.6v26.7Z"/>
-                                    <path d="M579.1,404.1v-52.1h23.4c5.7,0,10.5,1.6,14.4,4.9,3.9,3.3,5.9,7.7,5.9,13.4s-1.8,9-5.4,12.2c-3.6,3.2-8.1,4.8-13.5,4.8h-18.6v-10.7h15.4c1.5,0,2.7-.5,3.8-1.5,1-1,1.6-2.2,1.6-3.8s-.5-2.5-1.5-3.5-2.2-1.5-3.6-1.5h-5.1v37.7h-16.7ZM608.5,404.1l-14.9-22.8,17.5-.4,16.7,23.2h-19.2Z"/>
-                                </g>
-                                <rect fill="url(#nmbrFullLogoGrad)" x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" ry="23.7"/>
-                                <g fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="5.9">
-                                    <rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3" ry="4.3"/>
-                                    <line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/>
-                                    <line x1="273.7" y1="374.6" x2="273.7" y2="447"/>
-                                </g>
-                            </svg>
-                        </div>
-                        <p class="text-[13px]">
-                            <strong>NmBR Studio</strong> est une plateforme de feuille de calcul interactive conçue pour organiser vos budgets, suivis de projets, inventaires et analyses financières directement dans votre navigateur, sans installation ni dépendance externe.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
-                                <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i> Saisie & Sélection
-                            </div>
-                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                                Cliquez sur une cellule et tapez directement ou double-cliquez pour éditer. Glissez pour sélectionner une plage, ou cliquez sur un en-tête (<strong>A, B…</strong> ou <strong>1, 2…</strong>) pour sélectionner toute une colonne ou rangée.
-                            </p>
-                        </div>
-
-                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
-                                <i data-lucide="move-diagonal" class="w-4 h-4"></i> Recopie & Redimensionnement
-                            </div>
-                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                                Tirez le <strong>point vert</strong> en bas à droite d'une cellule active pour recopier une valeur ou incrémenter une série numérique. Glissez la bordure des en-têtes pour ajuster la largeur ou la hauteur (double-clic pour réinitialiser).
-                            </p>
-                        </div>
-
-                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
-                                <i data-lucide="layers" class="w-4 h-4"></i> Classeur multi-feuilles
-                            </div>
-                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                                Utilisez la barre inférieure pour ajouter des onglets (<strong>+</strong>), basculer d'une feuille à l'autre ou double-cliquer sur un onglet pour le renommer.
-                            </p>
-                        </div>
-
-                        <div class="p-3 rounded-xl border space-y-1" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <div class="font-semibold flex items-center gap-1.5" style="color: var(--accent);">
-                                <i data-lucide="download" class="w-4 h-4"></i> Sauvegarde & Export
-                            </div>
-                            <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                                Enregistrez l'intégralité de votre classeur (formules, styles et règles) au format <strong>.json</strong> via <em>Fichier → Enregistrer</em>, ou exportez vos données en <strong>CSV</strong> pour Excel et Numbers.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Onglet 2 : Formules & Calculs -->
-                <div id="helpSectionFormulas" class="hidden space-y-3">
-                    <p style="color: var(--text-secondary);">
-                        Toute formule commence par le signe <code class="px-1.5 py-0.5 rounded font-mono text-xs" style="background-color: var(--bg-control);">=</code>. Les calculs se mettent à jour automatiquement dès qu'une cellule référencée est modifiée.
-                    </p>
-
-                    <div class="rounded-xl border overflow-hidden" style="border-color: var(--border-hairline);">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr style="background-color: var(--bg-header);">
-                                    <th class="py-2 px-3 text-xs font-semibold">Fonction</th>
-                                    <th class="py-2 px-3 text-xs font-semibold">Exemple</th>
-                                    <th class="py-2 px-3 text-xs font-semibold">Description</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y text-[12.5px]" style="border-color: var(--border-grid);">
-                                <tr>
-                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=SOMME(...)</td>
-                                    <td class="py-2 px-3 font-mono">=SOMME(B2:B10)</td>
-                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Additionne toutes les valeurs numériques d'une plage.</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=MOYENNE(...)</td>
-                                    <td class="py-2 px-3 font-mono">=MOYENNE(B2:D2)</td>
-                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Calcule la moyenne arithmétique de la plage.</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=MIN(...) / =MAX(...)</td>
-                                    <td class="py-2 px-3 font-mono">=MAX(C2:C20)</td>
-                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Renvoie la plus petite ou la plus grande valeur.</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">=NB(...)</td>
-                                    <td class="py-2 px-3 font-mono">=NB(A2:A15)</td>
-                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Compte le nombre de cellules contenant un nombre.</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-2 px-3 font-mono font-semibold" style="color: var(--accent);">Opérations</td>
-                                    <td class="py-2 px-3 font-mono">=(B2*C2)*1.15</td>
-                                    <td class="py-2 px-3" style="color: var(--text-secondary);">Supporte +, -, *, /, parenthèses et références directes.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="p-3 rounded-xl border text-[12.5px]" style="background-color: var(--bg-surface); border-color: var(--border-hairline); color: var(--text-secondary);">
-                        <strong>Astuce :</strong> Sélectionnez plusieurs cellules numériques pour voir instantanément leur <strong>Moyenne</strong>, leur <strong>Nombre (Nb)</strong> et leur <strong>Somme</strong> dans la barre inférieure. Utilisez <strong>Ctrl+`</strong> pour afficher toutes les formules sur la grille.
-                    </div>
-                </div>
-
-                <!-- Onglet 3 : Outils avancés -->
-                <div id="helpSectionAdvanced" class="hidden space-y-3">
-                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
-                            <i data-lucide="check-square" class="w-4 h-4"></i> Cases à cocher interactives
-                        </div>
-                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                            Sélectionnez une ou plusieurs cellules et cliquez sur l'icône <strong>Case à cocher</strong> dans le ruban (ou <em>Insertion → Case à cocher</em>). Chaque case vaut <code>VRAI</code> ou <code>FAUX</code> et peut être combinée avec des règles conditionnelles.
-                        </p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
-                            <i data-lucide="database" class="w-4 h-4"></i> Menus déroulants liés à une base de données
-                        </div>
-                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                            Cliquez sur <strong>Menu déroulant</strong> dans le ruban pour transformer vos cellules en listes de choix. Vous pouvez saisir une liste manuelle ou pointer vers une plage de cellules faisant office de base de données (ex. <code>F2:F10</code> ou <code>Feuille 2!A2:A10</code>).
-                        </p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
-                            <i data-lucide="wand-sparkles" class="w-4 h-4"></i> Mise en forme conditionnelle
-                        </div>
-                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                            Définissez des règles visuelles automatiques (supérieur à, inférieur à, égal à, contient le texte, est coché…) pour colorer dynamiquement vos cellules selon leurs valeurs.
-                        </p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl border space-y-1.5" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                        <div class="font-semibold flex items-center gap-2" style="color: var(--accent);">
-                            <i data-lucide="panel-top-close" class="w-4 h-4"></i> Volets figés & Tri rapide
-                        </div>
-                        <p class="text-[12.5px]" style="color: var(--text-secondary);">
-                            Dans le menu <em>Affichage → Figer</em>, bloquez vos rangées d'en-tête ou vos premières colonnes lors du défilement. Survolez l'en-tête d'une colonne (A, B…) pour afficher le bouton de tri croissant ou décroissant.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Onglet 4 : Raccourcis clavier -->
-                <div id="helpSectionShortcuts" class="hidden space-y-2.5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[12.5px]">
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Annuler / Rétablir</span>
-                            <span class="flex gap-1"><kbd class="kbd-chip">⌘Z</kbd><kbd class="kbd-chip">⇧⌘Z</kbd></span>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Couper / Copier / Coller</span>
-                            <span class="flex gap-1"><kbd class="kbd-chip">⌘X</kbd><kbd class="kbd-chip">⌘C</kbd><kbd class="kbd-chip">⌘V</kbd></span>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Gras / Italique / Souligné</span>
-                            <span class="flex gap-1"><kbd class="kbd-chip">⌘B</kbd><kbd class="kbd-chip">⌘I</kbd><kbd class="kbd-chip">⌘U</kbd></span>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Tout sélectionner</span>
-                            <kbd class="kbd-chip">⌘A</kbd>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Nouveau / Ouvrir / Enregistrer</span>
-                            <span class="flex gap-1"><kbd class="kbd-chip">⌘N</kbd><kbd class="kbd-chip">⌘O</kbd><kbd class="kbd-chip">⌘S</kbd></span>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Afficher / Masquer les formules</span>
-                            <kbd class="kbd-chip">Ctrl + `</kbd>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Éditer / Valider une cellule</span>
-                            <kbd class="kbd-chip">Entrée</kbd>
-                        </div>
-                        <div class="flex items-center justify-between p-2.5 rounded-xl border" style="background-color: var(--bg-surface); border-color: var(--border-hairline);">
-                            <span>Ouvrir ce guide d'aide</span>
-                            <kbd class="kbd-chip">⌘/</kbd>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-2 border-t shrink-0" style="border-color: var(--border-hairline);">
-                <button type="button" onclick="closeHelpModal(); loadDemoData()" class="py-1.5 px-3 rounded-xl text-[12.5px] font-medium transition flex items-center gap-1.5" style="background-color: var(--bg-control); color: var(--accent);">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Essayer avec le tableau d'exemple
-                </button>
-                <button type="button" onclick="closeHelpModal()" class="py-1.5 px-4 rounded-xl text-[13px] font-semibold text-white transition" style="background-color: var(--accent);">
-                    Compris
                 </button>
             </div>
         </div>
@@ -1958,6 +1696,7 @@
             zoom: 1
         };
 
+        let _restoreDone = false;
         function applyTheme(pref) {
             const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
             const useDark = pref === 'dark' || (pref === 'auto' && prefersDark);
@@ -1971,7 +1710,7 @@
 
         function setThemePreference(pref) {
             currentThemePref = pref;
-            try { localStorage.setItem('nmbr_studio_theme', pref); } catch (_) {}
+            try { localStorage.setItem('le_tableur_theme', pref); } catch (_) {}
             applyTheme(pref);
             closeTopMenus();
             refreshGridDisplay();
@@ -1981,7 +1720,7 @@
 
         function initTheme() {
             try {
-                const saved = localStorage.getItem('nmbr_studio_theme');
+                const saved = localStorage.getItem('le_tableur_theme');
                 if (saved === 'light' || saved === 'dark' || saved === 'auto') {
                     currentThemePref = saved;
                 }
@@ -2045,18 +1784,18 @@
         }
 
         // ==========================================
-        // MENUS MACOS : FICHIER, ÉDITION, AFFICHAGE, INSERTION, FORMAT, DONNÉES, AIDE
+        // MENUS MACOS : FICHIER, ÉDITION, INSERTION, FORMAT, DONNÉES & BORDURES
         // ==========================================
         let prefCloseTimer = null;
 
         const TOP_MENUS = {
+            help: { btn: 'menuBtnHelp', dropdown: 'dropdownHelp' },
             file: { btn: 'menuBtnFile', dropdown: 'dropdownFile' },
             edit: { btn: 'menuBtnEdit', dropdown: 'dropdownEdit' },
             view: { btn: 'menuBtnView', dropdown: 'dropdownView' },
             insert: { btn: 'menuBtnInsert', dropdown: 'dropdownInsert' },
             format: { btn: 'menuBtnFormat', dropdown: 'dropdownFormat' },
-            data: { btn: 'menuBtnData', dropdown: 'dropdownData' },
-            help: { btn: 'menuBtnHelp', dropdown: 'dropdownHelp' }
+            data: { btn: 'menuBtnData', dropdown: 'dropdownData' }
         };
 
         function toggleTopMenu(menuName, event) {
@@ -2103,38 +1842,6 @@
             });
             closePrefSubmenu();
             closeAllViewSubmenus();
-        }
-
-        // ==========================================
-        // MODALE D'AIDE INTERACTIVE
-        // ==========================================
-        function openHelpModal(tabName = 'overview') {
-            switchHelpTab(tabName);
-            const modal = document.getElementById('helpModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeHelpModal() {
-            const modal = document.getElementById('helpModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function switchHelpTab(tabName) {
-            const tabs = {
-                overview: { btn: 'helpTabOverview', sec: 'helpSectionOverview' },
-                formulas: { btn: 'helpTabFormulas', sec: 'helpSectionFormulas' },
-                advanced: { btn: 'helpTabAdvanced', sec: 'helpSectionAdvanced' },
-                shortcuts: { btn: 'helpTabShortcuts', sec: 'helpSectionShortcuts' }
-            };
-
-            Object.entries(tabs).forEach(([key, ids]) => {
-                const active = key === tabName;
-                document.getElementById(ids.btn)?.classList.toggle('active', active);
-                document.getElementById(ids.sec)?.classList.toggle('hidden', !active);
-            });
         }
 
         let viewSubTimers = {};
@@ -2185,6 +1892,7 @@
             setCheck('checkViewHeaders', viewState.headers);
 
             const activeR = selection.start.row + 1;
+            const activeC = selection.start.col + 1;
             const lblRow = document.getElementById('labelFreezeRowActive');
             const lblCol = document.getElementById('labelFreezeColActive');
             if (lblRow) lblRow.textContent = `Jusqu'à la rangée ${activeR}`;
@@ -2247,14 +1955,14 @@
             let accTop = headerH;
             for (let r = 0; r < NUM_ROWS; r++) {
                 topOffsets[r] = accTop;
-                accTop += (sheet.rowHeights && sheet.rowHeights[r]) || DEFAULT_ROW_HEIGHT;
+                accTop += (sheet.hiddenRows && sheet.hiddenRows[r]) ? 0 : ((sheet.rowHeights && sheet.rowHeights[r]) || DEFAULT_ROW_HEIGHT);
             }
 
             let leftOffsets = [];
             let accLeft = rowHeaderW;
             for (let c = 0; c < NUM_COLS; c++) {
                 leftOffsets[c] = accLeft;
-                accLeft += (sheet.colWidths && sheet.colWidths[c]) || DEFAULT_COL_WIDTH;
+                accLeft += (sheet.hiddenCols && sheet.hiddenCols[c]) ? 0 : ((sheet.colWidths && sheet.colWidths[c]) || DEFAULT_COL_WIDTH);
             }
 
             for (let r = 0; r < NUM_ROWS; r++) {
@@ -2272,28 +1980,13 @@
         }
 
         function setGridZoom(zoomLevel) {
-            const clamped = Math.max(0.75, Math.min(1.5, Math.round(zoomLevel * 100) / 100));
-            viewState.zoom = clamped;
+            viewState.zoom = zoomLevel;
             const table = document.getElementById('spreadsheetTable');
             if (table) {
-                table.style.transformOrigin = 'top left';
-                table.style.transform = clamped === 1 ? '' : `scale(${clamped})`;
-                table.style.width = clamped === 1 ? '' : `${100 / clamped}%`;
-            }
-            const footerZoomBtn = document.getElementById('footerZoomBtn');
-            if (footerZoomBtn) {
-                footerZoomBtn.textContent = `${Math.round(clamped * 100)} %`;
+                table.style.zoom = String(zoomLevel);
             }
             closeTopMenus();
-            showToast(`Zoom : ${Math.round(clamped * 100)} %`);
-        }
-
-        function stepGridZoom(delta) {
-            setGridZoom(viewState.zoom + delta);
-        }
-
-        function closeGridContextMenu() {
-            document.getElementById('gridContextMenu')?.classList.add('hidden');
+            showToast(`Zoom : ${Math.round(zoomLevel * 100)} %`);
         }
 
         function toggleFullScreen() {
@@ -2316,6 +2009,7 @@
             sub.style.top = '-5px';
             sub.style.left = 'calc(100% + 4px)';
 
+            // Ajustement si le sous-menu dépasse à droite sur petit écran
             const subRect = sub.getBoundingClientRect();
             if (subRect.right > window.innerWidth - 8) {
                 sub.style.left = 'auto';
@@ -2350,9 +2044,6 @@
             }
             if (!e.target.closest('#dropdownBorders') && !e.target.closest('#btnBordersMenu')) {
                 closeBordersMenu();
-            }
-            if (!e.target.closest('#gridContextMenu')) {
-                closeGridContextMenu();
             }
         });
 
@@ -2427,6 +2118,7 @@
                 const b = ensureCell(r, c);
                 b[side] = styleVal;
 
+                // Synchroniser la bordure partagée avec la cellule adjacente (car border-collapse: separate)
                 if (side === 'top' && r > 0) {
                     const above = ensureCell(r - 1, c);
                     above.bottom = 'none';
@@ -2447,6 +2139,7 @@
                 if (sheet.data[id]?.format) {
                     delete sheet.data[id].format.borders;
                 }
+                // Rétablir les bordures par défaut des voisins si elles avaient été masquées
                 if (r > 0) {
                     const above = sheet.data[getCellId(r - 1, c)]?.format?.borders;
                     if (above && above.bottom === 'none') delete above.bottom;
@@ -2538,8 +2231,7 @@
                         data: {},
                         colWidths: {},
                         rowHeights: {},
-                        merges: [],
-                        conditionalRules: []
+                        merges: []
                     }
                 }
             };
@@ -2576,6 +2268,7 @@
                             throw new Error('Format JSON invalide');
                         }
                     } else {
+                        // Import CSV / TXT (séparateur ; ou ,)
                         const sheet = getCurrentSheet();
                         sheet.data = {};
                         sheet.merges = [];
@@ -2636,12 +2329,12 @@
                 for (let c = minC; c <= maxC; c++) {
                     const id = getCellId(r, c);
                     const data = sheet.data[id] ? JSON.parse(JSON.stringify(sheet.data[id])) : { raw: '', format: {} };
-                    cells.push({ dRow: r - minR, dCol: c - minC, data });
+                    cells.push({ dRow: r - minR, dCol: c - minC, data, val: evaluateCell(id) });
                     rowVals.push(String(evaluateCell(id)));
                 }
                 tsvRows.push(rowVals.join('\t'));
             }
-            internalClipboard = { cells };
+            internalClipboard = { cells, origin: { row: minR, col: minC }, cut: false, text: tsvRows.join("\n") };
 
             try {
                 const ta = document.createElement('textarea');
@@ -2657,6 +2350,7 @@
 
         function cutSelection() {
             copySelection(false);
+            if (internalClipboard) internalClipboard.cut = true;
             deleteSelectedCells();
             showToast('Sélection coupée');
         }
@@ -2675,7 +2369,9 @@
                 const tr = baseR + dRow;
                 const tc = baseC + dCol;
                 if (tr < NUM_ROWS && tc < NUM_COLS) {
-                    sheet.data[getCellId(tr, tc)] = JSON.parse(JSON.stringify(data));
+                    const cp = JSON.parse(JSON.stringify(data));
+                    if (!internalClipboard.cut && typeof cp.raw === "string" && cp.raw.startsWith("=")) cp.raw = shiftFormula(cp.raw, baseR - internalClipboard.origin.row, baseC - internalClipboard.origin.col);
+                    sheet.data[getCellId(tr, tc)] = cp;
                 }
             });
 
@@ -2683,6 +2379,585 @@
             updateSelectionUI();
             showToast('Collé');
         }
+
+        document.addEventListener('paste', (e) => {
+            const tag = document.activeElement && document.activeElement.tagName;
+            if (isEditing || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            const text = (e.clipboardData && e.clipboardData.getData('text/plain')) || '';
+            e.preventDefault();
+            if (internalClipboard && (text === '' || text === internalClipboard.text)) { pasteSelection(); return; }
+            if (!text) return;
+            saveHistory();
+            const sheet = getCurrentSheet();
+            const rows = text.replace(/\r/g, '').replace(/\n$/, '').split('\n');
+            rows.forEach((line, i) => line.split('\t').forEach((val, j) => {
+                const r = selection.start.row + i, c = selection.start.col + j;
+                if (r >= NUM_ROWS || c >= NUM_COLS) return;
+                const id = getCellId(r, c);
+                if (val === '') { if (sheet.data[id]) sheet.data[id].raw = ''; return; }
+                if (!sheet.data[id]) sheet.data[id] = { raw: '', format: {} };
+                sheet.data[id].raw = val;
+            }));
+            refreshGridDisplay(); updateSelectionUI(); showToast('Collé');
+        });
+
+        // ==========================================
+        // AJOUTS : clavier, recherche, menu contextuel, formats, onglets
+        // ==========================================
+        const _clamp = (v, max) => Math.max(0, Math.min(max, v));
+        function navigate(dr, dc, extend, jump) {
+            const cur = extend ? selection.end : selection.start;
+            let r = cur.row, c = cur.col;
+            const inB = (a, b) => a >= 0 && a < NUM_ROWS && b >= 0 && b < NUM_COLS;
+            const filled = (a, b) => evaluateCell(getCellId(a, b)) !== '';
+            if (jump) {
+                if (inB(r + dr, c + dc) && filled(r, c) && filled(r + dr, c + dc)) {
+                    while (inB(r + dr, c + dc) && filled(r + dr, c + dc)) { r += dr; c += dc; }
+                } else {
+                    r += dr; c += dc;
+                    while (inB(r, c) && !filled(r, c)) { r += dr; c += dc; }
+                }
+            } else {
+                r += dr; c += dc;
+                const hr = getCurrentSheet().hiddenRows || {}, hc = getCurrentSheet().hiddenCols || {};
+                while (inB(r, c) && (hr[r] || hc[c])) { r += dr; c += dc; }
+                if (!inB(r, c)) { r = cur.row; c = cur.col; }
+            }
+            r = _clamp(r, NUM_ROWS - 1); c = _clamp(c, NUM_COLS - 1);
+            if (extend) selection.end = { row: r, col: c };
+            else { selection.start = { row: r, col: c }; selection.end = { row: r, col: c }; }
+            updateSelectionUI();
+            const td = document.getElementById(`cell-${getCellId(r, c)}`);
+            if (td) td.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+        function jumpTo(r, c, extend) {
+            if (extend) selection.end = { row: r, col: c }; else { selection.start = { row: r, col: c }; selection.end = { row: r, col: c }; }
+            updateSelectionUI();
+            const td = document.getElementById(`cell-${getCellId(r, c)}`);
+            if (td) td.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+        function lastUsedCell() {
+            let R = 0, C = 0;
+            Object.entries(getCurrentSheet().data).forEach(([id, d]) => { if (d.raw !== '') { const q = parseCellId(id); if (q) { R = Math.max(R, q.row); C = Math.max(C, q.col); } } });
+            return { R, C };
+        }
+        function selBounds() {
+            return { minR: Math.min(selection.start.row, selection.end.row), maxR: Math.max(selection.start.row, selection.end.row), minC: Math.min(selection.start.col, selection.end.col), maxC: Math.max(selection.start.col, selection.end.col) };
+        }
+        function fillDirection(down) {
+            const { minR, maxR, minC, maxC } = selBounds(), sh = getCurrentSheet();
+            const single = down ? minR === maxR : minC === maxC;
+            const src = down ? (single ? minR - 1 : minR) : (single ? minC - 1 : minC);
+            if (src < 0) return;
+            saveHistory();
+            for (let r = minR; r <= maxR; r++) for (let c = minC; c <= maxC; c++) {
+                if (down ? r === src : c === src) continue;
+                const sId = down ? getCellId(src, c) : getCellId(r, src), s0 = sh.data[sId];
+                const id = getCellId(r, c);
+                if (!s0) { delete sh.data[id]; continue; }
+                const cp = JSON.parse(JSON.stringify(s0));
+                if (String(cp.raw).startsWith('=')) cp.raw = shiftFormula(cp.raw, down ? r - src : 0, down ? 0 : c - src);
+                sh.data[id] = cp;
+            }
+            refreshGridDisplay(); updateSelectionUI();
+        }
+        function deleteRows() {
+            const n = Math.abs(selection.end.row - selection.start.row) + 1, a = Math.min(selection.start.row, selection.end.row), h = historyStack.length;
+            selection.start = { row: a, col: 0 }; selection.end = { row: a, col: 0 };
+            for (let i = 0; i < n; i++) deleteSelectedRow();
+            historyStack.length = Math.min(historyStack.length, h + 1); updateHistoryButtons();
+        }
+        function deleteCols() {
+            const n = Math.abs(selection.end.col - selection.start.col) + 1, a = Math.min(selection.start.col, selection.end.col), h = historyStack.length;
+            selection.start = { row: 0, col: a }; selection.end = { row: 0, col: a };
+            for (let i = 0; i < n; i++) deleteSelectedCol();
+            historyStack.length = Math.min(historyStack.length, h + 1); updateHistoryButtons();
+        }
+        function toggleFmt(prop) {
+            saveHistory();
+            const sh = getCurrentSheet(); let on;
+            forEachSelectedCell((id) => {
+                if (!sh.data[id]) sh.data[id] = { raw: '', format: {} };
+                const f = sh.data[id].format = sh.data[id].format || {};
+                if (on === undefined) on = !f[prop];
+                f[prop] = on;
+            });
+            refreshGridDisplay(); updateSelectionUI();
+        }
+        function stepDecimals(d) {
+            saveHistory();
+            const sh = getCurrentSheet();
+            forEachSelectedCell((id) => {
+                if (!sh.data[id]) return;
+                const f = sh.data[id].format = sh.data[id].format || {};
+                if (!f.numFormat) f.numFormat = 'number';
+                f.decimals = Math.max(0, Math.min(10, (f.decimals !== undefined ? f.decimals : 2) + d));
+            });
+            refreshGridDisplay(); updateSelectionUI();
+        }
+        function pasteValuesOnly() {
+            if (!internalClipboard) { showToast('Rien à coller'); return; }
+            saveHistory();
+            const sh = getCurrentSheet(), bR = selection.start.row, bC = selection.start.col;
+            internalClipboard.cells.forEach(({ dRow, dCol, val }) => {
+                const r = bR + dRow, c = bC + dCol; if (r >= NUM_ROWS || c >= NUM_COLS) return;
+                const id = getCellId(r, c);
+                if (!sh.data[id]) sh.data[id] = { raw: '', format: {} };
+                sh.data[id].raw = typeof val === 'boolean' ? (val ? 'VRAI' : 'FAUX') : String(val ?? '');
+            });
+            refreshGridDisplay(); updateSelectionUI(); showToast('Valeurs collées');
+        }
+        function duplicateSheet(id) {
+            saveHistory();
+            const copy = JSON.parse(JSON.stringify(workbook.sheets[id])), nid = 'sheet' + Date.now();
+            let nm = copy.name + ' (copie)', k = 2;
+            while (Object.values(workbook.sheets).some(x => x.name === nm)) nm = `${copy.name} (copie ${k++})`;
+            copy.name = nm; workbook.sheets[nid] = copy; switchSheet(nid);
+        }
+        function deleteSheet(id) {
+            if (Object.keys(workbook.sheets).length < 2) { showToast('Impossible de supprimer la dernière feuille'); return; }
+            if (!confirm(`Supprimer la feuille « ${workbook.sheets[id].name} » ?`)) return;
+            saveHistory();
+            delete workbook.sheets[id];
+            if (workbook.activeSheetId === id) workbook.activeSheetId = Object.keys(workbook.sheets)[0];
+            renderSheetTabs(); applySheetDimensions(); refreshGridDisplay(); updateSelectionUI();
+        }
+
+        // --- Rechercher / Remplacer (Ctrl+F, Ctrl+H) ---
+        function findMatches(q) {
+            const sh = getCurrentSheet(), out = [], ql = q.toLowerCase();
+            if (!ql) return out;
+            for (let r = 0; r < NUM_ROWS; r++) for (let c = 0; c < NUM_COLS; c++) {
+                const d = sh.data[getCellId(r, c)];
+                if (d && String(d.raw).toLowerCase().includes(ql)) out.push({ r, c });
+            }
+            return out;
+        }
+        function findStep() {
+            const q = document.getElementById('findIn').value, m = findMatches(q), info = document.getElementById('findInfo');
+            if (!m.length) { info.textContent = q ? 'Aucun résultat' : ''; return; }
+            const cr = selection.start.row, cc = selection.start.col;
+            let i = m.findIndex(x => x.r > cr || (x.r === cr && x.c > cc)); if (i < 0) i = 0;
+            jumpTo(m[i].r, m[i].c, false);
+            info.textContent = `${i + 1} / ${m.length}`;
+        }
+        function replaceStep(all) {
+            const q = document.getElementById('findIn').value, rp = document.getElementById('replIn').value, info = document.getElementById('findInfo');
+            if (!q) return;
+            const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), reG = new RegExp(esc, 'gi'), re1 = new RegExp(esc, 'i'), sh = getCurrentSheet();
+            if (all) {
+                const m = findMatches(q); if (!m.length) { info.textContent = 'Aucun résultat'; return; }
+                saveHistory();
+                m.forEach(({ r, c }) => { const d = sh.data[getCellId(r, c)]; d.raw = String(d.raw).replace(reG, () => rp); });
+                refreshGridDisplay(); info.textContent = `${m.length} cellule(s) modifiée(s)`;
+            } else {
+                const d = sh.data[getCellId(selection.start.row, selection.start.col)];
+                if (d && re1.test(String(d.raw))) { saveHistory(); d.raw = String(d.raw).replace(re1, () => rp); refreshGridDisplay(); }
+                findStep();
+            }
+        }
+        function openFind(focusReplace) {
+            let box = document.getElementById('findBox');
+            if (!box) {
+                box = document.createElement('div'); box.id = 'findBox';
+                box.style.cssText = 'position:fixed;top:76px;right:16px;z-index:70;padding:10px;border-radius:12px;background:var(--bg-elevated);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow-popover);border:1px solid var(--border-hairline);display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text-primary);width:260px';
+                const inp = 'border:1px solid var(--border-hairline);background:var(--bg-surface);color:inherit;border-radius:8px;padding:5px 8px;outline:none;font:inherit';
+                const btn = 'background:var(--bg-control);color:inherit;border-radius:8px;padding:4px 8px;font:inherit;cursor:pointer;border:0';
+                box.innerHTML = `<input id="findIn" placeholder="Rechercher…" style="${inp}"><input id="replIn" placeholder="Remplacer par…" style="${inp}"><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="fNext" style="${btn}">Suivant</button><button id="fOne" style="${btn}">Remplacer</button><button id="fAll" style="${btn}">Tout remplacer</button><button id="fClose" style="${btn}" aria-label="Fermer">✕</button></div><span id="findInfo" style="color:var(--text-secondary);min-height:16px"></span>`;
+                document.body.appendChild(box);
+                box.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); findStep(); } if (e.key === 'Escape') { box.style.display = 'none'; } });
+                box.querySelector('#fNext').onclick = findStep;
+                box.querySelector('#fOne').onclick = () => replaceStep(false);
+                box.querySelector('#fAll').onclick = () => replaceStep(true);
+                box.querySelector('#fClose').onclick = () => { box.style.display = 'none'; };
+            }
+            box.style.display = 'flex';
+            const el = document.getElementById(focusReplace ? 'replIn' : 'findIn'); el.focus(); el.select();
+        }
+
+        // --- Menu contextuel (clic droit) ---
+        (function () {
+            const st = document.createElement('style');
+            st.textContent = '.ctx-menu{position:fixed;z-index:80;min-width:220px;padding:5px;border-radius:12px;background:var(--bg-elevated);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:var(--shadow-popover);border:1px solid var(--border-hairline);font-size:13px;color:var(--text-primary)}.ctx-menu button{display:block;width:100%;text-align:left;padding:5px 10px;border-radius:7px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}.ctx-menu button:hover{background:var(--accent-soft)}.ctx-menu hr{border:0;border-top:1px solid var(--border-hairline);margin:4px 2px}';
+            document.head.appendChild(st);
+            const close = () => document.querySelectorAll('.ctx-menu').forEach(m => m.remove());
+            document.addEventListener('click', close);
+            document.addEventListener('scroll', close, true);
+            window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+            document.addEventListener('contextmenu', (e) => {
+                const td = e.target.closest('td.cell'), tab = e.target.closest('[role="tab"]');
+                if (!td && !tab) return;
+                e.preventDefault(); close();
+                let items;
+                if (td) {
+                    const r = parseInt(td.dataset.row, 10), c = parseInt(td.dataset.col, 10), b = selBounds();
+                    if (r < b.minR || r > b.maxR || c < b.minC || c > b.maxC) selectCell(r, c);
+                    items = [['Couper', cutSelection], ['Copier', () => copySelection()], ['Coller', pasteSelection], ['Coller les valeurs seulement', pasteValuesOnly], null,
+                        ['Insérer une ligne au-dessus', () => insertRowAtSelection(0)], ['Insérer une ligne en dessous', () => insertRowAtSelection(1)],
+                        ['Insérer une colonne à gauche', () => insertColAtSelection(0)], ['Insérer une colonne à droite', () => insertColAtSelection(1)],
+                        ['Supprimer la ou les lignes', deleteRows], ['Supprimer la ou les colonnes', deleteCols], null,
+                        ['Masquer les lignes', hideSelectedRows], ['Masquer les colonnes', hideSelectedCols], ['Afficher toutes les lignes', showAllRows], ['Afficher toutes les colonnes', showAllCols], null,
+                        ['Texte : laisser dépasser', () => setOverflow('spill')], ['Texte : retour à la ligne', () => setOverflow('wrap')], ['Texte : tronquer', () => setOverflow('clip')], ['Barré', () => toggleFmt('strike')],
+                        ['Décimales +', () => stepDecimals(1)], ['Décimales −', () => stepDecimals(-1)], null,
+                        ['Rechercher et remplacer…', () => openFind(false)]];
+                } else {
+                    const id = (tab.getAttribute('onclick').match(/'([^']+)'/) || [])[1];
+                    items = [['Renommer', () => renameSheet(id)], ['Dupliquer', () => duplicateSheet(id)], null, ['Déplacer vers la gauche', () => shiftSheet(id, -1)], ['Déplacer vers la droite', () => shiftSheet(id, 1)], null, ['Supprimer', () => deleteSheet(id)]];
+                }
+                const m = document.createElement('div'); m.className = 'ctx-menu';
+                items.forEach(it => {
+                    if (!it) { m.appendChild(document.createElement('hr')); return; }
+                    const bt = document.createElement('button'); bt.textContent = it[0];
+                    bt.onclick = (ev) => { ev.stopPropagation(); close(); it[1](); };
+                    m.appendChild(bt);
+                });
+                document.body.appendChild(m);
+                const w = m.offsetWidth, h = m.offsetHeight;
+                m.style.left = Math.max(4, Math.min(e.clientX, innerWidth - w - 4)) + 'px';
+                m.style.top = Math.max(4, Math.min(e.clientY, innerHeight - h - 4)) + 'px';
+            });
+        })();
+
+        (function () {
+            const nb = document.getElementById('activeCellDisplay');
+            nb.addEventListener('focus', () => nb.select());
+            nb.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') { updateSelectionUI(); nb.blur(); return; }
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                const m = nb.value.trim().toUpperCase().match(/^\$?([A-Z]{1,2})\$?(\d+)(?::\$?([A-Z]{1,2})\$?(\d+))?$/);
+                const a = m && parseCellId(m[1] + m[2]), b = m && (m[3] ? parseCellId(m[3] + m[4]) : a);
+                const ok = a && b && [a, b].every(q => q.row >= 0 && q.row < NUM_ROWS && q.col >= 0 && q.col < NUM_COLS);
+                if (!ok) { showToast('Adresse invalide (ex. B7 ou B2:D5)'); updateSelectionUI(); return; }
+                selection.start = { row: a.row, col: a.col }; selection.end = { row: b.row, col: b.col };
+                updateSelectionUI(); nb.blur();
+                const td = document.getElementById(`cell-${getCellId(a.row, a.col)}`);
+                if (td) td.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            });
+        })();
+
+        // ==========================================
+        // MASQUER / AFFICHER, IMPRESSION, AIDE
+        // ==========================================
+        function applyHidden() {
+            const sh = getCurrentSheet(), hr = sh.hiddenRows || {}, hc = sh.hiddenCols || {};
+            for (let r = 0; r < NUM_ROWS; r++) { const tr = document.getElementById(`row-${r}`); if (tr) tr.style.display = hr[r] ? 'none' : ''; }
+            for (let c = 0; c < NUM_COLS; c++) {
+                const d = hc[c] ? 'none' : '', th = document.getElementById(`col-header-${c}`);
+                if (th) th.style.display = d;
+                for (let r = 0; r < NUM_ROWS; r++) { const td = document.getElementById(`cell-${getCellId(r, c)}`); if (td) td.style.display = d; }
+            }
+            syncTableWidth();
+        }
+        function nearestVisible(hidden, i, max) {
+            let k = i; while (k <= max && hidden[k]) k++;
+            if (k <= max) return k;
+            k = i; while (k >= 0 && hidden[k]) k--;
+            return Math.max(k, 0);
+        }
+        function hideSelectedRows() {
+            const b = selBounds(), sh = getCurrentSheet(); saveHistory();
+            sh.hiddenRows = sh.hiddenRows || {};
+            for (let r = b.minR; r <= b.maxR; r++) sh.hiddenRows[r] = true;
+            if (Object.keys(sh.hiddenRows).length >= NUM_ROWS) { sh.hiddenRows = {}; showToast('Impossible de masquer toutes les lignes'); }
+            selectCell(nearestVisible(sh.hiddenRows, b.minR, NUM_ROWS - 1), selection.start.col);
+            refreshGridDisplay(); updateSelectionUI();
+        }
+        function hideSelectedCols() {
+            const b = selBounds(), sh = getCurrentSheet(); saveHistory();
+            sh.hiddenCols = sh.hiddenCols || {};
+            for (let c = b.minC; c <= b.maxC; c++) sh.hiddenCols[c] = true;
+            if (Object.keys(sh.hiddenCols).length >= NUM_COLS) { sh.hiddenCols = {}; showToast('Impossible de masquer toutes les colonnes'); }
+            selectCell(selection.start.row, nearestVisible(sh.hiddenCols, b.minC, NUM_COLS - 1));
+            refreshGridDisplay(); updateSelectionUI();
+        }
+        function showAllRows() { saveHistory(); getCurrentSheet().hiddenRows = {}; refreshGridDisplay(); showToast('Toutes les lignes sont affichées'); }
+        function showAllCols() { saveHistory(); getCurrentSheet().hiddenCols = {}; refreshGridDisplay(); showToast('Toutes les colonnes sont affichées'); }
+
+        function printSheet() { closeTopMenus(); setTimeout(() => window.print(), 60); }
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('td.selected, td.in-range').forEach(el => el.classList.remove('selected', 'in-range'));
+            const { R, C } = lastUsedCell();
+            for (let r = R + 1; r < NUM_ROWS; r++) { const tr = document.getElementById(`row-${r}`); if (tr) tr.style.display = 'none'; }
+            for (let c = C + 1; c < NUM_COLS; c++) {
+                const th = document.getElementById(`col-header-${c}`); if (th) th.style.display = 'none';
+                for (let r = 0; r <= R; r++) { const td = document.getElementById(`cell-${getCellId(r, c)}`); if (td) td.style.display = 'none'; }
+            }
+        });
+        window.addEventListener('afterprint', () => { applyHidden(); updateSelectionUI(); });
+
+        const hgLogo = (px) => `<svg width="${px}" height="${px}" viewBox="208.7 330.1 161.3 161.3" style="border-radius:${Math.round(px / 4)}px;flex-shrink:0" aria-hidden="true"><defs><linearGradient id="hgG${px}" x1="289.3" y1="492.2" x2="289.3" y2="330.7" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a8037"/><stop offset="1" stop-color="#69b731"/></linearGradient></defs><rect x="208.7" y="330.1" width="161.3" height="161.3" rx="23.7" fill="url(#hgG${px})"/><g fill="none" stroke="#fff" stroke-width="5.9" stroke-miterlimit="10"><rect x="245.2" y="373.2" width="89.5" height="73.8" rx="4.3"/><line x1="244.2" y1="395.8" x2="334.6" y2="395.8"/><line x1="273.7" y1="374.6" x2="273.7" y2="447"/></g></svg>`;
+        const hgCard = (icon, title, text) => `<div class="hg-card"><h4><i data-lucide="${icon}" class="w-4 h-4"></i>${title}</h4><p>${text}</p></div>`;
+        const FN_ROWS = [
+            ['SOMME', '=SOMME(B2:B10)', 'Additionne les valeurs numériques d’une plage.'],
+            ['MOYENNE', '=MOYENNE(B2:D2)', 'Calcule la moyenne arithmétique.'],
+            ['MIN / MAX', '=MAX(C2:C20)', 'Plus petite ou plus grande valeur.'],
+            ['NB / NBVAL', '=NB(A2:A15)', 'Compte les nombres / les cellules non vides.'],
+            ['MEDIANE · PRODUIT', '=MEDIANE(B2:B30)', 'Médiane ; produit des valeurs.'],
+            ['ARRONDI', '=ARRONDI(B2*1.15;2)', 'Arrondit à un nombre de décimales.'],
+            ['ENT · ABS · MOD', '=MOD(B2;7)', 'Partie entière, valeur absolue, reste d’une division.'],
+            ['RACINE · PUISSANCE', '=PUISSANCE(B2;3)', 'Racine carrée, puissance (ou B2^3).'],
+            ['SI', '=SI(B2>100;"Élevé";"Normal")', 'Renvoie une valeur selon une condition.'],
+            ['SI.ERREUR', '=SI.ERREUR(B2/C2;0)', 'Remplace une erreur par une valeur.'],
+            ['ET · OU · NON', '=ET(B2>0;C2<10)', 'Combinent plusieurs conditions.'],
+            ['SOMME.SI', '=SOMME.SI(A2:A50;"Loyer";B2:B50)', 'Additionne les valeurs qui répondent à un critère.'],
+            ['NB.SI · MOYENNE.SI', '=NB.SI(A2:A50;">10")', 'Comptent ou moyennent selon un critère.'],
+            ['CONCAT · &', '=A2&" "&B2', 'Assemble du texte.'],
+            ['GAUCHE · DROITE · STXT', '=GAUCHE(A2;3)', 'Extraient une partie d’un texte.'],
+            ['MAJUSCULE · MINUSCULE', '=MAJUSCULE(A2)', 'Changent la casse (aussi SUPPRESPACE, SUBSTITUE, NBCAR).'],
+            ['INDEX · EQUIV', '=INDEX(B2:B20;EQUIV("Marie";A2:A20;0))', 'Trouve une position, puis renvoie la valeur correspondante.'],
+            ['RECHERCHEV', '=RECHERCHEV("Marie";A2:C20;3;FAUX)', 'Cherche dans la première colonne d’un tableau.'],
+            ['Opérations', '=(B2*C2)*1.15', '+ − * / ^ % & = <> < > <= >= et parenthèses.']
+        ];
+        const SHORTCUTS = [
+            ['Annuler / Rétablir', ['⌘Z', '⇧⌘Z']], ['Couper / Copier / Coller', ['⌘X', '⌘C', '⌘V']],
+            ['Gras / Italique / Souligné', ['⌘B', '⌘I', '⌘U']], ['Tout sélectionner', ['⌘A']],
+            ['Nouveau / Ouvrir / Enregistrer', ['⌘N', '⌘O', '⌘S']], ['Afficher / Masquer les formules', ['Ctrl + `']],
+            ['Modifier / Valider une cellule', ['F2', 'Entrée']], ['Cellule suivante / précédente', ['Tab', '⇧Tab']],
+            ['Rechercher / Remplacer', ['⌘F', '⌘H']], ['Recopier vers le bas / la droite', ['⌘D', '⌘R']],
+            ['Étendre la sélection', ['⇧ + flèches']], ['Aller au bord des données', ['⌘ + flèches']],
+            ['Début de ligne / A1 / dernière cellule', ['Début', '⌘Début', '⌘Fin']], ['Imprimer / PDF', ['⌘P']],
+            ['Effacer le contenu', ['Suppr']], ['Ouvrir ce guide', ['⌘/']]
+        ];
+        const HELP_TABS = [
+            ['discover', 'Présentation & Bases', () => `
+                <div class="hg-banner">${hgLogo(72)}
+                    <div style="font-size:34px;font-weight:800;line-height:.95;letter-spacing:-.03em">NmBR<br>Studio</div>
+                    <p style="margin:0"><b>NmBR Studio</b> est un tableur interactif pour organiser vos budgets, suivis de projets, inventaires et analyses, directement dans votre navigateur. Votre travail est sauvegardé automatiquement sur cet appareil.</p>
+                </div>
+                <div class="hg-grid">
+                    ${hgCard('mouse-pointer-click', 'Saisie & Sélection', 'Cliquez une cellule et tapez, ou double-cliquez (ou <b>F2</b>) pour modifier. Glissez ou utilisez <b>Maj + flèches</b> pour sélectionner une plage ; cliquez un en-tête (<b>A, B…</b> ou <b>1, 2…</b>) pour une colonne ou une ligne. La zone de nom, à gauche de la barre de formule, permet d’aller à <b>B2:D9</b>.')}
+                    ${hgCard('move-diagonal-2', 'Recopie & Redimensionnement', 'Tirez la <b>poignée</b> en bas à droite de la sélection pour recopier une valeur, incrémenter une série ou étendre une formule (références ajustées). <b>⌘D</b> et <b>⌘R</b> recopient vers le bas ou la droite. Glissez la bordure d’un en-tête pour ajuster largeur ou hauteur (double-clic pour réinitialiser).')}
+                    ${hgCard('layers', 'Classeur multi-feuilles', 'Utilisez la barre inférieure pour ajouter des onglets (<b>+</b>) et passer de l’un à l’autre. Double-clic pour renommer, glissez un onglet pour changer l’ordre ; clic droit pour renommer, dupliquer, déplacer ou supprimer. Une formule peut lire un autre onglet : <b>Feuille2!A1</b>.')}
+                    ${hgCard('download', 'Sauvegarde & Export', 'Le classeur est conservé automatiquement dans ce navigateur. <em>Fichier → Enregistrer</em> crée un fichier <b>.json</b> (formules, styles et règles) ; exportez en <b>CSV</b> pour Excel et Numbers, ou imprimez en <b>PDF</b> (<b>⌘P</b>). Vous pouvez aussi coller des données copiées depuis un autre tableur.')}
+                </div>`],
+            ['formulas', 'Formules & Calculs', () => `
+                <p>Toute formule commence par le signe <code>=</code>. Les calculs se mettent à jour automatiquement dès qu’une cellule référencée change.</p>
+                <div class="hg-fn"><div class="hd">Fonction</div><div class="hd">Exemple</div><div class="hd">Description</div>
+                ${FN_ROWS.map(r => `<div class="f">${escapeHtml(r[0])}</div><div class="e">${escapeHtml(r[1])}</div><div>${escapeHtml(r[2])}</div>`).join('')}</div>
+                <div class="hg-grid">
+                    ${hgCard('crosshair', 'Références', '<code>B2</code> cellule · <code>$B$2</code> absolue · <code>B2:D9</code> plage · <code>A:A</code> colonne · <code>Feuille2!A1</code> autre onglet. Elles suivent quand vous recopiez, collez, insérez, supprimez ou triez.')}
+                    ${hgCard('triangle-alert', 'Syntaxe & erreurs', 'Séparez les arguments par <code>;</code> ; les décimales s’écrivent avec un point dans une formule. <code>#DIV/0!</code> division par zéro · <code>#VALEUR!</code> type incorrect · <code>#REF!</code> référence invalide ou circulaire · <code>#NOM?</code> fonction inconnue · <code>#N/A</code> introuvable.')}
+                </div>`],
+            ['advanced', 'Outils avancés', () => `
+                <div class="hg-grid">
+                    ${hgCard('square-check-big', 'Cases à cocher interactives', 'Sélectionnez des cellules et cliquez l’icône <b>Case à cocher</b> du ruban (ou <em>Insertion → Case à cocher</em>). Chaque case vaut <b>VRAI</b> ou <b>FAUX</b> : utilisez-la dans <code>=SI()</code> ou une règle conditionnelle.')}
+                    ${hgCard('database', 'Menus déroulants liés à une base de données', 'Cliquez <b>Menu déroulant</b> (ruban, <em>Insertion</em> ou <em>Données</em>) pour créer une liste de choix : saisie manuelle ou plage servant de base de données (<code>F2:F10</code> ou <code>Produits!A2:A50</code>). Ajoutez une valeur à la plage, elle apparaît dans la liste.')}
+                    ${hgCard('wand-sparkles', 'Mise en forme conditionnelle', '<em>Format → Mise en forme conditionnelle</em> : supérieur à, inférieur à, égal à, contient, coché, décoché ou vide. Des couleurs prédéfinies, adaptées au mode sombre, colorent vos cellules selon leurs valeurs.')}
+                    ${hgCard('panel-top', 'Volets figés & Tri rapide', '<em>Affichage → Figer</em> bloque les premières lignes ou colonnes. Le menu de chaque en-tête de colonne trie de A à Z ou de Z à A ; <em>Données</em> supprime les doublons.')}
+                    ${hgCard('search', 'Rechercher & Remplacer', '<b>⌘F</b> ou <b>⌘H</b>, ou le menu <em>Édition</em>. La recherche porte sur le contenu et les formules ; « Tout remplacer » modifie toutes les occurrences, et l’annulation fonctionne.')}
+                    ${hgCard('mouse-pointer-2', 'Menu clic droit', 'Sur une cellule : copier, coller les valeurs seulement, insérer ou supprimer lignes et colonnes, masquer, renvoi à la ligne, barré, décimales. Sur un onglet : renommer, dupliquer, supprimer.')}
+                    ${hgCard('eye-off', 'Masquer & Imprimer', '<em>Affichage</em> ou clic droit pour masquer des lignes et colonnes. <em>Fichier → Imprimer / Exporter en PDF</em> (<b>⌘P</b>) imprime la zone utilisée en paysage.')}
+                    ${hgCard('move-horizontal', 'Largeur de colonne & comportement du texte', 'Flèche en haut à droite d’une colonne : <b>Largeur de la colonne…</b> (en pixels) et comportement du texte : <b>laisser dépasser</b> sur les cellules vides voisines, <b>retour à la ligne</b> ou <b>tronquer</b>. Aussi dans le ruban, le clic droit et le menu <em>Format</em>.')}
+                    ${hgCard('table-cells-merge', 'Fusion, bordures & formats', '<em>Format</em> : fusion de cellules, bordures avec préréglages et couleur, formats monétaire, pourcentage et nombre de décimales (aussi dans la barre d’outils).')}
+                </div>`],
+            ['shortcuts', 'Raccourcis', () => `
+                <div class="hg-grid">${SHORTCUTS.map(([l, k]) => `<div class="hg-row"><span>${l}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${k.map(x => `<span class="hg-kbd">${x}</span>`).join('')}</span></div>`).join('')}</div>
+                <p style="margin-top:10px;color:var(--text-secondary)">Sur Windows et Linux, utilisez <b>Ctrl</b> à la place de <b>⌘</b>.</p>`]
+        ];
+        function openHelp(topic) {
+            const old = document.getElementById('helpModal'); if (old) old.remove();
+            let cur = Math.max(0, HELP_TABS.findIndex(t => t[0] === topic));
+            const m = document.createElement('div');
+            m.id = 'helpModal'; m.className = 'fixed inset-0 sheet-backdrop flex items-center justify-center z-50 p-4';
+            m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Guide d’utilisation');
+            m.innerHTML = `<div style="background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-hairline);box-shadow:var(--shadow-sheet);border-radius:22px;max-width:780px;width:100%;height:min(86vh,680px);display:flex;flex-direction:column">
+                <div style="display:flex;align-items:center;gap:12px;padding:18px 22px 12px">${hgLogo(40)}
+                    <div style="flex:1;min-width:0"><h2 style="font-size:17px;font-weight:700;line-height:1.2">Guide d’utilisation — NmBR Studio</h2><div style="font-size:13px;color:var(--text-secondary)">Tableur moderne et rapide, directement dans votre navigateur</div></div>
+                    <button type="button" id="helpX" class="hig-btn" aria-label="Fermer"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+                <div style="padding:0 22px 10px"><div class="hg-tabs" role="tablist">${HELP_TABS.map((t, i) => `<button type="button" role="tab" class="hg-tab" data-i="${i}">${t[1].replace(/&/g, '&amp;')}</button>`).join('')}</div></div>
+                <div class="help-body" id="helpContent" style="flex:1;overflow-y:auto;padding:6px 22px 16px;font-size:13.5px;line-height:1.55"></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 22px 16px;border-top:1px solid var(--border-hairline)">
+                    <button type="button" id="helpDemo" class="hig-btn" style="gap:6px;padding:0 14px;height:36px;color:var(--accent);font-weight:500;background:var(--bg-control)"><i data-lucide="sparkles" class="w-4 h-4"></i> Essayer avec le tableau d’exemple</button>
+                    <button type="button" id="helpOk" style="background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 24px;font-weight:600;cursor:pointer">Compris</button></div></div>`;
+            document.body.appendChild(m);
+            const render = () => {
+                m.querySelectorAll('.hg-tab').forEach((b, i) => b.setAttribute('aria-selected', String(i === cur)));
+                const c = m.querySelector('#helpContent'); c.innerHTML = HELP_TABS[cur][2](); c.scrollTop = 0;
+                lucide.createIcons();
+            };
+            m.querySelectorAll('.hg-tab').forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+            m.addEventListener('mousedown', (e) => { if (e.target === m) m.remove(); });
+            m.querySelector('#helpX').onclick = m.querySelector('#helpOk').onclick = () => m.remove();
+            m.querySelector('#helpDemo').onclick = () => { m.remove(); loadDemoData(); };
+            render();
+        }
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const h = document.getElementById('helpModal'); if (h) h.remove(); } });
+
+        // --- Réorganiser les onglets ---
+        function moveSheet(id, targetId, after) {
+            if (id === targetId) return;
+            const ids = Object.keys(workbook.sheets).filter(k => k !== id), i = ids.indexOf(targetId);
+            if (i < 0) return;
+            ids.splice(after ? i + 1 : i, 0, id);
+            if (ids.join() === Object.keys(workbook.sheets).join()) return;
+            saveHistory();
+            const next = {}; ids.forEach(k => { next[k] = workbook.sheets[k]; });
+            workbook.sheets = next;
+            renderSheetTabs();
+            scheduleAutosave();
+        }
+        function shiftSheet(id, d) {
+            const ids = Object.keys(workbook.sheets), j = ids.indexOf(id) + d;
+            if (j < 0 || j >= ids.length) return;
+            moveSheet(id, ids[j], d > 0);
+        }
+        (function () {
+            const box = document.getElementById('sheetTabs'); let dragId = null;
+            const tabOf = (e) => e.target.closest('[data-sheet]');
+            const clear = () => box.querySelectorAll('[data-sheet]').forEach(b => { b.style.boxShadow = ''; });
+            const isAfter = (e, t) => { const r = t.getBoundingClientRect(); return e.clientX > r.left + r.width / 2; };
+            box.addEventListener('dragstart', (e) => {
+                const t = tabOf(e); if (!t) return;
+                dragId = t.dataset.sheet; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId);
+                t.style.opacity = '.4';
+            });
+            box.addEventListener('dragover', (e) => {
+                if (!dragId) return;
+                e.preventDefault(); clear();
+                const t = tabOf(e);
+                if (t && t.dataset.sheet !== dragId) t.style.boxShadow = isAfter(e, t) ? 'inset -3px 0 0 var(--accent)' : 'inset 3px 0 0 var(--accent)';
+            });
+            box.addEventListener('drop', (e) => {
+                if (!dragId) return;
+                e.preventDefault();
+                const t = tabOf(e);
+                if (t) moveSheet(dragId, t.dataset.sheet, isAfter(e, t));
+                else moveSheet(dragId, Object.keys(workbook.sheets).pop(), true);
+                dragId = null;
+            });
+            box.addEventListener('dragend', () => { dragId = null; renderSheetTabs(); });
+        })();
+
+        // ==========================================
+        // LARGEUR DE COLONNE & COMPORTEMENT DU TEXTE
+        // ==========================================
+        function syncTableWidth() {
+            const table = document.getElementById('spreadsheetTable'); if (!table) return;
+            let total = 50;
+            for (let c = 0; c < NUM_COLS; c++) {
+                const th = document.getElementById(`col-header-${c}`);
+                if (!th || th.style.display === 'none') continue;
+                total += parseFloat(th.style.width) || DEFAULT_COL_WIDTH;
+            }
+            const corner = document.getElementById('corner-header'); if (corner) corner.style.width = '50px';
+            table.style.width = `${total}px`;
+        }
+        const getOverflow = (f) => (f && (f.overflow || (f.wrap ? 'wrap' : 'clip'))) || 'clip';
+        function applyOverflow() {
+            const sh = getCurrentSheet(), hc = sh.hiddenCols || {};
+            const wOf = (c) => hc[c] ? 0 : ((sh.colWidths && sh.colWidths[c]) || DEFAULT_COL_WIDTH);
+            Object.entries(sh.data).forEach(([id, d]) => {
+                const f = d.format || {}, mode = getOverflow(f);
+                if (mode === 'clip') return;
+                const td = document.getElementById(`cell-${id}`); if (!td) return;
+                if (mode === 'wrap') { td.style.whiteSpace = 'normal'; td.style.overflowWrap = 'anywhere'; td.style.lineHeight = '1.25'; return; }
+                const v = evaluateCell(id), q = parseCellId(id);
+                if (!q || typeof v !== 'string' || v === '' || f.align === 'right' || f.align === 'center') return;
+                let extra = 0, c = q.col + 1;
+                while (c < NUM_COLS && evaluateCell(getCellId(q.row, c)) === '') { extra += wOf(c); c++; }
+                if (!extra) return;
+                td.style.overflow = 'visible'; td.style.textOverflow = 'clip';
+                td.style.clipPath = `inset(-4px -${extra}px -4px -4px)`; td.style.zIndex = '1';
+            });
+        }
+        function setOverflow(mode) {
+            saveHistory();
+            const sh = getCurrentSheet();
+            forEachSelectedCell((id) => {
+                if (!sh.data[id]) sh.data[id] = { raw: '', format: {} };
+                const f = sh.data[id].format = sh.data[id].format || {};
+                f.overflow = mode; f.wrap = mode === 'wrap';
+            });
+            refreshGridDisplay(); updateSelectionUI();
+        }
+        function toggleWrap() {
+            const d = getCurrentSheet().data[getCellId(selection.start.row, selection.start.col)];
+            setOverflow(getOverflow(d && d.format) === 'wrap' ? 'clip' : 'wrap');
+        }
+        function colTargets(c) {
+            const b = selBounds(), out = [];
+            if (b.minC !== b.maxC && c >= b.minC && c <= b.maxC) { for (let i = b.minC; i <= b.maxC; i++) out.push(i); } else out.push(c);
+            return out;
+        }
+        function applyColMenuOverflow(mode) {
+            if (activeSortMenuCol === null) return;
+            const cols = colTargets(activeSortMenuCol); closeColSortMenu();
+            saveHistory();
+            const sh = getCurrentSheet();
+            cols.forEach(c => { for (let r = 0; r < NUM_ROWS; r++) {
+                const id = getCellId(r, c);
+                if (!sh.data[id]) sh.data[id] = { raw: '', format: {} };
+                const f = sh.data[id].format = sh.data[id].format || {};
+                f.overflow = mode; f.wrap = mode === 'wrap';
+            } });
+            refreshGridDisplay(); showToast('Comportement du texte modifié');
+        }
+        function openColWidthDialog() {
+            if (activeSortMenuCol === null) return;
+            const cols = colTargets(activeSortMenuCol); closeColSortMenu();
+            const sh = getCurrentSheet(), cur = (sh.colWidths && sh.colWidths[cols[0]]) || DEFAULT_COL_WIDTH;
+            const old = document.getElementById('colWidthDlg'); if (old) old.remove();
+            const label = cols.length > 1 ? `Colonnes ${colIndexToLetter(cols[0])} à ${colIndexToLetter(cols[cols.length - 1])}` : `Colonne ${colIndexToLetter(cols[0])}`;
+            const m = document.createElement('div');
+            m.id = 'colWidthDlg'; m.className = 'fixed inset-0 sheet-backdrop flex items-center justify-center z-50 p-4';
+            m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Largeur de la colonne');
+            const bt = 'border:0;border-radius:9px;padding:7px 14px;font:inherit;font-weight:500;cursor:pointer;background:var(--bg-control);color:var(--text-primary)';
+            m.innerHTML = `<div style="background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-hairline);box-shadow:var(--shadow-sheet);border-radius:18px;width:320px;max-width:100%;padding:20px">
+                <h2 style="font-size:16px;font-weight:700">Largeur de la colonne</h2>
+                <div style="font-size:12.5px;color:var(--text-secondary);margin:2px 0 14px">${label}</div>
+                <label style="font-size:13px;font-weight:500;display:block;margin-bottom:6px" for="cwIn">Largeur (en pixels)</label>
+                <input id="cwIn" type="number" min="20" max="1000" step="1" value="${cur}" style="width:100%;border:1px solid var(--border-hairline);background:var(--bg-canvas);color:inherit;border-radius:10px;padding:8px 10px;font:inherit;outline:none">
+                <div id="cwHint" style="font-size:12px;color:var(--text-secondary);min-height:18px;margin-top:6px">Entre 20 et 1000 · par défaut ${DEFAULT_COL_WIDTH} px</div>
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+                    <button type="button" id="cwReset" style="${bt}">Par défaut</button><button type="button" id="cwCancel" style="${bt}">Annuler</button>
+                    <button type="button" id="cwOk" style="${bt};background:var(--accent);color:#fff">OK</button></div></div>`;
+            document.body.appendChild(m);
+            const input = m.querySelector('#cwIn'), hint = m.querySelector('#cwHint');
+            const apply = (v) => {
+                saveHistory();
+                if (!sh.colWidths) sh.colWidths = {};
+                cols.forEach(c => { if (v === null) delete sh.colWidths[c]; else sh.colWidths[c] = v; });
+                applySheetDimensions(); refreshGridDisplay(); m.remove();
+            };
+            const ok = () => {
+                const v = Math.round(Number(input.value));
+                if (!input.value.trim() || isNaN(v) || v < 20 || v > 1000) { hint.textContent = 'Entrez une valeur entière entre 20 et 1000.'; hint.style.color = 'var(--danger, #d92d20)'; input.focus(); return; }
+                apply(v);
+            };
+            m.querySelector('#cwOk').onclick = ok;
+            m.querySelector('#cwReset').onclick = () => apply(null);
+            m.querySelector('#cwCancel').onclick = () => m.remove();
+            m.addEventListener('mousedown', (e) => { if (e.target === m) m.remove(); });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ok(); } if (e.key === 'Escape') m.remove(); });
+            input.focus(); input.select();
+        }
+
+        function toggleOverflowMenu(e) {
+            e.stopPropagation();
+            const open = document.getElementById('overflowMenu');
+            document.querySelectorAll('.ctx-menu').forEach(m => m.remove());
+            if (open) return;
+            const d = getCurrentSheet().data[getCellId(selection.start.row, selection.start.col)], cur = getOverflow(d && d.format);
+            const m = document.createElement('div'); m.className = 'ctx-menu'; m.id = 'overflowMenu';
+            [['spill', 'arrow-right-to-line', 'Laisser dépasser'], ['wrap', 'wrap-text', 'Retour à la ligne'], ['clip', 'ellipsis', 'Tronquer']].forEach(([mode, icon, label]) => {
+                const b = document.createElement('button');
+                b.style.cssText = 'display:flex;align-items:center;gap:10px';
+                b.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4" style="color:var(--accent)"></i><span style="flex:1">${label}</span><span style="color:var(--accent)">${mode === cur ? '✓' : ''}</span>`;
+                b.onclick = (ev) => { ev.stopPropagation(); m.remove(); setOverflow(mode); };
+                m.appendChild(b);
+            });
+            document.body.appendChild(m); lucide.createIcons();
+            const r = e.currentTarget.getBoundingClientRect();
+            m.style.left = Math.max(4, Math.min(r.left, innerWidth - m.offsetWidth - 4)) + 'px';
+            m.style.top = (r.bottom + 4) + 'px';
+        }
+
+        document.getElementById('spreadsheetTable').addEventListener('mousedown', (e) => {
+            if (!e.shiftKey || e.target.closest('input, textarea')) return;
+            e.preventDefault();
+            const sel = window.getSelection(); if (sel) sel.removeAllRanges();
+        }, true);
 
         function selectAllCells() {
             selection.start = { row: 0, col: 0 };
@@ -2706,6 +2981,7 @@
                 delete sheet.data[getCellId(insertAt, c)];
             }
 
+            adjustRefs('row', insertAt, 1);
             refreshGridDisplay();
             updateSelectionUI();
             showToast('Rangée insérée');
@@ -2727,6 +3003,7 @@
                 delete sheet.data[getCellId(r, insertAt)];
             }
 
+            adjustRefs('col', insertAt, 1);
             refreshGridDisplay();
             updateSelectionUI();
             showToast('Colonne insérée');
@@ -2804,6 +3081,7 @@
                 }
             }
             for (let c = 0; c < NUM_COLS; c++) delete sheet.data[getCellId(NUM_ROWS - 1, c)];
+            adjustRefs('row', delRow, -1);
             refreshGridDisplay();
             updateSelectionUI();
             showToast('Rangée supprimée');
@@ -2821,6 +3099,7 @@
                 }
             }
             for (let r = 0; r < NUM_ROWS; r++) delete sheet.data[getCellId(r, NUM_COLS - 1)];
+            adjustRefs('col', delCol, -1);
             refreshGridDisplay();
             updateSelectionUI();
             showToast('Colonne supprimée');
@@ -2850,10 +3129,195 @@
             return ids;
         }
 
-        function evaluateCell(cellId, visited = new Set()) {
-            if (visited.has(cellId)) return '#REF!';
-            const sheet = getCurrentSheet();
-            const cellData = sheet.data[cellId];
+        // --- Moteur de calcul : analyseur syntaxique, aucun eval ---
+        const ERRS = /^#(DIV\/0!|REF!|NOM\?|VALEUR!|ERREUR!|N\/A)$/;
+        const TOK = /\s*(?:("(?:[^"]|"")*")|((?:(?:'[^']+'|[A-Za-z_][\w.]*)!)?\$?[A-Za-z]{1,2}\$?\d+(?::\$?[A-Za-z]{1,2}\$?\d+)?(?![\w(.]))|((?:(?:'[^']+'|[A-Za-z_][\w.]*)!)?\$?[A-Za-z]{1,2}:\$?[A-Za-z]{1,2}(?![\w(]))|(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\.\d+)|([A-Za-zÀ-ÿ_][\w.À-ÿ]*)|(<>|<=|>=|[-+*\/^&=<>%();,]))/y;
+        const _astCache = new Map();
+        const fail = m => { throw new Error(m); };
+
+        function tokenize(s) {
+            const out = []; TOK.lastIndex = 0;
+            while (TOK.lastIndex < s.length) {
+                if (/^\s*$/.test(s.slice(TOK.lastIndex))) break;
+                const m = TOK.exec(s);
+                if (!m) fail('#ERREUR!');
+                out.push(m[1] !== undefined ? ['s', m[1].slice(1, -1).replace(/""/g, '"')] : m[2] ? ['r', m[2]] : m[3] ? ['r', m[3]] : m[4] ? ['n', parseFloat(m[4])] : m[5] ? ['i', m[5]] : ['o', m[6]]);
+            }
+            return out;
+        }
+
+        function parseFormula(src) {
+            if (_astCache.has(src)) return _astCache.get(src);
+            const T = tokenize(src); let p = 0;
+            const isOp = (...o) => T[p] && T[p][0] === 'o' && o.includes(T[p][1]);
+            const bin = (next, ops) => () => { let l = next(); while (isOp(...ops)) { const op = T[p++][1]; l = ['b', op, l, next()]; } return l; };
+            const prim = () => {
+                const t = T[p++]; if (!t) fail('#ERREUR!');
+                if (t[0] === 'n' || t[0] === 's') return ['v', t[1]];
+                if (t[0] === 'r') return ['r', t[1]];
+                if (t[0] === 'i') {
+                    if (isOp('(')) {
+                        p++; const a = [];
+                        if (!isOp(')')) { do { a.push(expr()); } while (isOp(';', ',') && ++p); }
+                        if (!isOp(')')) fail('#ERREUR!');
+                        p++; return ['f', t[1].toUpperCase(), a];
+                    }
+                    const u = t[1].toUpperCase();
+                    if (u === 'VRAI' || u === 'TRUE') return ['v', true];
+                    if (u === 'FAUX' || u === 'FALSE') return ['v', false];
+                    fail('#NOM?');
+                }
+                if (t[1] === '(') { const e = expr(); if (!isOp(')')) fail('#ERREUR!'); p++; return e; }
+                fail('#ERREUR!');
+            };
+            const post = () => { let e = prim(); while (isOp('%')) { p++; e = ['b', '/', e, ['v', 100]]; } return e; };
+            const unary = () => { if (isOp('-', '+')) { const o = T[p++][1]; const e = unary(); return o === '-' ? ['u', e] : e; } return post(); };
+            const pow = bin(unary, ['^']), mul = bin(pow, ['*', '/']), add = bin(mul, ['+', '-']), cat = bin(add, ['&']);
+            const expr = bin(cat, ['=', '<>', '<', '>', '<=', '>=']);
+            const ast = expr(); if (p < T.length) fail('#ERREUR!');
+            _astCache.set(src, ast); return ast;
+        }
+
+        const toNum = v => {
+            if (v && v.rng) fail('#VALEUR!');
+            if (typeof v === 'number') return v;
+            if (v === '' || v == null) return 0;
+            if (typeof v === 'boolean') return v ? 1 : 0;
+            const n = Number(String(v).replace(/\s/g, '').replace(',', '.'));
+            return isNaN(n) ? fail('#VALEUR!') : n;
+        };
+        const toStr = v => v && v.rng ? fail('#VALEUR!') : typeof v === 'boolean' ? (v ? 'VRAI' : 'FAUX') : String(v ?? '');
+        const toBool = v => typeof v === 'boolean' ? v : /^(vrai|true)$/i.test(v) ? true : /^(faux|false)$/i.test(v) ? false : toNum(v) !== 0;
+        const cellsOf = v => v && v.rng ? v.rows.flat() : [v];
+        const numsOf = a => a.flatMap(v => v && v.rng ? v.rows.flat().filter(x => typeof x === 'number') : [toNum(v)]);
+        const eqv = (x, y) => typeof x === 'string' && typeof y === 'string' ? x.toLowerCase() === y.toLowerCase() : x === y;
+        const critFn = c => {
+            if (typeof c !== 'string') return v => eqv(v, c);
+            const m = c.match(/^(<>|<=|>=|=|<|>)?(.*)$/), op = m[1] || '=', t = m[2], tn = Number(t.replace(',', '.')), isN = t.trim() !== '' && !isNaN(tn);
+            return v => {
+                const x = isN ? (typeof v === 'number' ? v : NaN) : String(v).toLowerCase(), y = isN ? tn : t.toLowerCase();
+                if (isN && isNaN(x)) return op === '<>';
+                return op === '=' ? x === y : op === '<>' ? x !== y : op === '<' ? x < y : op === '>' ? x > y : op === '<=' ? x <= y : x >= y;
+            };
+        };
+        const sumIf = (r, c, sr, avg) => {
+            const L = cellsOf(r), S = sr ? cellsOf(sr) : L, f = critFn(c); let t = 0, n = 0;
+            L.forEach((v, i) => { if (f(v) && typeof S[i] === 'number') { t += S[i]; n++; } });
+            return avg ? (n ? t / n : fail('#DIV/0!')) : t;
+        };
+        const FN = {
+            'SOMME': (...a) => numsOf(a).reduce((s, x) => s + x, 0),
+            'MOYENNE': (...a) => { const n = numsOf(a); return n.length ? n.reduce((s, x) => s + x, 0) / n.length : fail('#DIV/0!'); },
+            'MIN': (...a) => { const n = numsOf(a); return n.length ? Math.min(...n) : 0; },
+            'MAX': (...a) => { const n = numsOf(a); return n.length ? Math.max(...n) : 0; },
+            'NB': (...a) => numsOf(a).length,
+            'NBVAL': (...a) => a.flatMap(cellsOf).filter(v => v !== '').length,
+            'MEDIANE': (...a) => { const n = numsOf(a).sort((x, y) => x - y), k = n.length; return k ? (k % 2 ? n[(k - 1) / 2] : (n[k / 2 - 1] + n[k / 2]) / 2) : fail('#VALEUR!'); },
+            'PRODUIT': (...a) => numsOf(a).reduce((s, x) => s * x, 1),
+            'ARRONDI': (x, n = 0) => { const f = 10 ** toNum(n); return Math.round(toNum(x) * f) / f; },
+            'ENT': x => Math.floor(toNum(x)),
+            'ABS': x => Math.abs(toNum(x)),
+            'MOD': (x, y) => { const b = toNum(y); return b === 0 ? fail('#DIV/0!') : ((toNum(x) % b) + b) % b; },
+            'RACINE': x => toNum(x) < 0 ? fail('#VALEUR!') : Math.sqrt(toNum(x)),
+            'PUISSANCE': (x, y) => Math.pow(toNum(x), toNum(y)),
+            'ET': (...a) => a.flatMap(cellsOf).every(toBool),
+            'OU': (...a) => a.flatMap(cellsOf).some(toBool),
+            'NON': x => !toBool(x),
+            'SOMME.SI': (r, c, s) => sumIf(r, c, s, false),
+            'NB.SI': (r, c) => { const f = critFn(c); return cellsOf(r).filter(f).length; },
+            'MOYENNE.SI': (r, c, s) => sumIf(r, c, s, true),
+            'CONCAT': (...a) => a.flatMap(cellsOf).map(toStr).join(''),
+            'GAUCHE': (s, n = 1) => toStr(s).slice(0, toNum(n)),
+            'DROITE': (s, n = 1) => { const t = toStr(s), k = toNum(n); return k ? t.slice(-k) : ''; },
+            'STXT': (s, i, n) => toStr(s).substr(toNum(i) - 1, toNum(n)),
+            'NBCAR': s => toStr(s).length,
+            'MAJUSCULE': s => toStr(s).toUpperCase(),
+            'MINUSCULE': s => toStr(s).toLowerCase(),
+            'SUPPRESPACE': s => toStr(s).replace(/\s+/g, ' ').trim(),
+            'SUBSTITUE': (s, a, b) => toStr(s).split(toStr(a)).join(toStr(b)),
+            'INDEX': (r, i, j) => {
+                if (!r.rng) return r;
+                let ri = toNum(i), ci = j === undefined ? 1 : toNum(j);
+                if (j === undefined && r.rows.length === 1) { ci = ri; ri = 1; }
+                const v = r.rows[ri - 1] && r.rows[ri - 1][ci - 1];
+                return v === undefined ? fail('#REF!') : v;
+            },
+            'EQUIV': (v, r, t = 1) => {
+                const L = cellsOf(r); let k = -1;
+                if (toNum(t) === 0) k = L.findIndex(x => eqv(x, v));
+                else L.forEach((x, i) => { if (typeof x === typeof v && x <= v) k = i; });
+                return k < 0 ? fail('#N/A') : k + 1;
+            },
+            'RECHERCHEV': (v, t, idx, approx = true) => {
+                let row;
+                if (toBool(approx)) t.rows.forEach(r => { if (typeof r[0] === typeof v && r[0] <= v) row = r; });
+                else row = t.rows.find(r => eqv(r[0], v));
+                if (!row) fail('#N/A');
+                const x = row[toNum(idx) - 1]; return x === undefined ? fail('#REF!') : x;
+            }
+        };
+        Object.entries({ SUM: 'SOMME', AVERAGE: 'MOYENNE', COUNT: 'NB', COUNTA: 'NBVAL', MEDIAN: 'MEDIANE', PRODUCT: 'PRODUIT', ROUND: 'ARRONDI', INT: 'ENT', SQRT: 'RACINE', POWER: 'PUISSANCE', AND: 'ET', OR: 'OU', NOT: 'NON', SUMIF: 'SOMME.SI', COUNTIF: 'NB.SI', AVERAGEIF: 'MOYENNE.SI', CONCATENER: 'CONCAT', LEFT: 'GAUCHE', RIGHT: 'DROITE', MID: 'STXT', LEN: 'NBCAR', UPPER: 'MAJUSCULE', LOWER: 'MINUSCULE', TRIM: 'SUPPRESPACE', SUBSTITUTE: 'SUBSTITUE', MATCH: 'EQUIV', VLOOKUP: 'RECHERCHEV' }).forEach(([k, v]) => { FN[k] = FN[v]; });
+
+        function resolveRef(ref, ctx) {
+            let sh = ctx.sheet, body = ref; const i = ref.lastIndexOf('!');
+            if (i >= 0) {
+                const nm = ref.slice(0, i).replace(/^'|'$/g, '').trim().toLowerCase();
+                sh = Object.values(workbook.sheets).find(x => x.name.trim().toLowerCase() === nm) || fail('#REF!');
+                body = ref.slice(i + 1);
+            }
+            const parts = body.replace(/\$/g, '').toUpperCase().split(':'), A = parts[0], B = parts[1] || parts[0];
+            const pa = /\d/.test(A) ? parseCellId(A) : { row: 0, col: letterToColIndex(A) };
+            const pb = /\d/.test(B) ? parseCellId(B) : { row: NUM_ROWS - 1, col: letterToColIndex(B) };
+            if (!pa || !pb) fail('#REF!');
+            return { sh, pa, pb, single: parts.length === 1 };
+        }
+
+        function evalAst(n, ctx) {
+            switch (n[0]) {
+                case 'v': return n[1];
+                case 'r': {
+                    const { sh, pa, pb, single } = resolveRef(n[1], ctx);
+                    const get = (r, c) => { const v = evaluateCell(getCellId(r, c), ctx.visited, sh); if (typeof v === 'string' && ERRS.test(v)) fail(v); return v; };
+                    if (single) return get(pa.row, pa.col);
+                    const rows = [];
+                    for (let r = Math.min(pa.row, pb.row); r <= Math.max(pa.row, pb.row); r++) {
+                        const row = [];
+                        for (let c = Math.min(pa.col, pb.col); c <= Math.max(pa.col, pb.col); c++) row.push(get(r, c));
+                        rows.push(row);
+                    }
+                    return { rng: true, rows };
+                }
+                case 'u': return -toNum(evalAst(n[1], ctx));
+                case 'b': {
+                    const op = n[1], a = evalAst(n[2], ctx), b = evalAst(n[3], ctx);
+                    if (op === '&') return toStr(a) + toStr(b);
+                    if (['=', '<>', '<', '>', '<=', '>='].includes(op)) {
+                        if (a && a.rng || b && b.rng) fail('#VALEUR!');
+                        const num = typeof a === 'number' && typeof b === 'number';
+                        const x = num ? a : toStr(a).toLowerCase(), y = num ? b : toStr(b).toLowerCase();
+                        return op === '=' ? x === y : op === '<>' ? x !== y : op === '<' ? x < y : op === '>' ? x > y : op === '<=' ? x <= y : x >= y;
+                    }
+                    const x = toNum(a), y = toNum(b);
+                    if (op === '+') return x + y;
+                    if (op === '-') return x - y;
+                    if (op === '*') return x * y;
+                    if (op === '/') return y === 0 ? fail('#DIV/0!') : x / y;
+                    return Math.pow(x, y);
+                }
+                case 'f': {
+                    const name = n[1], args = n[2], E = x => evalAst(x, ctx);
+                    if (name === 'SI' || name === 'IF') return toBool(E(args[0])) ? (args[1] ? E(args[1]) : true) : (args[2] ? E(args[2]) : false);
+                    if (name === 'SI.ERREUR' || name === 'IFERROR') { try { return E(args[0]); } catch (_) { return E(args[1]); } }
+                    const f = FN[name] || fail('#NOM?');
+                    return f(...args.map(E));
+                }
+            }
+        }
+
+        function evaluateCell(cellId, visited = new Set(), sh = getCurrentSheet()) {
+            const key = Object.keys(workbook.sheets).find(k => workbook.sheets[k] === sh) + '!' + cellId;
+            if (visited.has(key)) return '#REF!';
+            const cellData = sh.data[cellId];
             if (!cellData || cellData.raw === undefined || cellData.raw === null || cellData.raw === '') return '';
 
             const raw = String(cellData.raw).trim();
@@ -2864,62 +3328,73 @@
                 const num = Number(raw.replace(/\s/g, '').replace(',', '.'));
                 return (!isNaN(num) && raw !== '') ? num : raw;
             }
-
-            const nextVisited = new Set(visited);
-            nextVisited.add(cellId);
-
+            if (raw.includes('#REF!')) return '#REF!';
+            const nv = new Set(visited); nv.add(key);
             try {
-                let expr = raw.slice(1).trim();
-
-                expr = expr.replace(/\b(SOMME|SUM|MOYENNE|AVERAGE|MIN|MAX|NB|COUNT)\(([^()]+)\)/gi, (_, fn, argsStr) => {
-                    const tokens = argsStr.split(/[;,]/);
-                    let values = [];
-                    tokens.forEach(tok => {
-                        const t = tok.trim().toUpperCase();
-                        if (t.includes(':')) {
-                            expandRange(t).forEach(id => {
-                                const v = evaluateCell(id, nextVisited);
-                                if (typeof v === 'number' && !isNaN(v)) values.push(v);
-                            });
-                        } else if (/^[A-Z]+[0-9]+$/.test(t)) {
-                            const v = evaluateCell(t, nextVisited);
-                            if (typeof v === 'number' && !isNaN(v)) values.push(v);
-                        } else {
-                            const n = Number(t.replace(',', '.'));
-                            if (!isNaN(n)) values.push(n);
-                        }
-                    });
-
-                    const f = fn.toUpperCase();
-                    if (f === 'NB' || f === 'COUNT') return values.length;
-                    if (values.length === 0) return 0;
-                    if (f === 'SOMME' || f === 'SUM') return values.reduce((a, b) => a + b, 0);
-                    if (f === 'MOYENNE' || f === 'AVERAGE') return values.reduce((a, b) => a + b, 0) / values.length;
-                    if (f === 'MIN') return Math.min(...values);
-                    if (f === 'MAX') return Math.max(...values);
-                    return 0;
-                });
-
-                expr = expr.replace(/\b([A-Z]+[0-9]+)\b/gi, (_, ref) => {
-                    const val = evaluateCell(ref.toUpperCase(), nextVisited);
-                    if (typeof val === 'number') return val;
-                    if (typeof val === 'boolean') return val ? 1 : 0;
-                    if (val === '') return 0;
-                    return JSON.stringify(String(val));
-                });
-
-                const result = Function(`"use strict"; return (${expr});`)();
-                if (typeof result === 'number' && !isFinite(result)) return '#DIV/0!';
-                return typeof result === 'number' ? Math.round(result * 100000) / 100000 : result;
-            } catch (_) {
-                return '#ERREUR!';
+                const r = evalAst(parseFormula(raw.slice(1)), { sheet: sh, visited: nv });
+                const v = r && r.rng ? r.rows[0][0] : r;
+                if (typeof v === 'number') return isFinite(v) ? parseFloat(v.toPrecision(12)) : '#DIV/0!';
+                return v === undefined ? '' : v;
+            } catch (e) {
+                return e && ERRS.test(e.message) ? e.message : '#ERREUR!';
             }
+        }
+
+        // --- Références relatives/absolues : recopie, collage, insertion, suppression, tri ---
+        const REF_RE = /"(?:[^"]|"")*"|(?<![\w.$])((?:'[^']+'!|[A-Za-z_][\w.]*!)?)(\$?)([A-Za-z]{1,2})(\$?)(\d+)(?![\w(.])/g;
+        function mapRefs(raw, cb) {
+            return raw.replace(REF_RE, (m, pre, ca, col, ra, row) => col === undefined ? m : cb(pre, ca, col.toUpperCase(), ra, parseInt(row, 10) - 1));
+        }
+        function shiftFormula(raw, dR, dC) {
+            return mapRefs(raw, (pre, ca, col, ra, row) => {
+                const c = letterToColIndex(col) + (ca ? 0 : dC), r = row + (ra ? 0 : dR);
+                return (c < 0 || r < 0) ? '#REF!' : pre + ca + colIndexToLetter(c) + ra + (r + 1);
+            });
+        }
+        function adjustRefs(axis, at, delta) {
+            const cur = getCurrentSheet(), nm = cur.name.trim().toLowerCase();
+            Object.values(workbook.sheets).forEach(sh => Object.values(sh.data).forEach(cd => {
+                if (typeof cd.raw !== 'string' || !cd.raw.startsWith('=')) return;
+                cd.raw = mapRefs(cd.raw, (pre, ca, col, ra, row) => {
+                    const hit = pre ? pre.slice(0, -1).replace(/^'|'$/g, '').trim().toLowerCase() === nm : sh === cur;
+                    let idx = axis === 'row' ? row : letterToColIndex(col);
+                    if (hit) {
+                        if (delta < 0 && idx === at) return '#REF!';
+                        if (idx >= at) idx += delta;
+                    }
+                    return axis === 'row' ? pre + ca + col + ra + (idx + 1) : pre + ca + colIndexToLetter(idx) + ra + (row + 1);
+                });
+            }));
+        }
+
+        // --- Sauvegarde automatique ---
+        let _autosaveTimer;
+        function scheduleAutosave() {
+            clearTimeout(_autosaveTimer);
+            _autosaveTimer = setTimeout(() => {
+                try { localStorage.setItem('le_tableur_autosave', JSON.stringify({ workbook, title: document.getElementById('docTitle').value })); } catch (_) {}
+            }, 400);
+        }
+        function restoreAutosave() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('le_tableur_autosave') || 'null');
+                if (saved && saved.workbook && saved.workbook.sheets && saved.workbook.sheets[saved.workbook.activeSheetId]) {
+                    workbook = saved.workbook;
+                    if (saved.title) document.getElementById('docTitle').value = saved.title === 'Le Tableur' ? 'NmBR Studio' : saved.title;
+                }
+            } catch (_) {}
         }
 
         function formatDisplayValue(val, fmt = {}) {
             if (val === '' || val === null || val === undefined) return '';
             if (typeof val === 'boolean') return val ? 'VRAI' : 'FAUX';
             if (typeof val !== 'number') return String(val);
+            if (fmt.decimals !== undefined) {
+                const dec = { minimumFractionDigits: fmt.decimals, maximumFractionDigits: fmt.decimals };
+                if (fmt.numFormat === 'currency') return val.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD', ...dec });
+                if (fmt.numFormat === 'percent') return (val * 100).toLocaleString('fr-CA', dec) + ' %';
+                return val.toLocaleString('fr-CA', dec);
+            }
 
             if (fmt.numFormat === 'currency') {
                 return val.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD' });
@@ -2997,6 +3472,7 @@
                 if (tr) tr.style.height = `${h}px`;
                 if (rowTh) rowTh.style.height = `${h}px`;
             }
+            syncTableWidth();
         }
 
         function attachResizeEvents() {
@@ -3072,6 +3548,7 @@
                     activeResize.guide.style.left = `${e.clientX}px`;
                     const th = document.getElementById(`col-header-${activeResize.index}`);
                     if (th) th.style.width = `${newW}px`;
+                    syncTableWidth();
                     activeResize.currentSize = newW;
                 } else {
                     const newH = Math.max(20, Math.min(300, activeResize.startSize + (e.clientY - activeResize.startPos)));
@@ -3109,6 +3586,7 @@
             if (!sheet.merges) sheet.merges = [];
             const isDark = document.documentElement.classList.contains('dark');
 
+            // Réinitialiser les fusions avant recalcul
             for (let r = 0; r < NUM_ROWS; r++) {
                 for (let c = 0; c < NUM_COLS; c++) {
                     const td = document.getElementById(`cell-${getCellId(r, c)}`);
@@ -3119,6 +3597,7 @@
                 }
             }
 
+            // Appliquer les plages fusionnées
             sheet.merges.forEach(m => {
                 const masterTd = document.getElementById(`cell-${getCellId(m.startRow, m.startCol)}`);
                 if (masterTd) {
@@ -3154,7 +3633,8 @@
                     if (fmt.fontSize) td.style.fontSize = `${fmt.fontSize}px`;
                     td.style.fontWeight = (fmt.bold || condStyle?.bold) ? '600' : '400';
                     td.style.fontStyle = fmt.italic ? 'italic' : 'normal';
-                    td.style.textDecoration = fmt.underline ? 'underline' : 'none';
+                    td.style.textDecoration = [fmt.underline && 'underline', fmt.strike && 'line-through'].filter(Boolean).join(' ') || 'none';
+                    if (fmt.wrap) { td.style.whiteSpace = 'normal'; td.style.overflowWrap = 'anywhere'; }
 
                     if (condStyle?.color) td.style.color = condStyle.color;
                     else if (fmt.color) td.style.color = fmt.color;
@@ -3196,7 +3676,7 @@
                             }
 
                             if (typeof evaluated === 'string' && evaluated.startsWith('#')) {
-                                td.style.color = isDark ? '#ff453a' : '#d70015';
+                                td.style.color = isDark ? '#ff453a' : '#ff3b30';
                                 td.style.fontWeight = '600';
                             }
                         }
@@ -3205,8 +3685,11 @@
                     }
                 }
             }
+            applyHidden();
+            applyOverflow();
             applyFrozenPositions();
             updateStatusBarStats();
+            if (!_restoreDone) { _restoreDone = true; } else { scheduleAutosave(); }
         }
 
         function escapeHtml(str) {
@@ -3249,6 +3732,7 @@
             updateSelectionUI();
         }
 
+        // --- Menus déroulants (Base de données ou liste manuelle) ---
         function openDropdownModal() {
             const sheet = getCurrentSheet();
             const activeId = getCellId(selection.start.row, selection.start.col);
@@ -3345,6 +3829,7 @@
                 let targetSheet = getCurrentSheet();
                 let rangePart = dd.range;
 
+                // Supporte le format "NomDeFeuille!A2:A10" pour une base de données sur un autre onglet
                 if (dd.range.includes('!')) {
                     const [sheetNameRaw, refRange] = dd.range.split('!');
                     const cleanName = sheetNameRaw.replace(/^'|'$/g, '').trim().toLowerCase();
@@ -3613,6 +4098,7 @@
             const thead = document.getElementById('tableHead');
             const tbody = document.getElementById('tableBody');
 
+            // Clic sur l'en-tête d'une colonne (A, B, C...) ou sur le coin supérieur gauche
             thead.addEventListener('mousedown', (e) => {
                 if (e.target.closest('.col-resizer') || e.target.closest('.col-sort-btn')) return;
 
@@ -3647,6 +4133,7 @@
             tbody.addEventListener('mousedown', (e) => {
                 if (e.target.closest('.row-resizer')) return;
 
+                // Clic sur l'en-tête d'une rangée (1, 2, 3...) pour sélectionner toute la rangée
                 const rowTh = e.target.closest('tbody th');
                 if (rowTh) {
                     if (isEditing) {
@@ -3718,38 +4205,6 @@
                 startEditing(parseInt(td.dataset.row), parseInt(td.dataset.col));
             });
 
-            // Menu contextuel (Clic droit macOS HIG)
-            tbody.addEventListener('contextmenu', (e) => {
-                const td = e.target.closest('td.cell');
-                if (!td) return;
-                e.preventDefault();
-                closeTopMenus();
-                closeBordersMenu();
-                closeColSortMenu();
-
-                const row = parseInt(td.dataset.row, 10);
-                const col = parseInt(td.dataset.col, 10);
-                const minR = Math.min(selection.start.row, selection.end.row);
-                const maxR = Math.max(selection.start.row, selection.end.row);
-                const minC = Math.min(selection.start.col, selection.end.col);
-                const maxC = Math.max(selection.start.col, selection.end.col);
-
-                if (row < minR || row > maxR || col < minC || col > maxC) {
-                    selectCell(row, col);
-                }
-
-                const menu = document.getElementById('gridContextMenu');
-                if (!menu) return;
-                menu.classList.remove('hidden');
-                const menuW = menu.offsetWidth || 235;
-                const menuH = menu.offsetHeight || 290;
-                const left = Math.min(window.innerWidth - menuW - 10, Math.max(8, e.clientX));
-                const top = Math.min(window.innerHeight - menuH - 10, Math.max(8, e.clientY));
-                menu.style.left = `${left}px`;
-                menu.style.top = `${top}px`;
-                lucide.createIcons();
-            });
-
             const formulaInput = document.getElementById('formulaInput');
             formulaInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -3766,29 +4221,20 @@
                 const isModalOpen =
                     !document.getElementById('dropdownModal')?.classList.contains('hidden') ||
                     !document.getElementById('condFormatModal')?.classList.contains('hidden') ||
-                    !document.getElementById('confirmModal')?.classList.contains('hidden') ||
-                    !document.getElementById('helpModal')?.classList.contains('hidden');
+                    !document.getElementById('confirmModal')?.classList.contains('hidden');
 
                 if (e.key === 'Escape') {
                     closeTopMenus();
                     closeBordersMenu();
                     closeColSortMenu();
-                    closeGridContextMenu();
                     closeConfirmModal();
                     closeDropdownModal();
                     closeCondFormatModal();
-                    closeHelpModal();
-                    return;
-                }
-
-                if ((e.ctrlKey || e.metaKey) && (e.key === '/' || e.key === '?')) {
-                    e.preventDefault();
-                    openHelpModal('shortcuts');
                     return;
                 }
 
                 const tag = document.activeElement?.tagName;
-                if (isModalOpen || isEditing || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                if (isModalOpen || document.getElementById('helpModal') || document.getElementById('colWidthDlg') || isEditing || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
                 if (e.ctrlKey && e.key === '`') {
                     e.preventDefault();
@@ -3803,7 +4249,14 @@
                     if (k === 'y') { e.preventDefault(); redo(); return; }
                     if (k === 'c') { e.preventDefault(); copySelection(false); return; }
                     if (k === 'x') { e.preventDefault(); cutSelection(); return; }
-                    if (k === 'v') { e.preventDefault(); pasteSelection(); return; }
+                    if (k === 'v') { return; }
+                    if (k === '/') { e.preventDefault(); openHelp('shortcuts'); return; }
+                    if (k === 'p') { e.preventDefault(); printSheet(); return; }
+                    if (k === 'd') { e.preventDefault(); fillDirection(true); return; }
+                    if (k === 'r') { e.preventDefault(); fillDirection(false); return; }
+                    if (k === 'f' || k === 'h') { e.preventDefault(); openFind(k === 'h'); return; }
+                    if (e.key === 'Home') { e.preventDefault(); jumpTo(0, 0, e.shiftKey); return; }
+                    if (e.key === 'End') { e.preventDefault(); const u = lastUsedCell(); jumpTo(u.R, u.C, e.shiftKey); return; }
                     if (k === 'a') { e.preventDefault(); selectAllCells(); return; }
                     if (k === 's') { e.preventDefault(); saveWorkbookJSON(); return; }
                     if (k === 'o') { e.preventDefault(); triggerOpenFile(); return; }
@@ -3813,6 +4266,11 @@
                     if (k === 'u') { e.preventDefault(); toggleFormat('underline'); return; }
                 }
 
+                const nav = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+                if (nav) { e.preventDefault(); navigate(nav[0], nav[1], e.shiftKey, e.ctrlKey || e.metaKey); return; }
+                if (e.key === 'Home') { e.preventDefault(); jumpTo((e.shiftKey ? selection.end : selection.start).row, 0, e.shiftKey); return; }
+                if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); navigate(e.key === 'PageDown' ? 15 : -15, 0, e.shiftKey, false); return; }
+                if (e.key === 'F2') { e.preventDefault(); startEditing(selection.start.row, selection.start.col); return; }
                 switch (e.key) {
                     case 'ArrowUp':
                         e.preventDefault();
@@ -3836,7 +4294,7 @@
                         break;
                     case 'Enter':
                         e.preventDefault();
-                        startEditing(selection.start.row, selection.start.col);
+                        moveSelection(e.shiftKey ? -1 : 1, 0);
                         break;
                     case 'Delete':
                     case 'Backspace':
@@ -3867,7 +4325,8 @@
             forEachSelectedCell((cellId) => {
                 if (cellId === sourceId) return;
                 step++;
-                const newVal = isNumeric ? String(baseVal + step) : sourceCell.raw;
+                const p0 = parseCellId(cellId), s0 = parseCellId(sourceId);
+                const newVal = isNumeric ? String(baseVal + step) : (String(sourceCell.raw).startsWith('=') ? shiftFormula(sourceCell.raw, p0.row - s0.row, p0.col - s0.col) : sourceCell.raw);
                 sheet.data[cellId] = {
                     raw: newVal,
                     format: JSON.parse(JSON.stringify(sourceCell.format || {}))
@@ -3886,8 +4345,12 @@
         }
 
         function moveSelection(dRow, dCol) {
-            const newRow = Math.max(0, Math.min(NUM_ROWS - 1, selection.start.row + dRow));
-            const newCol = Math.max(0, Math.min(NUM_COLS - 1, selection.start.col + dCol));
+            let newRow = Math.max(0, Math.min(NUM_ROWS - 1, selection.start.row + dRow));
+            let newCol = Math.max(0, Math.min(NUM_COLS - 1, selection.start.col + dCol));
+            const _hr = getCurrentSheet().hiddenRows || {}, _hc = getCurrentSheet().hiddenCols || {};
+            while (dRow && _hr[newRow] && newRow + Math.sign(dRow) >= 0 && newRow + Math.sign(dRow) < NUM_ROWS) newRow += Math.sign(dRow);
+            while (dCol && _hc[newCol] && newCol + Math.sign(dCol) >= 0 && newCol + Math.sign(dCol) < NUM_COLS) newCol += Math.sign(dCol);
+            if (_hr[newRow] || _hc[newCol]) { newRow = selection.start.row; newCol = selection.start.col; }
             selectCell(newRow, newCol);
 
             const td = document.getElementById(`cell-${getCellId(newRow, newCol)}`);
@@ -3947,7 +4410,7 @@
             } else {
                 rangeLabel = `${getCellId(minR, minC)}:${getCellId(maxR, maxC)}`;
             }
-            document.getElementById('activeCellDisplay').textContent = rangeLabel;
+            document.getElementById('activeCellDisplay').value = rangeLabel;
 
             const sheet = getCurrentSheet();
             const cellData = sheet.data[activeId];
@@ -4008,8 +4471,7 @@
             const finalValue = newValue !== undefined ? newValue : (editor ? editor.value : '');
             if (editor) editor.remove();
 
-            saveHistory();
-            setCellRawValue(cellId, finalValue);
+            if (String(getCurrentSheet().data[cellId]?.raw ?? '') !== String(finalValue)) { saveHistory(); setCellRawValue(cellId, finalValue); }
             refreshGridDisplay();
             updateSelectionUI();
         }
@@ -4169,6 +4631,9 @@
             toggleBtn('btnBold', fmt.bold);
             toggleBtn('btnItalic', fmt.italic);
             toggleBtn('btnUnderline', fmt.underline);
+            toggleBtn('btnStrike', fmt.strike);
+            toggleBtn('btnOverflow', getOverflow(fmt) !== 'clip');
+            document.querySelectorAll('[data-ov-check]').forEach(el => { el.textContent = el.dataset.ovCheck === getOverflow(fmt) ? '✓' : ''; });
             toggleBtn('btnAlignLeft', fmt.align === 'left');
             toggleBtn('btnAlignCenter', fmt.align === 'center');
             toggleBtn('btnAlignRight', fmt.align === 'right');
@@ -4281,7 +4746,7 @@
                         const id = getCellId(r, c);
                         if (sheet.data[id]) rowSnapshot[c] = JSON.parse(JSON.stringify(sheet.data[id]));
                     }
-                    rowsData.push({ sortVal: val, rowSnapshot });
+                    rowsData.push({ sortVal: val, rowSnapshot, r });
                 }
             }
 
@@ -4298,7 +4763,7 @@
                 const targetRow = idx + 1;
                 for (let c = 0; c < NUM_COLS; c++) {
                     const targetId = getCellId(targetRow, c);
-                    if (item.rowSnapshot[c]) sheet.data[targetId] = item.rowSnapshot[c];
+                    if (item.rowSnapshot[c]) { const cd = item.rowSnapshot[c]; if (String(cd.raw).startsWith('=')) cd.raw = shiftFormula(cd.raw, targetRow - item.r, 0); sheet.data[targetId] = cd; }
                     else delete sheet.data[targetId];
                 }
             });
@@ -4370,12 +4835,13 @@
         }
 
         function updateHistoryButtons() {
-            document.getElementById('btnUndo').disabled = historyStack.length === 0;
-            document.getElementById('btnRedo').disabled = redoStack.length === 0;
+            const u = document.getElementById('btnUndo'), r = document.getElementById('btnRedo');
+            if (u) u.disabled = historyStack.length === 0;
+            if (r) r.disabled = redoStack.length === 0;
         }
 
         // ==========================================
-        // ONGLETS DE FEUILLES
+        // ONGLETS DE FEUILLES (STYLE NUMBERS)
         // ==========================================
         function renderSheetTabs() {
             const container = document.getElementById('sheetTabs');
@@ -4385,17 +4851,17 @@
                 const sheet = workbook.sheets[sheetId];
                 const isActive = sheetId === workbook.activeSheetId;
                 html += `
-                    <button role="tab" aria-selected="${isActive}"
+                    <button role="tab" draggable="true" data-sheet="${sheetId}" aria-selected="${isActive}"
                         onclick="switchSheet('${sheetId}')"
                         ondblclick="renameSheet('${sheetId}')"
-                        title="Double-cliquer pour renommer"
+                        title="Double-clic : renommer · Glisser : changer l’ordre"
                         class="px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${
                             isActive ? 'shadow-sm' : 'opacity-75 hover:opacity-100'
                         }"
                         style="${isActive
                             ? 'background-color: var(--bg-surface); color: var(--accent); border: 1px solid var(--border-hairline);'
                             : 'background-color: var(--bg-control); color: var(--text-primary);'}">
-                        <span>${sheet.name}</span>
+                        <span>${escapeHtml(sheet.name)}</span>
                     </button>
                 `;
             });
@@ -4584,7 +5050,8 @@
             const titleEl = document.getElementById('docTitle');
             if (titleEl) titleEl.size = Math.max(4, titleEl.value.length);
             lucide.createIcons();
-            initGrid();
+            restoreAutosave();
+        initGrid();
             updateHistoryButtons();
         };
     </script>
